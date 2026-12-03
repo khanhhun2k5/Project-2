@@ -1,0 +1,11 @@
+# Python environments and local configuration
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python, pytest, and Jupyter caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
