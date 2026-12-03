@@ -1,0 +1,6 @@
+﻿file,description,grain,n_rows,n_columns,n_symbols,start,end
+hose_ohlcv_long,OHLCV ngày của 60 mã HOSE vốn hoá lớn/thanh khoản cao (dạng long),"(symbol, time)",167962,8,60,2015-01-05,2026-11-25
+extended_ohlcv_long,"OHLCV ngày của 90 mã HOSE mở rộng (dạng long), giao với hose_ohlcv_long 40 mã","(symbol, time)",243800,8,90,2015-01-05,2026-11-26
+market_ohlcv_long,"OHLCV ngày của 12 mã trụ, bắt đầu sớm hơn (06/2014)","(symbol, time)",34960,7,12,2014-06-18,2026-11-25
+vnindex_ohlcv,Chỉ số VN-Index theo ngày — dùng làm lịch giao dịch chuẩn,(time),3108,6,1,2014-06-18,2026-11-25
+hose_close_wide,Giá đóng cửa 60 mã HOSE dạng wide (mỗi cột một mã),(time),2969,61,60,2015-01-05,2026-11-25

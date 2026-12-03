@@ -1,0 +1,6 @@
+﻿method,n_edges,edges
+ease,66,
+ica_lingam,66,
+pairwise_lingam,66,
+rank_pc,26,"STB$\to$SSI, STB$\to$CTG, STB$\to$KBC, STB$\to$MBB, HPG$\to$DXG, SSI$\to$HPG, SSI$\to$VNM, SSI$\to$DXG, SSI$\to$KBC, MSN$\to$STB, MSN$\to$HPG, MSN$\to$KBC, CTG$\to$VCB, SHB$\to$STB, SHB$\to$SSI, SHB$\to$CTG, SHB$\to$DXG, SHB$\to$MBB, DXG$\to$HAG, KBC$\to$HPG, KBC$\to$DXG, KBC$\to$HAG, MBB$\to$HPG, MBB$\to$VCB, VCB$\to$HPG, VCB$\to$VNM"
+random,38,

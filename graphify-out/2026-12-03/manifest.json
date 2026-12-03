@@ -1,0 +1,2234 @@
+{
+  "report/pdf/eda/manifest.json": {
+    "mtime": 1796285352.7176652,
+    "seen": 1796295870.5161562,
+    "ast_hash": "a8ac261d15ff3439f720024a93814ea8",
+    "semantic_hash": ""
+  },
+  "src/__init__.py": {
+    "mtime": 1796229271.0324025,
+    "seen": 1796232030.0616217,
+    "ast_hash": "a87f9fb981c93bf832ddb9a20fc9a0a6",
+    "semantic_hash": "a87f9fb981c93bf832ddb9a20fc9a0a6"
+  },
+  "src/config.py": {
+    "mtime": 1796288170.2951977,
+    "seen": 1796295870.5179944,
+    "ast_hash": "71e6c8e348a1ec634a083cda93976eb2",
+    "semantic_hash": ""
+  },
+  "src/data_dictionary.py": {
+    "mtime": 1796295548.1711085,
+    "seen": 1796295870.5192633,
+    "ast_hash": "7048de00e5eb952e6ab5596218197ac2",
+    "semantic_hash": ""
+  },
+  "src/data_loading.py": {
+    "mtime": 1796229273.140627,
+    "seen": 1796232030.0616307,
+    "ast_hash": "27eb75822af1bdf77337fffcdaf8b15d",
+    "semantic_hash": "27eb75822af1bdf77337fffcdaf8b15d"
+  },
+  "src/eda_stats.py": {
+    "mtime": 1796295548.4083285,
+    "seen": 1796295870.5201983,
+    "ast_hash": "1083719560097a3ed1476567857be7e3",
+    "semantic_hash": ""
+  },
+  "src/pipeline.py": {
+    "mtime": 1796283520.2923057,
+    "seen": 1796284263.9849424,
+    "ast_hash": "d91041fc0b659821cfd25acee2015cef",
+    "semantic_hash": ""
+  },
+  "src/plotting.py": {
+    "mtime": 1796298291.7761219,
+    "seen": 1796298531.612545,
+    "ast_hash": "d06dec331916cc6403114bbcb30a4740",
+    "semantic_hash": ""
+  },
+  "src/preprocessing.py": {
+    "mtime": 1796295548.4936707,
+    "seen": 1796295870.5211926,
+    "ast_hash": "45df7e546e0f358c089efd6bd0f95a60",
+    "semantic_hash": ""
+  },
+  "src/profiling.py": {
+    "mtime": 1796295548.5061202,
+    "seen": 1796295870.5211966,
+    "ast_hash": "c4726ccd562740a8cb9861b8315eaa9c",
+    "semantic_hash": ""
+  },
+  "src/reporting.py": {
+    "mtime": 1796297641.4366786,
+    "seen": 1796298041.2882717,
+    "ast_hash": "2fb1246602aa3d5c84b3286391a4c875",
+    "semantic_hash": ""
+  },
+  "src/run_eda.py": {
+    "mtime": 1796282636.9242005,
+    "seen": 1796284263.98664,
+    "ast_hash": "ef214ac7178c274d2fb3261280f81306",
+    "semantic_hash": ""
+  },
+  "src/tail/__init__.py": {
+    "mtime": 1796284961.9431515,
+    "seen": 1796285053.7128603,
+    "ast_hash": "be2c94c35564bcd54fa780ee96965501",
+    "semantic_hash": ""
+  },
+  "src/tail/regular_variation.py": {
+    "mtime": 1796295548.5727253,
+    "seen": 1796295870.5224068,
+    "ast_hash": "049f268f27492b6591fc1507190af1a2",
+    "semantic_hash": ""
+  },
+  "test/conftest.py": {
+    "mtime": 1796230356.0347197,
+    "seen": 1796232030.0616496,
+    "ast_hash": "e5f914248dd09ad1bbd93bc5ba0f1397",
+    "semantic_hash": "e5f914248dd09ad1bbd93bc5ba0f1397"
+  },
+  "test/test_data_quality.py": {
+    "mtime": 1796230358.6420717,
+    "seen": 1796232030.0616515,
+    "ast_hash": "cff81fc49d90d2332f98bf7bc2a60e7f",
+    "semantic_hash": "cff81fc49d90d2332f98bf7bc2a60e7f"
+  },
+  "test/test_eda_stats_reporting.py": {
+    "mtime": 1796230648.877018,
+    "seen": 1796232030.0616536,
+    "ast_hash": "21a27a008f18c8da60dd654d91058281",
+    "semantic_hash": "21a27a008f18c8da60dd654d91058281"
+  },
+  "test/test_regular_variation.py": {
+    "mtime": 1796275972.3591866,
+    "seen": 1796276638.3975286,
+    "ast_hash": "28a86806847b45990d2cd63c80345241",
+    "semantic_hash": ""
+  },
+  "notebook/EDA/README.md": {
+    "mtime": 1796276232.2099512,
+    "seen": 1796276638.3975337,
+    "ast_hash": "160d894f2895e2f5ff6f4f7086c42161",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/01_dataset_overview.pdf": {
+    "mtime": 1796283967.8771768,
+    "seen": 1796284263.9943151,
+    "ast_hash": "985e19dec614e9aad2651d9d50fd1661",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/02_coverage_heatmap.pdf": {
+    "mtime": 1796283973.497398,
+    "seen": 1796284263.99432,
+    "ast_hash": "a24a8f83aa663931acc5ff56f1c633c4",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/02_quality_and_limit.pdf": {
+    "mtime": 1796283976.2745478,
+    "seen": 1796284263.9943233,
+    "ast_hash": "b2aac9876bf32b751884aa1704b7c0d1",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/03_preprocessing_effect.pdf": {
+    "mtime": 1796283979.7753928,
+    "seen": 1796284263.9943266,
+    "ast_hash": "9f48a3750dd4daf2e81f865bdc1a8bb4",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04a_cross_section_moments.pdf": {
+    "mtime": 1796285317.2674725,
+    "seen": 1796295870.5354502,
+    "ast_hash": "45b1b5d2f1a8a9db2b2bb6f3b3c3463e",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04a_vnindex_distribution.pdf": {
+    "mtime": 1796285314.8112903,
+    "seen": 1796295870.535455,
+    "ast_hash": "d2946e59839f6418b943c6a5d4967e91",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04b_calendar_effects.pdf": {
+    "mtime": 1796285321.1821876,
+    "seen": 1796295870.5354583,
+    "ast_hash": "310a1033850975a06bfc3dd1baa3fd72",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04b_stl_decomposition.pdf": {
+    "mtime": 1796285323.3177176,
+    "seen": 1796295870.5354621,
+    "ast_hash": "0e892ac0ed7ecf5324239c176b73c4cb",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04b_vnindex_trend.pdf": {
+    "mtime": 1796285319.7250357,
+    "seen": 1796295870.5354655,
+    "ast_hash": "98a9473374eea49361e0e6d525bbc4d2",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04b_volatility_clustering.pdf": {
+    "mtime": 1796285324.5253806,
+    "seen": 1796295870.5354688,
+    "ast_hash": "a1b13f3bd9faa6d7867a9c772ac811fa",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04c_correlation_heatmap.pdf": {
+    "mtime": 1796285331.7213688,
+    "seen": 1796295870.5354722,
+    "ast_hash": "1b9e8841a2192505b7abd1a2b0dfccfa",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04c_pca_beta_taildep.pdf": {
+    "mtime": 1796285334.02603,
+    "seen": 1796295870.5354753,
+    "ast_hash": "1dae3c28014592ce8d74572c9d895db8",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04d_alpha_left_right.pdf": {
+    "mtime": 1796285343.7311568,
+    "seen": 1796295870.535478,
+    "ast_hash": "8da5b585d56bd7cae185391c117e43d4",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04d_gamma_forest.pdf": {
+    "mtime": 1796285342.444319,
+    "seen": 1796295870.5354807,
+    "ast_hash": "7170f46507d4ac2ac8877fac1649e253",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04d_tail_examples.pdf": {
+    "mtime": 1796285340.2806647,
+    "seen": 1796295870.535484,
+    "ast_hash": "017e2c96ec09753d61705aae9434c57d",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04d_verdict_summary.pdf": {
+    "mtime": 1796285335.35674,
+    "seen": 1796295870.5354874,
+    "ast_hash": "8e48d7850a38b973f061bbf7eb28a9b0",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/EDA_report.pdf": {
+    "mtime": 1796284047.4554875,
+    "seen": 1796284263.99437,
+    "ast_hash": "fb0446e3e668ee42ac2e0a5638bd6d97",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/01_dataset_overview.png": {
+    "mtime": 1796283967.2154355,
+    "seen": 1796284263.9978533,
+    "ast_hash": "eb5579a525bebed823aadc7f7aa0d00c",
+    "semantic_hash": "eb5579a525bebed823aadc7f7aa0d00c"
+  },
+  "report/figure/eda/02_coverage_heatmap.png": {
+    "mtime": 1796283971.2574353,
+    "seen": 1796284263.9978745,
+    "ast_hash": "2b2eded2a3cb6ea062b1bd9152e795f1",
+    "semantic_hash": "2b2eded2a3cb6ea062b1bd9152e795f1"
+  },
+  "report/figure/eda/02_quality_and_limit.png": {
+    "mtime": 1796283975.2996583,
+    "seen": 1796284263.9978776,
+    "ast_hash": "f8f94a47c1b132949c91e79de68e0ee9",
+    "semantic_hash": "f8f94a47c1b132949c91e79de68e0ee9"
+  },
+  "report/figure/eda/03_preprocessing_effect.png": {
+    "mtime": 1796283978.6760426,
+    "seen": 1796284263.9978805,
+    "ast_hash": "9b8442d63e75665bcd6e87a405cf18a7",
+    "semantic_hash": "9b8442d63e75665bcd6e87a405cf18a7"
+  },
+  "report/figure/eda/04a_cross_section_moments.png": {
+    "mtime": 1796285316.248853,
+    "seen": 1796295870.5427608,
+    "ast_hash": "04425e61f139aa5c8fa11d79293c3a37",
+    "semantic_hash": "04425e61f139aa5c8fa11d79293c3a37"
+  },
+  "report/figure/eda/04a_vnindex_distribution.png": {
+    "mtime": 1796285313.6101093,
+    "seen": 1796295870.542765,
+    "ast_hash": "101eb04af1a818680fe28125d31b8ae4",
+    "semantic_hash": "101eb04af1a818680fe28125d31b8ae4"
+  },
+  "report/figure/eda/04b_calendar_effects.png": {
+    "mtime": 1796285320.4143736,
+    "seen": 1796295870.5427675,
+    "ast_hash": "401c60818592657aa2e338b5a89cd3b0",
+    "semantic_hash": "401c60818592657aa2e338b5a89cd3b0"
+  },
+  "report/figure/eda/04b_stl_decomposition.png": {
+    "mtime": 1796285322.5303605,
+    "seen": 1796295870.5427706,
+    "ast_hash": "72da735f9a0fc4d4cb1b4110469d0819",
+    "semantic_hash": "72da735f9a0fc4d4cb1b4110469d0819"
+  },
+  "report/figure/eda/04b_vnindex_trend.png": {
+    "mtime": 1796285319.033551,
+    "seen": 1796295870.5427732,
+    "ast_hash": "aabbf078e990bfad89152b3da4b33c0b",
+    "semantic_hash": "aabbf078e990bfad89152b3da4b33c0b"
+  },
+  "report/figure/eda/04b_volatility_clustering.png": {
+    "mtime": 1796285323.8207197,
+    "seen": 1796295870.5427759,
+    "ast_hash": "a8df36d65668eaab35b1c939c4045376",
+    "semantic_hash": "a8df36d65668eaab35b1c939c4045376"
+  },
+  "report/figure/eda/04c_correlation_heatmap.png": {
+    "mtime": 1796285329.4339113,
+    "seen": 1796295870.5427787,
+    "ast_hash": "fe34954157eeb4b79b6aeab45cc1d1a2",
+    "semantic_hash": "fe34954157eeb4b79b6aeab45cc1d1a2"
+  },
+  "report/figure/eda/04c_pca_beta_taildep.png": {
+    "mtime": 1796285333.052477,
+    "seen": 1796295870.5427816,
+    "ast_hash": "834ee0e5fd8402b7649e87a96b8247a6",
+    "semantic_hash": "834ee0e5fd8402b7649e87a96b8247a6"
+  },
+  "report/figure/eda/04d_alpha_left_right.png": {
+    "mtime": 1796285342.9777365,
+    "seen": 1796295870.5427842,
+    "ast_hash": "5d399b89ead55071da2d7394dc763ba7",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/04d_gamma_forest.png": {
+    "mtime": 1796285341.330441,
+    "seen": 1796295870.5427876,
+    "ast_hash": "59dfeaf00b1bd7939806c85a197dece2",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/04d_tail_examples.png": {
+    "mtime": 1796285338.242806,
+    "seen": 1796295870.5427911,
+    "ast_hash": "9fcbfbd307e93a4c18836c7921f6284d",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/04d_verdict_summary.png": {
+    "mtime": 1796285334.932727,
+    "seen": 1796295870.5427952,
+    "ast_hash": "437b1b7aac635957f785bafa04c9f099",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/manifest.json": {
+    "mtime": 1796296634.70028,
+    "seen": 1796296670.5909348,
+    "ast_hash": "ee03330de3fb7973226edfb2856f7325",
+    "semantic_hash": ""
+  },
+  "src/causal/__init__.py": {
+    "mtime": 1796233764.2239163,
+    "seen": 1796238392.3814747,
+    "ast_hash": "91d58d18888bf5fd5040be444d3a6065",
+    "semantic_hash": "91d58d18888bf5fd5040be444d3a6065"
+  },
+  "src/causal/diagnostics.py": {
+    "mtime": 1796295548.0865154,
+    "seen": 1796295870.5179753,
+    "ast_hash": "ad3eb18af3b07f1831d8c89544bd3538",
+    "semantic_hash": ""
+  },
+  "src/causal/ease.py": {
+    "mtime": 1796295548.1096394,
+    "seen": 1796295870.5179784,
+    "ast_hash": "577a25bef38d80763af3f0d444d68162",
+    "semantic_hash": ""
+  },
+  "src/causal/experiments.py": {
+    "mtime": 1796295548.1196299,
+    "seen": 1796295870.5179822,
+    "ast_hash": "2f33d6f3a34bb62e193c24b3cb800df5",
+    "semantic_hash": ""
+  },
+  "src/causal/simulation.py": {
+    "mtime": 1796295548.146672,
+    "seen": 1796295870.5179884,
+    "ast_hash": "4ad163350254f54fc22c76946d1f6f5c",
+    "semantic_hash": ""
+  },
+  "src/pipeline_ease.py": {
+    "mtime": 1796295074.0258207,
+    "seen": 1796295870.5205963,
+    "ast_hash": "c4f01d012e18fc55c08ca20a983c7d38",
+    "semantic_hash": ""
+  },
+  "src/run_ease.py": {
+    "mtime": 1796282636.9726284,
+    "seen": 1796284263.9866352,
+    "ast_hash": "72ce039c067e3d41fa57ceb9bece15a1",
+    "semantic_hash": ""
+  },
+  "test/test_ease.py": {
+    "mtime": 1796294052.020232,
+    "seen": 1796295870.524676,
+    "ast_hash": "5d22c7b67930bccbf0911cc4cdbd4d4c",
+    "semantic_hash": ""
+  },
+  "test/test_ease_r_parity.py": {
+    "mtime": 1796294052.0212321,
+    "seen": 1796295870.52468,
+    "ast_hash": "5db6a02daec6964ffa2fee262ef569c2",
+    "semantic_hash": ""
+  },
+  "notebook/EASE/README.md": {
+    "mtime": 1796295763.9668484,
+    "seen": 1796295870.5267117,
+    "ast_hash": "6fbd452677ee5108f107941a079ea7ce",
+    "semantic_hash": ""
+  },
+  "Paper/1. Causal discovery in heavy-tailed models.pdf": {
+    "mtime": 1794916690.6249485,
+    "seen": 1796238392.3851843,
+    "ast_hash": "6818ff2edbe43c8a834b7a1d6d6c303f",
+    "semantic_hash": "6818ff2edbe43c8a834b7a1d6d6c303f"
+  },
+  "report/pdf/ease/E0_consistency.pdf": {
+    "mtime": 1796295313.1362422,
+    "seen": 1796295870.5333977,
+    "ast_hash": "f12c3e3a202bb511167d465a6519c7ea",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E1_data_overview.pdf": {
+    "mtime": 1796296540.848235,
+    "seen": 1796296670.617133,
+    "ast_hash": "199a9cf76ebee9a37c7281b6cefb02b1",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E2_ease_result.pdf": {
+    "mtime": 1796295824.1561816,
+    "seen": 1796295870.5334206,
+    "ast_hash": "7047856be131e9145a36206c98bf83e1",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E3_robustness.pdf": {
+    "mtime": 1796295830.8385568,
+    "seen": 1796295870.5334318,
+    "ast_hash": "fa67197f3822d5f89dd7f621a0f8c32e",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4_assumption_checks.pdf": {
+    "mtime": 1796295637.9866908,
+    "seen": 1796295870.5334582,
+    "ast_hash": "55f6b30c7eb28216c82c947dd636b44e",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E5_violation_experiments.pdf": {
+    "mtime": 1796295816.507954,
+    "seen": 1796295870.5335057,
+    "ast_hash": "0c2c1a314c182b85993baf0c1985cec9",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/EASE_report.pdf": {
+    "mtime": 1796295836.8226027,
+    "seen": 1796295870.5335157,
+    "ast_hash": "cf534f7e86be7acc6d775bad2067cf79",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E0_consistency.png": {
+    "mtime": 1796295312.1198854,
+    "seen": 1796295870.541364,
+    "ast_hash": "c8e7f82e33e46192879dc59d72b94c8d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E1_data_overview.png": {
+    "mtime": 1796296539.59454,
+    "seen": 1796296670.6314142,
+    "ast_hash": "c4be691c77e56c1cb05a6539133e1a6b",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E2_ease_result.png": {
+    "mtime": 1796295822.3403394,
+    "seen": 1796295870.541382,
+    "ast_hash": "28a99967dd0bd8904556ef572757fd8d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E3_robustness.png": {
+    "mtime": 1796295828.839742,
+    "seen": 1796295870.5413907,
+    "ast_hash": "232ba21c19a9ab9bda0508dae87a180f",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4_assumption_checks.png": {
+    "mtime": 1796295631.4402246,
+    "seen": 1796295870.5414011,
+    "ast_hash": "c59b7f53a625752e712c6c9356aef417",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E5_violation_experiments.png": {
+    "mtime": 1796295814.9024634,
+    "seen": 1796295870.5414197,
+    "ast_hash": "a64ab420fee72b5ffdd46953d762ef22",
+    "semantic_hash": ""
+  },
+  "src/causal/benchmark.py": {
+    "mtime": 1796295548.0670161,
+    "seen": 1796295870.5179715,
+    "ast_hash": "f6df969d4a749e7e248ff04a60db4345",
+    "semantic_hash": ""
+  },
+  "src/causal/sid.py": {
+    "mtime": 1796295548.1317153,
+    "seen": 1796295870.5179858,
+    "ast_hash": "40a0a09a2b0d41cd70262a74d6ad18d2",
+    "semantic_hash": ""
+  },
+  "src/tail/gpd.py": {
+    "mtime": 1796295548.5406725,
+    "seen": 1796295870.522402,
+    "ast_hash": "cc589b50ea1389e6da5bd10e6a2bf768",
+    "semantic_hash": ""
+  },
+  "test/test_paper_methods.py": {
+    "mtime": 1796283229.344998,
+    "seen": 1796284263.9889455,
+    "ast_hash": "e59121b78b011b94e7a8a48a350e57d4",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E0a_configurations.pdf": {
+    "mtime": 1796295300.3372786,
+    "seen": 1796295870.5334022,
+    "ast_hash": "addc65f88f109f70f387c17c3d1191a5",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E0b_k_exponent.pdf": {
+    "mtime": 1796295322.8227372,
+    "seen": 1796295870.533405,
+    "ast_hash": "afb24a546eda134cbe37f1b090e6ad88",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E1b_gpd_shape.pdf": {
+    "mtime": 1796295457.367623,
+    "seen": 1796295870.5334175,
+    "ast_hash": "feb069b797a2515fd475936278f9bad4",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E2b_gamma_vs_k.pdf": {
+    "mtime": 1796295556.8468542,
+    "seen": 1796295870.5334241,
+    "ast_hash": "cad8e6b4f7017798c60c03e04cf9c519",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E3b_consensus_dag.pdf": {
+    "mtime": 1796295832.707423,
+    "seen": 1796295870.533437,
+    "ast_hash": "7ae5b2dca19dc0a76839817cf76f32c8",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E3c_bootstrap_sid.pdf": {
+    "mtime": 1796295588.3098586,
+    "seen": 1796295870.5334413,
+    "ast_hash": "d57f41cdc2758ab00db08d7456e031d2",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E3d_time_direction.pdf": {
+    "mtime": 1796295595.6078537,
+    "seen": 1796295870.5334482,
+    "ast_hash": "712d6e0189fc64d0787c09bfc3a67fc7",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04e_extremal_dependence.pdf": {
+    "mtime": 1796285351.4949186,
+    "seen": 1796295870.5354924,
+    "ast_hash": "c26d5bc232c718abe9d5532d590c841a",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04e_gpd_hill.pdf": {
+    "mtime": 1796285348.3613317,
+    "seen": 1796295870.5354958,
+    "ast_hash": "f9e735fe6514f681047ef855164b85bc",
+    "semantic_hash": ""
+  },
+  "report/pdf/eda/04e_tail_stability.pdf": {
+    "mtime": 1796285352.7176652,
+    "seen": 1796295870.5354996,
+    "ast_hash": "beaedb00ef5d8208d75fe456dc5de47f",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E0a_configurations.png": {
+    "mtime": 1796295297.5036938,
+    "seen": 1796295870.541368,
+    "ast_hash": "e7cb716e847f2bc843aa577cf3c7fdd9",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E0b_k_exponent.png": {
+    "mtime": 1796295321.7691896,
+    "seen": 1796295870.5413709,
+    "ast_hash": "e11f7ef6ef40e9f775f5d794322e59ca",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E1b_gpd_shape.png": {
+    "mtime": 1796295455.487747,
+    "seen": 1796295870.5413792,
+    "ast_hash": "38ed6e7c5a99153369105b88a4b99bfe",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E2b_gamma_vs_k.png": {
+    "mtime": 1796295555.3480246,
+    "seen": 1796295870.5413847,
+    "ast_hash": "f76d93540a99acae4fbb4ef586c0b4fa",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E3b_consensus_dag.png": {
+    "mtime": 1796295831.5953786,
+    "seen": 1796295870.5413935,
+    "ast_hash": "7dc3dfe494a4d5fbc3dc587c1f7b43ae",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E3c_bootstrap_sid.png": {
+    "mtime": 1796295586.7397375,
+    "seen": 1796295870.541396,
+    "ast_hash": "8391b6fb856ede76a84996ea110f4ac4",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E3d_time_direction.png": {
+    "mtime": 1796295593.9953277,
+    "seen": 1796295870.5413985,
+    "ast_hash": "598e5cc0d821b86d2545a2ec18eb0932",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/04e_extremal_dependence.png": {
+    "mtime": 1796285350.0705242,
+    "seen": 1796295870.5428,
+    "ast_hash": "17a9661dec18b7877f97a99fdcb12978",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/04e_gpd_hill.png": {
+    "mtime": 1796285347.672704,
+    "seen": 1796295870.5428047,
+    "ast_hash": "c60bd7873c473f7921350c20c71ca192",
+    "semantic_hash": ""
+  },
+  "report/figure/eda/04e_tail_stability.png": {
+    "mtime": 1796285352.1215026,
+    "seen": 1796295870.5428092,
+    "ast_hash": "48eb38569cc5e53edb31763188607252",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_ecc44304811f.meta.json": {
+    "mtime": 1796283896.782748,
+    "seen": 1796284263.9818876,
+    "ast_hash": "1c58627f467993d0ed18cdf638ce2e36",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_real_0f982c1b7fc8.meta.json": {
+    "mtime": 1796283920.1296794,
+    "seen": 1796284263.981899,
+    "ast_hash": "c3f50f6c6a4b41b7377898c724d597b5",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_mc_aaeeea16c5fb.meta.json": {
+    "mtime": 1796283942.5272446,
+    "seen": 1796284263.9819043,
+    "ast_hash": "1722c4e320ba02938bd655f1a96dc0df",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_methods_4a5062df4eb3.meta.json": {
+    "mtime": 1796283901.9776895,
+    "seen": 1796284263.9819083,
+    "ast_hash": "c0d72d4044b283267aa37e52153d5217",
+    "semantic_hash": ""
+  },
+  "data/interim/tail_detection_eb708a5079d1.meta.json": {
+    "mtime": 1796284021.0323124,
+    "seen": 1796284263.9819121,
+    "ast_hash": "9d6fd9dfc9e44b420736050d07e8161d",
+    "semantic_hash": ""
+  },
+  "pyproject.toml": {
+    "mtime": 1796295705.0178246,
+    "seen": 1796295870.515738,
+    "ast_hash": "b0eef5ee34f4392cfbf73f19af6ed11b",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/manifest.json": {
+    "mtime": 1796298382.3588636,
+    "seen": 1796298531.5982995,
+    "ast_hash": "17e8917cc49da862f2d39157759cce06",
+    "semantic_hash": ""
+  },
+  "scripts/compare_tables.py": {
+    "mtime": 1796284961.9471617,
+    "seen": 1796285053.6887174,
+    "ast_hash": "b2cbdcd3ce7a47c420e251d1d6eb151f",
+    "semantic_hash": ""
+  },
+  "src/__main__.py": {
+    "mtime": 1796282636.841248,
+    "seen": 1796284263.982511,
+    "ast_hash": "00710acf392ca57364cfc9db8418d3bc",
+    "semantic_hash": ""
+  },
+  "src/cli.py": {
+    "mtime": 1796295548.15167,
+    "seen": 1796295870.5179915,
+    "ast_hash": "5340994141a01d0ea5c015738840c014",
+    "semantic_hash": ""
+  },
+  "src/core/__init__.py": {
+    "mtime": 1796281944.001237,
+    "seen": 1796284263.9841235,
+    "ast_hash": "bde24e52d0f894b3c9dc080f11a7f1a8",
+    "semantic_hash": ""
+  },
+  "src/core/cache.py": {
+    "mtime": 1796295548.1600707,
+    "seen": 1796295870.518398,
+    "ast_hash": "ad1444ec7af7327d1b9c8933aff1b10f",
+    "semantic_hash": ""
+  },
+  "src/core/logging.py": {
+    "mtime": 1796284973.3727365,
+    "seen": 1796285053.6940947,
+    "ast_hash": "e546389ce5a27d424097c4647271dfcb",
+    "semantic_hash": ""
+  },
+  "src/core/parallel.py": {
+    "mtime": 1796295548.161083,
+    "seen": 1796295870.51888,
+    "ast_hash": "f7bfe72422d94acdd7b610071d8fa8ee",
+    "semantic_hash": ""
+  },
+  "src/core/settings.py": {
+    "mtime": 1796281944.0338001,
+    "seen": 1796284263.984135,
+    "ast_hash": "cecb4dd4d2a2c4fdcdb5cc482b8f4ad6",
+    "semantic_hash": ""
+  },
+  "src/ease/__init__.py": {
+    "mtime": 1796293935.649486,
+    "seen": 1796295870.519727,
+    "ast_hash": "adc4648e7701ac1a5019a6d9725236ea",
+    "semantic_hash": ""
+  },
+  "src/ease/common.py": {
+    "mtime": 1796293782.4265378,
+    "seen": 1796295870.5197313,
+    "ast_hash": "fdf299fb3a7a84ae1d67eb203bfc72b9",
+    "semantic_hash": ""
+  },
+  "src/ease/report.py": {
+    "mtime": 1796293893.5239396,
+    "seen": 1796295870.5197353,
+    "ast_hash": "b2885d78c90392fc4e4f1c5c36ab6004",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_assumptions.py": {
+    "mtime": 1796297654.7135744,
+    "seen": 1796298041.2837596,
+    "ast_hash": "1e7fd87095f23044f1f4734c63cf770d",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_data.py": {
+    "mtime": 1796293782.4265378,
+    "seen": 1796295870.519743,
+    "ast_hash": "9905d21443ac04546d7d926c75c57d54",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_ease.py": {
+    "mtime": 1796297654.7135744,
+    "seen": 1796298041.2840924,
+    "ast_hash": "9314ec4deb40d044b1d4d3f9195def71",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_robustness.py": {
+    "mtime": 1796297654.7135744,
+    "seen": 1796298041.2844205,
+    "ast_hash": "b0538a2d8b0a903c3f167599f966e685",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_simulation.py": {
+    "mtime": 1796297654.7135744,
+    "seen": 1796298041.2844236,
+    "ast_hash": "f0cefd5fd976e440b8aea0b39dbd7873",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_theory.py": {
+    "mtime": 1796298132.4348595,
+    "seen": 1796298531.608863,
+    "ast_hash": "c5dee6368502b3001ead4ed2b0e87c8f",
+    "semantic_hash": ""
+  },
+  "src/eda/__init__.py": {
+    "mtime": 1796295548.254322,
+    "seen": 1796295870.519767,
+    "ast_hash": "8d70b98cc903e1ecca0bf991f7d2ec9f",
+    "semantic_hash": ""
+  },
+  "src/eda/common.py": {
+    "mtime": 1796283503.8621473,
+    "seen": 1796284263.9849243,
+    "ast_hash": "5658429c83efc72f451b900c0493ef4c",
+    "semantic_hash": ""
+  },
+  "src/eda/report.py": {
+    "mtime": 1796295548.2710862,
+    "seen": 1796295870.5201793,
+    "ast_hash": "78a02281989f4eb8da986def43009eb9",
+    "semantic_hash": ""
+  },
+  "src/eda/steps_data.py": {
+    "mtime": 1796297693.344237,
+    "seen": 1796298041.2853804,
+    "ast_hash": "1de178a23635cda32da67acad3204041",
+    "semantic_hash": ""
+  },
+  "src/eda/steps_explore.py": {
+    "mtime": 1796297936.6298413,
+    "seen": 1796298041.2853835,
+    "ast_hash": "bded66df88c8b2550ec5f92ecedcb302",
+    "semantic_hash": ""
+  },
+  "src/eda/steps_tail.py": {
+    "mtime": 1796297654.7135744,
+    "seen": 1796298041.2853866,
+    "ast_hash": "7023e975ea8d253048b08f2fa85e0c7f",
+    "semantic_hash": ""
+  },
+  "test/data/api_snapshot.json": {
+    "mtime": 1796282210.9812043,
+    "seen": 1796284263.9874222,
+    "ast_hash": "c9f16c60393cd469fa48909a3261088e",
+    "semantic_hash": ""
+  },
+  "test/test_api_compat.py": {
+    "mtime": 1796283652.0784392,
+    "seen": 1796284263.9874268,
+    "ast_hash": "eb4ec761bf85c22ae50ddb095abc6192",
+    "semantic_hash": ""
+  },
+  "test/test_cache.py": {
+    "mtime": 1796284980.209764,
+    "seen": 1796285053.7179136,
+    "ast_hash": "6a7d8022aee613a6afa64212e4e1bbd8",
+    "semantic_hash": ""
+  },
+  "test/test_cli.py": {
+    "mtime": 1796283629.8988366,
+    "seen": 1796284263.9874334,
+    "ast_hash": "ea258c04333c0169df655b49023fbb73",
+    "semantic_hash": ""
+  },
+  "test/test_parallel.py": {
+    "mtime": 1796284961.9451602,
+    "seen": 1796285053.7222457,
+    "ast_hash": "7c825c8acf3d2d7c5829db688358d2fa",
+    "semantic_hash": ""
+  },
+  "test/test_vectorized.py": {
+    "mtime": 1796284961.9461575,
+    "seen": 1796285053.7231174,
+    "ast_hash": "50a90e72250f6a9a71689fa164af4f93",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E0_consistency.pdf": {
+    "mtime": 1796298310.057732,
+    "seen": 1796298531.619879,
+    "ast_hash": "ffb1e9e5e9fccfe83612d21cc9e14325",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E0a_configurations.pdf": {
+    "mtime": 1796298304.7915213,
+    "seen": 1796298531.6198823,
+    "ast_hash": "91c8f8369f6407574021468b04b4e1e3",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E0b_k_exponent.pdf": {
+    "mtime": 1796298311.091032,
+    "seen": 1796298531.6198847,
+    "ast_hash": "376885bf3c2f5838ed64f9448b3f34a4",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E0c_methods.pdf": {
+    "mtime": 1796298312.4263186,
+    "seen": 1796298531.619887,
+    "ast_hash": "d75184cf0194b4fd9d7fdf02fbb00675",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E1_data_overview.pdf": {
+    "mtime": 1796298314.407442,
+    "seen": 1796298531.6198893,
+    "ast_hash": "6b35153f82d57516e6c593782fe557a9",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E1b_gpd_shape.pdf": {
+    "mtime": 1796298316.2407343,
+    "seen": 1796298531.6198912,
+    "ast_hash": "23bf47c47933c53b14bae15744b12a8a",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E2_ease_result.pdf": {
+    "mtime": 1796298321.6574585,
+    "seen": 1796298531.619893,
+    "ast_hash": "3d966246d82480c0317a45478f411db1",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E2b_gamma_vs_k.pdf": {
+    "mtime": 1796298348.8057957,
+    "seen": 1796298531.619895,
+    "ast_hash": "5470597719079b93592c4679e4c7170e",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E3_robustness.pdf": {
+    "mtime": 1796298351.4052472,
+    "seen": 1796298531.6199,
+    "ast_hash": "78cd90ebadce2918e603810591117649",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E3b_consensus_dag.pdf": {
+    "mtime": 1796298352.538541,
+    "seen": 1796298531.6199024,
+    "ast_hash": "1342ead489c211abec58044df7ea2666",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E3c_bootstrap_sid.pdf": {
+    "mtime": 1796298356.2101507,
+    "seen": 1796298531.6199043,
+    "ast_hash": "f388f408aaf06cb61a526efd7f717d51",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E3d_time_direction.pdf": {
+    "mtime": 1796298360.2384903,
+    "seen": 1796298531.6199062,
+    "ast_hash": "57e1459b4195dc0863ebb48d1580dd58",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4_assumption_checks.pdf": {
+    "mtime": 1796298365.121148,
+    "seen": 1796298531.6199083,
+    "ast_hash": "c8040101760647df0d8ebd6aedaf0008",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E5_violation_experiments.pdf": {
+    "mtime": 1796298382.320544,
+    "seen": 1796298531.6199234,
+    "ast_hash": "a6429c052f03ddbd8e8519e2db804093",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/EASE_report.pdf": {
+    "mtime": 1796298385.1199684,
+    "seen": 1796298531.6199253,
+    "ast_hash": "84d463353d4e9ba4d0f5453bb580469b",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E0_consistency.png": {
+    "mtime": 1796298309.374925,
+    "seen": 1796298531.6426308,
+    "ast_hash": "1b0ded44205b3cab6a6ca9082b4cc36c",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E0a_configurations.png": {
+    "mtime": 1796298302.5922813,
+    "seen": 1796298531.642634,
+    "ast_hash": "4ac52e9fd25f6813385830fce0dc7040",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E0b_k_exponent.png": {
+    "mtime": 1796298310.6406882,
+    "seen": 1796298531.6426368,
+    "ast_hash": "748409b40074db3bca60b879af6e5caa",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E0c_methods.png": {
+    "mtime": 1796298311.9077888,
+    "seen": 1796298531.6426394,
+    "ast_hash": "3dc1c985ada2323a60956d1c362f76e0",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E1_data_overview.png": {
+    "mtime": 1796298313.6074893,
+    "seen": 1796298531.6426418,
+    "ast_hash": "78fb7c27f680812f9619d9966131b3fd",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E1b_gpd_shape.png": {
+    "mtime": 1796298315.5073974,
+    "seen": 1796298531.642644,
+    "ast_hash": "0a4303b7c776404dbc4c23d6ef73fbf1",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E2_ease_result.png": {
+    "mtime": 1796298320.5070622,
+    "seen": 1796298531.642646,
+    "ast_hash": "861f56f96b25a75ce7ab2df987fe4e99",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E2b_gamma_vs_k.png": {
+    "mtime": 1796298348.389052,
+    "seen": 1796298531.6426485,
+    "ast_hash": "5c0fae8221ccf3a197dbd1f4cd97a051",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E3_robustness.png": {
+    "mtime": 1796298350.3011966,
+    "seen": 1796298531.6426537,
+    "ast_hash": "7efa68c5071098d51b4c297d42e4455f",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E3b_consensus_dag.png": {
+    "mtime": 1796298351.9744947,
+    "seen": 1796298531.6426558,
+    "ast_hash": "46b3e6d0c676a89c00a1cbb8f1d1c8dc",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E3c_bootstrap_sid.png": {
+    "mtime": 1796298355.5550487,
+    "seen": 1796298531.6426578,
+    "ast_hash": "91fa05d8382937f4db7925d3fb158432",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E3d_time_direction.png": {
+    "mtime": 1796298359.5217361,
+    "seen": 1796298531.6426601,
+    "ast_hash": "775695eee1ffd63cf3530f49e10d1b79",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4_assumption_checks.png": {
+    "mtime": 1796298363.7882416,
+    "seen": 1796298531.6426623,
+    "ast_hash": "96d8aadf88da60a3135aa6e2a88070c9",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E5_violation_experiments.png": {
+    "mtime": 1796298381.2201295,
+    "seen": 1796298531.6426773,
+    "ast_hash": "238f879f7fd5f6562085f00d1a3d489f",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_555512d63a8b.meta.json": {
+    "mtime": 1796284609.0698376,
+    "seen": 1796285053.6823769,
+    "ast_hash": "c84342443bc3d5f7a5885d5fd386ade9",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_real_a56b79910b79.meta.json": {
+    "mtime": 1796284732.0973148,
+    "seen": 1796285053.684414,
+    "ast_hash": "edc17153e4f09f08d029738e0676c37d",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_mc_7fe01967dd12.meta.json": {
+    "mtime": 1796284923.4523115,
+    "seen": 1796285053.6844265,
+    "ast_hash": "522dfefbc0dad6bf122ce097cc2232bc",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_methods_5be35e45d480.meta.json": {
+    "mtime": 1796284692.9459505,
+    "seen": 1796285053.6860662,
+    "ast_hash": "5ec8c3c97d02946e17a7385d63455203",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E0c_methods.pdf": {
+    "mtime": 1796295416.7469468,
+    "seen": 1796295870.5334096,
+    "ast_hash": "742aa4d81f2f7cd7489a0b0c2b35812e",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E0c_methods.png": {
+    "mtime": 1796295415.4393806,
+    "seen": 1796295870.5413742,
+    "ast_hash": "b03c4049d2ab1d7346e4c3e70c9a4f95",
+    "semantic_hash": ""
+  },
+  ".claude/skills/bieu-do-chan-doan/scripts/check_math_labels.py": {
+    "mtime": 1796293507.5177612,
+    "seen": 1796295870.5114589,
+    "ast_hash": "478b7a0dbaded8af04181eb2bf14b598",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_1a4999f41dd1.meta.json": {
+    "mtime": 1796295320.0112422,
+    "seen": 1796295870.511472,
+    "ast_hash": "d7561b2675995ddcdb7cc677e7c32b62",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_real_400fc3a87bf9.meta.json": {
+    "mtime": 1796295585.3049245,
+    "seen": 1796295870.5132337,
+    "ast_hash": "03e9dfddce7c11cfd9459667e6ea2ef1",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_mc_c67858945665.meta.json": {
+    "mtime": 1796295812.9446948,
+    "seen": 1796295870.514518,
+    "ast_hash": "2295888297ba220e36c4b2d4e5f7d4ab",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_methods_eda4401cdc12.meta.json": {
+    "mtime": 1796295411.7791593,
+    "seen": 1796295870.5153198,
+    "ast_hash": "d5e582c01989ed985e7b664f8d004818",
+    "semantic_hash": ""
+  },
+  "data/interim/limits_clip_sim_6918d8911b8f.meta.json": {
+    "mtime": 1796294935.2270489,
+    "seen": 1796295870.5153246,
+    "ast_hash": "9cd69a2c1c46e7154a3e29e8b3c93849",
+    "semantic_hash": ""
+  },
+  "scripts/build_ease_notebooks.py": {
+    "mtime": 1796296205.6182148,
+    "seen": 1796296670.5912452,
+    "ast_hash": "699aeb9bffe57753fec3269c1f7cd103",
+    "semantic_hash": ""
+  },
+  "scripts/raw_latex_strings.py": {
+    "mtime": 1796287875.1532595,
+    "seen": 1796295870.5167773,
+    "ast_hash": "49e611ea5c662089847d4eb3aed7b4f7",
+    "semantic_hash": ""
+  },
+  "scripts/unicode_math_to_latex.py": {
+    "mtime": 1796295528.6336713,
+    "seen": 1796295870.516781,
+    "ast_hash": "cd42cf4c5ebc0e1a578f85a78cf46661",
+    "semantic_hash": ""
+  },
+  "src/causal/assumptions.py": {
+    "mtime": 1796288155.9414327,
+    "seen": 1796295870.517966,
+    "ast_hash": "7c33fb39ae18ca9e480b173af76709e6",
+    "semantic_hash": ""
+  },
+  "src/diag_plots.py": {
+    "mtime": 1796297666.5124972,
+    "seen": 1796298041.2827694,
+    "ast_hash": "d8b5bce07ed5b2bb307834d0e7f11e1c",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_filters.py": {
+    "mtime": 1796294402.5551457,
+    "seen": 1796295870.5197499,
+    "ast_hash": "5e56ed606cee35d52f9360049276d159",
+    "semantic_hash": ""
+  },
+  "src/ease/steps_limits.py": {
+    "mtime": 1796297654.7135744,
+    "seen": 1796298041.2844174,
+    "ast_hash": "818d26a2b265ecc9dfa782b4490dd75f",
+    "semantic_hash": ""
+  },
+  "src/filtering/__init__.py": {
+    "mtime": 1796293294.0327816,
+    "seen": 1796295870.5202024,
+    "ast_hash": "b5f741e69925b898d5089bf5bcccbf63",
+    "semantic_hash": ""
+  },
+  "src/filtering/censored_garch.py": {
+    "mtime": 1796295548.421292,
+    "seen": 1796295870.5202057,
+    "ast_hash": "689837b40aaab494031afb91f3ea1fce",
+    "semantic_hash": ""
+  },
+  "src/filtering/factors.py": {
+    "mtime": 1796295548.4377565,
+    "seen": 1796295870.5202105,
+    "ast_hash": "c3ddc419bc65f29c45d95d0d586aedb8",
+    "semantic_hash": ""
+  },
+  "src/filtering/timeseries.py": {
+    "mtime": 1796295548.4580417,
+    "seen": 1796295870.5202153,
+    "ast_hash": "dd5f23a058e9a829c24212547097d876",
+    "semantic_hash": ""
+  },
+  "src/warehouse/__init__.py": {
+    "mtime": 1796295548.577291,
+    "seen": 1796295870.5224104,
+    "ast_hash": "1db261cf8b9635e093db24a128fa9ea2",
+    "semantic_hash": ""
+  },
+  "test/test_assumptions.py": {
+    "mtime": 1796293474.4830077,
+    "seen": 1796295870.5234666,
+    "ast_hash": "83b4622c5f9d979caea899109009eeff",
+    "semantic_hash": ""
+  },
+  "test/test_filtering.py": {
+    "mtime": 1796293472.3817627,
+    "seen": 1796295870.5250418,
+    "ast_hash": "5eaa8e07c8c5dd4c058aeca70f94b0ba",
+    "semantic_hash": ""
+  },
+  "test/test_limits_filters.py": {
+    "mtime": 1796296233.0350206,
+    "seen": 1796296670.6098485,
+    "ast_hash": "7955547ec8eeae62ac993023f37f72d5",
+    "semantic_hash": ""
+  },
+  "test/test_warehouse.py": {
+    "mtime": 1796293166.3667786,
+    "seen": 1796295870.5267015,
+    "ast_hash": "6fb08fb2aa38c6081dd47655e2831bd3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/bieu-do-chan-doan/SKILL.md": {
+    "mtime": 1796293508.9134634,
+    "seen": 1796295870.5267067,
+    "ast_hash": "b82cfcbb27f27a13c77d5866f6020b3a",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E2c_baselines.pdf": {
+    "mtime": 1796295550.4265466,
+    "seen": 1796295870.5334277,
+    "ast_hash": "458a19d33a8da8dcf9cccbce105cf8cd",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4b_noise_independence_daily_raw.pdf": {
+    "mtime": 1796295650.9699993,
+    "seen": 1796295870.5334637,
+    "ast_hash": "1c998465816eac80f33c954596a6be50",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4b_noise_independence_weekly.pdf": {
+    "mtime": 1796295664.8770454,
+    "seen": 1796295870.533473,
+    "ast_hash": "f468f0e954a9fd76c12c7797fb94f2aa",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4b_noise_rv_daily_raw.pdf": {
+    "mtime": 1796295654.8823793,
+    "seen": 1796295870.5334787,
+    "ast_hash": "338e4eedcee88dbdb79ce12541c8fa8d",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4b_noise_rv_weekly.pdf": {
+    "mtime": 1796295667.1306367,
+    "seen": 1796295870.533484,
+    "ast_hash": "b1df8fbaf4ccac6c12cd677cad1ab08a",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4b_von_mises_daily_raw.pdf": {
+    "mtime": 1796295660.9605503,
+    "seen": 1796295870.5334892,
+    "ast_hash": "357a16a99d4cf48cf2d0426c262e4f6e",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/E4b_von_mises_weekly.pdf": {
+    "mtime": 1796295671.8351207,
+    "seen": 1796295870.533497,
+    "ast_hash": "86d411dc09e9a7d31eb4bd064c6c2b1f",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E2c_baselines.png": {
+    "mtime": 1796295547.6496403,
+    "seen": 1796295870.5413876,
+    "ast_hash": "d5e22ee4480896d54bb77302ee2f3e08",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4b_noise_independence_daily_raw.png": {
+    "mtime": 1796295647.4010694,
+    "seen": 1796295870.5414047,
+    "ast_hash": "e58eb21282e0000922eaa878002a3f03",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4b_noise_independence_weekly.png": {
+    "mtime": 1796295663.2520707,
+    "seen": 1796295870.5414078,
+    "ast_hash": "da7b9bab313e758df170ab1fa54fcb1d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4b_noise_rv_daily_raw.png": {
+    "mtime": 1796295652.9011974,
+    "seen": 1796295870.5414102,
+    "ast_hash": "c3ee6a3a9f65e8874f3ff34e90246080",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4b_noise_rv_weekly.png": {
+    "mtime": 1796295665.8339176,
+    "seen": 1796295870.5414126,
+    "ast_hash": "83b18099cf170fdae069ad6ab5782102",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4b_von_mises_daily_raw.png": {
+    "mtime": 1796295657.1222622,
+    "seen": 1796295870.541415,
+    "ast_hash": "e4a75df4334b5c98c76b8581ee3f0f7b",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/E4b_von_mises_weekly.png": {
+    "mtime": 1796295669.1158617,
+    "seen": 1796295870.5414171,
+    "ast_hash": "3b7dc9f7e3f8d7688e1447442e63e6d5",
+    "semantic_hash": ""
+  },
+  "data/interim/limits_clip_sim_24104d4927cc.meta.json": {
+    "mtime": 1796296498.917757,
+    "seen": 1796296670.589673,
+    "ast_hash": "1a50465bab65bfca2695a3dca288fc7c",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F1_clustering.pdf": {
+    "mtime": 1796295865.9190576,
+    "seen": 1796296670.6215024,
+    "ast_hash": "b65c3e319643cb781a50bdf4e23364a9",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F2_garch_params.pdf": {
+    "mtime": 1796296130.8375697,
+    "seen": 1796296670.6215055,
+    "ast_hash": "570f3f2465265c4f726143a306df7133",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F3_censored_garch.pdf": {
+    "mtime": 1796296580.1887512,
+    "seen": 1796296670.6215081,
+    "ast_hash": "6880442e1eee9cbb45428733526bcb98",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F4_factors.pdf": {
+    "mtime": 1796296178.5030782,
+    "seen": 1796296670.62151,
+    "ast_hash": "b2e4e8a8aa4299778b3f87920d3d9090",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_assumptions.pdf": {
+    "mtime": 1796296198.215776,
+    "seen": 1796296670.6215122,
+    "ast_hash": "116fd3dfd3c5ad6313d8d38d5ca3dd88",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_ar.pdf": {
+    "mtime": 1796296222.8497827,
+    "seen": 1796296670.6215148,
+    "ast_hash": "97c197a0ed12f2d0f23290eef4eda12b",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_ar_garch.pdf": {
+    "mtime": 1796296255.6602285,
+    "seen": 1796296670.6215167,
+    "ast_hash": "ff5ce784b50bf0d80933710ed6285407",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_arma.pdf": {
+    "mtime": 1796296235.1374109,
+    "seen": 1796296670.6215186,
+    "ast_hash": "cf7261f9400b88e79062a9aef67ff5ef",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_arma_garch.pdf": {
+    "mtime": 1796296267.18093,
+    "seen": 1796296670.621521,
+    "ast_hash": "69e3140c1ac27b7f4bdcb866cb971948",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_fa.pdf": {
+    "mtime": 1796296322.5271478,
+    "seen": 1796296670.6215227,
+    "ast_hash": "7e700876ed23acf0f96e973e552c1427",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_garch_censored.pdf": {
+    "mtime": 1796296295.4461808,
+    "seen": 1796296670.6215248,
+    "ast_hash": "f2273da5b9240c2505b85bb213677186",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_garch_plain.pdf": {
+    "mtime": 1796296282.3907442,
+    "seen": 1796296670.6215267,
+    "ast_hash": "3f379ebee76f1c7afc3b173a5def4ab9",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_loo.pdf": {
+    "mtime": 1796296335.2113717,
+    "seen": 1796296670.6215286,
+    "ast_hash": "86bc739734812395596020624521f2ee",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_pca.pdf": {
+    "mtime": 1796296309.0084515,
+    "seen": 1796296670.6215312,
+    "ast_hash": "68105d84e2732cb13d906de0a1306b28",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_pca_aug.pdf": {
+    "mtime": 1796296362.7095253,
+    "seen": 1796296670.6215336,
+    "ast_hash": "999ed19017a5888f65c036ae784d22bd",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_independence_raw.pdf": {
+    "mtime": 1796296206.9082377,
+    "seen": 1796296670.6215355,
+    "ast_hash": "32b784c40f4838ca75c564ed771f3da8",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_ar.pdf": {
+    "mtime": 1796296226.2137716,
+    "seen": 1796296670.6215377,
+    "ast_hash": "9dbbfefc6e694c4fbccb824efe9d8bb4",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_ar_garch.pdf": {
+    "mtime": 1796296259.9393132,
+    "seen": 1796296670.6215396,
+    "ast_hash": "30a8745da3786016b9b275ba0e5cab5b",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_arma.pdf": {
+    "mtime": 1796296241.009516,
+    "seen": 1796296670.6215413,
+    "ast_hash": "ea0a81ac141ceb3c327e6c76ea81ca8f",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_arma_garch.pdf": {
+    "mtime": 1796296271.6280594,
+    "seen": 1796296670.6215436,
+    "ast_hash": "8268c715c2d195e5fc65105ac6f9e4d8",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_fa.pdf": {
+    "mtime": 1796296325.7273467,
+    "seen": 1796296670.6215456,
+    "ast_hash": "7ba2e40e36b51cdc6f0f23cd795594f9",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_garch_censored.pdf": {
+    "mtime": 1796296299.3182375,
+    "seen": 1796296670.6215472,
+    "ast_hash": "01650204069e893f10680f5835d4f29a",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_garch_plain.pdf": {
+    "mtime": 1796296285.9808435,
+    "seen": 1796296670.6215494,
+    "ast_hash": "8e0f3f12d0ee4c85f7f7331c6977535e",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_loo.pdf": {
+    "mtime": 1796296340.1400583,
+    "seen": 1796296670.6215513,
+    "ast_hash": "0c99a752f18aee2e91c0ce42ca45e787",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_pca.pdf": {
+    "mtime": 1796296312.55763,
+    "seen": 1796296670.621553,
+    "ast_hash": "6afaf787263a7693be7ea6ee6eb73a55",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_pca_aug.pdf": {
+    "mtime": 1796296366.1532671,
+    "seen": 1796296670.6215549,
+    "ast_hash": "f2f0d94bf92fbd39ef60c96f7e3408b1",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_noise_rv_raw.pdf": {
+    "mtime": 1796296210.484303,
+    "seen": 1796296670.621557,
+    "ast_hash": "ef27e20493ec62cca50b39fb255002b9",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_order_agreement.pdf": {
+    "mtime": 1796296201.7662985,
+    "seen": 1796296670.6215591,
+    "ast_hash": "d7dd2ec7aa8a3f700fe02e9213c74e22",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_ar.pdf": {
+    "mtime": 1796296230.314043,
+    "seen": 1796296670.6215608,
+    "ast_hash": "2ead28496fec952a8494d8e095bcbddb",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_ar_garch.pdf": {
+    "mtime": 1796296263.3355985,
+    "seen": 1796296670.621563,
+    "ast_hash": "312e88653f55ff806ce06f9ac8940642",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_arma.pdf": {
+    "mtime": 1796296248.4879746,
+    "seen": 1796296670.621565,
+    "ast_hash": "77e50337129e30b3b158681193c7cb25",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_arma_garch.pdf": {
+    "mtime": 1796296276.6777093,
+    "seen": 1796296670.6215672,
+    "ast_hash": "46214bf38f460766cfa84e8959786c91",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_fa.pdf": {
+    "mtime": 1796296329.7539551,
+    "seen": 1796296670.621569,
+    "ast_hash": "5c55d135be7744d40d9689cc75d6e088",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_garch_censored.pdf": {
+    "mtime": 1796296304.2144642,
+    "seen": 1796296670.621571,
+    "ast_hash": "5ac24af1dffb04d994ae94ebc87127ca",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_garch_plain.pdf": {
+    "mtime": 1796296290.2290745,
+    "seen": 1796296670.621573,
+    "ast_hash": "1caac2870b1e57e30b39679d2f2fa39f",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_loo.pdf": {
+    "mtime": 1796296348.5221045,
+    "seen": 1796296670.6215746,
+    "ast_hash": "8015d79b684b6c0ccd2924fbfafe1f20",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_pca.pdf": {
+    "mtime": 1796296317.200775,
+    "seen": 1796296670.6215768,
+    "ast_hash": "50d0f4a1b5e8eede9d51780c2bec2bfe",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_pca_aug.pdf": {
+    "mtime": 1796296369.9742448,
+    "seen": 1796296670.6215785,
+    "ast_hash": "db8a8ff79dfdaa3c355e2f473b66f2d2",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/F5_von_mises_raw.pdf": {
+    "mtime": 1796296216.3454683,
+    "seen": 1796296670.6215806,
+    "ast_hash": "91e0c88f1633dd9cef590f02cc9c49ae",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L1_limit_hits.pdf": {
+    "mtime": 1796296543.4477715,
+    "seen": 1796296670.6215825,
+    "ast_hash": "e4b45b4181e712b46d6535d92b5afe8b",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_assumptions.pdf": {
+    "mtime": 1796296587.371919,
+    "seen": 1796296670.6215844,
+    "ast_hash": "dfaea6dea9c6a822807851f47468b062",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_noise_independence_daily_first.pdf": {
+    "mtime": 1796296594.5755734,
+    "seen": 1796296670.621586,
+    "ast_hash": "7bc9a006d2efb205d8426413b659e8c2",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_noise_independence_daily_no_limit.pdf": {
+    "mtime": 1796296600.8385923,
+    "seen": 1796296670.6215882,
+    "ast_hash": "da3ec06db55701cc663ec73737cf9294",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_noise_independence_garch_censored.pdf": {
+    "mtime": 1796296614.6414356,
+    "seen": 1796296670.62159,
+    "ast_hash": "6c6fc1d06928b81509c95e840e9d6c9a",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_noise_independence_weekly.pdf": {
+    "mtime": 1796296607.3144045,
+    "seen": 1796296670.621592,
+    "ast_hash": "1a61b6a787a53d70f7ee6389ec33d099",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_von_mises_daily_first.pdf": {
+    "mtime": 1796296590.3669682,
+    "seen": 1796296670.621594,
+    "ast_hash": "e6db145eb652cda6cf9a8c28901d1d5c",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_von_mises_daily_no_limit.pdf": {
+    "mtime": 1796296597.4989705,
+    "seen": 1796296670.6215956,
+    "ast_hash": "7901424288bda41928d5eeeaa4aaaf0e",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_von_mises_garch_censored.pdf": {
+    "mtime": 1796296610.4378583,
+    "seen": 1796296670.6215975,
+    "ast_hash": "9ba83d3b5e5a6d6d370c484c970123a1",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L2_von_mises_weekly.pdf": {
+    "mtime": 1796296603.867105,
+    "seen": 1796296670.6215994,
+    "ast_hash": "f204acc67f1e7e435e2b2160382952d2",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L3_estimation.pdf": {
+    "mtime": 1796296620.758816,
+    "seen": 1796296670.6216013,
+    "ast_hash": "102e2f54536a6f739dacabb791877da4",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L4_order_agreement.pdf": {
+    "mtime": 1796296633.8830688,
+    "seen": 1796296670.621603,
+    "ast_hash": "68bb6a84cb258a97f72f4f2c88eec185",
+    "semantic_hash": ""
+  },
+  "report/pdf/ease/L4_stability.pdf": {
+    "mtime": 1796296634.6942258,
+    "seen": 1796296670.6216052,
+    "ast_hash": "f5dcfda96921b993832cd7bb2aa9421d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F1_clustering.png": {
+    "mtime": 1796295864.8299766,
+    "seen": 1796296670.6355093,
+    "ast_hash": "155069c9befdfa35a83402ae8e4e76cd",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F2_garch_params.png": {
+    "mtime": 1796296129.7965896,
+    "seen": 1796296670.6355124,
+    "ast_hash": "5d871905f001b6a11a31340b36c23585",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F3_censored_garch.png": {
+    "mtime": 1796296579.018478,
+    "seen": 1796296670.635515,
+    "ast_hash": "9cd2f4da6c984651e9386f08c7610aef",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F4_factors.png": {
+    "mtime": 1796296175.9207788,
+    "seen": 1796296670.6355171,
+    "ast_hash": "e94ab9a22e4770496f96de3a1bf40011",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_assumptions.png": {
+    "mtime": 1796296195.340005,
+    "seen": 1796296670.63552,
+    "ast_hash": "d92cfd9cd8fe18e23eb1aa9abcd3821e",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_ar.png": {
+    "mtime": 1796296219.3627336,
+    "seen": 1796296670.6355221,
+    "ast_hash": "f05232e8de01626b91c1d9cbfe5212f1",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_ar_garch.png": {
+    "mtime": 1796296252.2563677,
+    "seen": 1796296670.6355245,
+    "ast_hash": "c8bcb51e4b65a1e87418e56255a9f08f",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_arma.png": {
+    "mtime": 1796296232.110253,
+    "seen": 1796296670.6355264,
+    "ast_hash": "3fa3fa2f0d29ab7022d05289c072e3ae",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_arma_garch.png": {
+    "mtime": 1796296265.2509208,
+    "seen": 1796296670.6355288,
+    "ast_hash": "820cd308f37e2d939bebf06f3bac9d75",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_fa.png": {
+    "mtime": 1796296319.9622812,
+    "seen": 1796296670.6355305,
+    "ast_hash": "9bc9dfcf20fce085e5a040da08c0cc81",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_garch_censored.png": {
+    "mtime": 1796296292.7359023,
+    "seen": 1796296670.6355329,
+    "ast_hash": "d941f5df9b38dbb38b2089bab368f2e0",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_garch_plain.png": {
+    "mtime": 1796296279.4480128,
+    "seen": 1796296670.6355345,
+    "ast_hash": "99465768dcf05de3a90268fdf9004d61",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_loo.png": {
+    "mtime": 1796296332.3538637,
+    "seen": 1796296670.6355367,
+    "ast_hash": "695bbf24edd3c307ffd85cf481afc686",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_pca.png": {
+    "mtime": 1796296306.628399,
+    "seen": 1796296670.6355386,
+    "ast_hash": "b2ac241fc4e117dc56a1f3d7a2ffc48d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_pca_aug.png": {
+    "mtime": 1796296356.2236073,
+    "seen": 1796296670.6355407,
+    "ast_hash": "d28fea8797bc6465a9808070f17e3b2d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_independence_raw.png": {
+    "mtime": 1796296203.583876,
+    "seen": 1796296670.6355429,
+    "ast_hash": "c58ce04f7d3594cc546b3c1e762cc9fb",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_ar.png": {
+    "mtime": 1796296224.426295,
+    "seen": 1796296670.6355448,
+    "ast_hash": "4d299fc220afdffb1117ba640974acd0",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_ar_garch.png": {
+    "mtime": 1796296258.073888,
+    "seen": 1796296670.6355467,
+    "ast_hash": "6d0c80753c0d6d8ec268743a2f7a8ad6",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_arma.png": {
+    "mtime": 1796296238.0981717,
+    "seen": 1796296670.6355486,
+    "ast_hash": "a2eadfe3fb934b1e7130a8362a164ed9",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_arma_garch.png": {
+    "mtime": 1796296268.8272924,
+    "seen": 1796296670.6355507,
+    "ast_hash": "33166ff21cf5c99e9a40040921d0f03f",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_fa.png": {
+    "mtime": 1796296323.8975375,
+    "seen": 1796296670.6355531,
+    "ast_hash": "5e70e407b25bb3fbef81511fe9f3f546",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_garch_censored.png": {
+    "mtime": 1796296297.22853,
+    "seen": 1796296670.6355548,
+    "ast_hash": "f31c0d17a8ea2e8cb6dad239c3e65d94",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_garch_plain.png": {
+    "mtime": 1796296283.8930387,
+    "seen": 1796296670.635557,
+    "ast_hash": "4c9225b9817e09c858a277738e44c076",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_loo.png": {
+    "mtime": 1796296337.510469,
+    "seen": 1796296670.6355588,
+    "ast_hash": "cfe46fbbee36e0381c20f8f51419c92d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_pca.png": {
+    "mtime": 1796296310.3361104,
+    "seen": 1796296670.6355608,
+    "ast_hash": "fb6f9c59abb325b629c5b9e2a86b092b",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_pca_aug.png": {
+    "mtime": 1796296364.6744535,
+    "seen": 1796296670.6355624,
+    "ast_hash": "b8db3e54466b9def1f3bff7375b834cb",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_noise_rv_raw.png": {
+    "mtime": 1796296208.4867525,
+    "seen": 1796296670.6355643,
+    "ast_hash": "50d8fb40bfc237d25c202c39ad073bb4",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_order_agreement.png": {
+    "mtime": 1796296199.9662464,
+    "seen": 1796296670.6355662,
+    "ast_hash": "b5ba164cacc0583a6c377c9c7c870d63",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_ar.png": {
+    "mtime": 1796296228.57766,
+    "seen": 1796296670.6355684,
+    "ast_hash": "479902373ac23c74e07261db2a324397",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_ar_garch.png": {
+    "mtime": 1796296261.87885,
+    "seen": 1796296670.6355708,
+    "ast_hash": "68942302935b72dfcabe73dd881bd8a3",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_arma.png": {
+    "mtime": 1796296245.0374854,
+    "seen": 1796296670.6355724,
+    "ast_hash": "1845f9af869a350be2bce67f2c0e2558",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_arma_garch.png": {
+    "mtime": 1796296274.0516267,
+    "seen": 1796296670.6355746,
+    "ast_hash": "a30204e71a2723fa8319d47f17bdac21",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_fa.png": {
+    "mtime": 1796296327.6425889,
+    "seen": 1796296670.6355765,
+    "ast_hash": "c386988bcac99f4a9cd2b77e56c3f26e",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_garch_censored.png": {
+    "mtime": 1796296301.2505915,
+    "seen": 1796296670.6355784,
+    "ast_hash": "7c0b802ef0cf21b56d5a8295d54f0e31",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_garch_plain.png": {
+    "mtime": 1796296287.9390488,
+    "seen": 1796296670.6355803,
+    "ast_hash": "88a92a7b5257109c285e970c4095fef7",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_loo.png": {
+    "mtime": 1796296342.6897736,
+    "seen": 1796296670.6355824,
+    "ast_hash": "5bf7c95d19a458f6f30eaf88ae2c9c1d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_pca.png": {
+    "mtime": 1796296314.6975436,
+    "seen": 1796296670.6355846,
+    "ast_hash": "d1c4511d866e8d3244b8f61cca0eb129",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_pca_aug.png": {
+    "mtime": 1796296368.0909271,
+    "seen": 1796296670.6355863,
+    "ast_hash": "b21e7e35f94c1e1a8946876423e47867",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/F5_von_mises_raw.png": {
+    "mtime": 1796296212.8148882,
+    "seen": 1796296670.6355882,
+    "ast_hash": "cafb1c72d947d39a22384707927b484e",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L1_limit_hits.png": {
+    "mtime": 1796296542.230591,
+    "seen": 1796296670.63559,
+    "ast_hash": "515cb688e6d80c44f7dcf62ec958f43a",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_assumptions.png": {
+    "mtime": 1796296585.8656058,
+    "seen": 1796296670.6355922,
+    "ast_hash": "ec2d7a07addbcd90fdeafb988a05203f",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_noise_independence_daily_first.png": {
+    "mtime": 1796296592.436368,
+    "seen": 1796296670.635594,
+    "ast_hash": "f429747078df0cb3f7c246a62d7de1c6",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_noise_independence_daily_no_limit.png": {
+    "mtime": 1796296599.0205688,
+    "seen": 1796296670.6355963,
+    "ast_hash": "960389bff2fe1bafdcd570a1e47733a9",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_noise_independence_garch_censored.png": {
+    "mtime": 1796296612.858924,
+    "seen": 1796296670.6355984,
+    "ast_hash": "df34408a4f5b7e70b6baf17b3be1df51",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_noise_independence_weekly.png": {
+    "mtime": 1796296605.4290583,
+    "seen": 1796296670.6356006,
+    "ast_hash": "3687dbc76ea6d266b3f5c9856898070b",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_von_mises_daily_first.png": {
+    "mtime": 1796296588.8766747,
+    "seen": 1796296670.6356027,
+    "ast_hash": "c1eb60748981d9ebfd747000f26fe1d5",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_von_mises_daily_no_limit.png": {
+    "mtime": 1796296595.9923916,
+    "seen": 1796296670.6356044,
+    "ast_hash": "f5b3bc5d78667dec9e35cc64ad81766c",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_von_mises_garch_censored.png": {
+    "mtime": 1796296608.7082777,
+    "seen": 1796296670.6356063,
+    "ast_hash": "04470c53b41f566e602cc14bcf1a1f55",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L2_von_mises_weekly.png": {
+    "mtime": 1796296602.226562,
+    "seen": 1796296670.6356087,
+    "ast_hash": "49025cc10656438118eb43185b9c742d",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L3_estimation.png": {
+    "mtime": 1796296619.259098,
+    "seen": 1796296670.6356106,
+    "ast_hash": "6a6d0e46feed6bd7e92e55e5bcedfd6a",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L4_order_agreement.png": {
+    "mtime": 1796296632.8513293,
+    "seen": 1796296670.6356125,
+    "ast_hash": "8cfb9aedfbe6e47a374dce327bb47e98",
+    "semantic_hash": ""
+  },
+  "report/figure/ease/L4_stability.png": {
+    "mtime": 1796296634.187477,
+    "seen": 1796296670.6356144,
+    "ast_hash": "86242360e70cdc3470c3630cb189f15e",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/manifest.json": {
+    "mtime": 1796298454.065859,
+    "seen": 1796298531.5983038,
+    "ast_hash": "4f46e9839e39050b4498352be441f190",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/01_dataset_overview.pdf": {
+    "mtime": 1796298391.5862865,
+    "seen": 1796298531.6199284,
+    "ast_hash": "f8a55500296466f8331887f024ec5de3",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/02_coverage_heatmap.pdf": {
+    "mtime": 1796298396.7189486,
+    "seen": 1796298531.6199305,
+    "ast_hash": "07bf1d228fe016edfa0c9ddb6ad0605e",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/02_quality_and_limit.pdf": {
+    "mtime": 1796298399.0691307,
+    "seen": 1796298531.619933,
+    "ast_hash": "400c6046e7bc81856ff9843e2fa0b1d7",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/03_preprocessing_effect.pdf": {
+    "mtime": 1796298402.085617,
+    "seen": 1796298531.6199348,
+    "ast_hash": "7b9ee79618098d4cd27ae768786f724a",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04a_cross_section_moments.pdf": {
+    "mtime": 1796298418.1856508,
+    "seen": 1796298531.6199367,
+    "ast_hash": "d2a77d1c35fa8fc60ab79652ad009a06",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04a_vnindex_distribution.pdf": {
+    "mtime": 1796298415.7303767,
+    "seen": 1796298531.619939,
+    "ast_hash": "602a35ddfb3633e4313eb6394a7c4129",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04b_calendar_effects.pdf": {
+    "mtime": 1796298422.0177684,
+    "seen": 1796298531.6199408,
+    "ast_hash": "592ca88f0fdc10e8ea7e242c4483f29e",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04b_stl_decomposition.pdf": {
+    "mtime": 1796298424.4511292,
+    "seen": 1796298531.619943,
+    "ast_hash": "5b703150202cec4fc30f2f2e3c885950",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04b_vnindex_trend.pdf": {
+    "mtime": 1796298420.6061244,
+    "seen": 1796298531.6199448,
+    "ast_hash": "c25898611ed13fbf6316123d762bc2dc",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04b_volatility_clustering.pdf": {
+    "mtime": 1796298425.9009256,
+    "seen": 1796298531.6199465,
+    "ast_hash": "1d35717def8a7a256c2f809a395ce215",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04c_correlation_heatmap.pdf": {
+    "mtime": 1796298432.534191,
+    "seen": 1796298531.619949,
+    "ast_hash": "b152b475949b91f79f762ba3d8099073",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04c_pca_beta_taildep.pdf": {
+    "mtime": 1796298434.920949,
+    "seen": 1796298531.619951,
+    "ast_hash": "15e5a44104374488e554fb1758470bb9",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04d_alpha_left_right.pdf": {
+    "mtime": 1796298444.0412683,
+    "seen": 1796298531.6199532,
+    "ast_hash": "4b4a69b301894bac01e6eb37976972a2",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04d_gamma_forest.pdf": {
+    "mtime": 1796298442.933172,
+    "seen": 1796298531.6199553,
+    "ast_hash": "0d93f088410bca7c04000ad70365126e",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04d_tail_examples.pdf": {
+    "mtime": 1796298440.9837954,
+    "seen": 1796298531.619957,
+    "ast_hash": "8d261025d3b6507b6dbf14c544853fa3",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04d_verdict_summary.pdf": {
+    "mtime": 1796298436.1834843,
+    "seen": 1796298531.6199589,
+    "ast_hash": "5e483936bb7dff4699c3f754fc909a31",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04e_extremal_dependence.pdf": {
+    "mtime": 1796298452.751863,
+    "seen": 1796298531.6199603,
+    "ast_hash": "a2f44501966a40e27d66e8923ced60db",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04e_gpd_hill.pdf": {
+    "mtime": 1796298449.532793,
+    "seen": 1796298531.619963,
+    "ast_hash": "bf68ea82cd780afa9c98c9e21cca656f",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/04e_tail_stability.pdf": {
+    "mtime": 1796298454.065859,
+    "seen": 1796298531.6199648,
+    "ast_hash": "3b5b77decef46860811a058d32235bb5",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/eda/EDA_report.pdf": {
+    "mtime": 1796298456.7490733,
+    "seen": 1796298531.6199667,
+    "ast_hash": "f90e2cd391c73acea669dce2e17445f5",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/01_dataset_overview.png": {
+    "mtime": 1796298391.0851295,
+    "seen": 1796298531.6426795,
+    "ast_hash": "0260af87c868df53737f990b6a507593",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/02_coverage_heatmap.png": {
+    "mtime": 1796298394.7696223,
+    "seen": 1796298531.6426816,
+    "ast_hash": "fb839e710501abc1d2366a876c4816fe",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/02_quality_and_limit.png": {
+    "mtime": 1796298398.3027842,
+    "seen": 1796298531.642684,
+    "ast_hash": "cdbf4a5b1d1464cfcd66e7a2d67e307a",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/03_preprocessing_effect.png": {
+    "mtime": 1796298401.0802107,
+    "seen": 1796298531.6426861,
+    "ast_hash": "d677c9cbbeaf13b64dc686ca4c392c51",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04a_cross_section_moments.png": {
+    "mtime": 1796298417.1015327,
+    "seen": 1796298531.6426885,
+    "ast_hash": "97f845bd844ab6db7c8bd050a79293c2",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04a_vnindex_distribution.png": {
+    "mtime": 1796298414.7850542,
+    "seen": 1796298531.6426907,
+    "ast_hash": "cafde4e6be33514098e3e6e466c81d87",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04b_calendar_effects.png": {
+    "mtime": 1796298421.3676505,
+    "seen": 1796298531.6426926,
+    "ast_hash": "64968d0a5bc174ad7ed54e36efd5ccc1",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04b_stl_decomposition.png": {
+    "mtime": 1796298423.4678037,
+    "seen": 1796298531.6426947,
+    "ast_hash": "f47eafe2ac0a070aa27ba5188acbaafc",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04b_vnindex_trend.png": {
+    "mtime": 1796298420.0178943,
+    "seen": 1796298531.6426973,
+    "ast_hash": "d206f4d5c0fc01d48de9e1b21699b955",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04b_volatility_clustering.png": {
+    "mtime": 1796298425.1342876,
+    "seen": 1796298531.6426992,
+    "ast_hash": "cf82f939c81f54b08313bfa2c61b7209",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04c_correlation_heatmap.png": {
+    "mtime": 1796298430.4005804,
+    "seen": 1796298531.6427014,
+    "ast_hash": "298ef0bd3740399f208b4adb591319d0",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04c_pca_beta_taildep.png": {
+    "mtime": 1796298434.005014,
+    "seen": 1796298531.6427035,
+    "ast_hash": "7b09f31322c3e1a1129daf078b47f357",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04d_alpha_left_right.png": {
+    "mtime": 1796298443.4001331,
+    "seen": 1796298531.642706,
+    "ast_hash": "2a3db1507db0dc7c841c6c28c057a6f8",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04d_gamma_forest.png": {
+    "mtime": 1796298442.0832114,
+    "seen": 1796298531.6427083,
+    "ast_hash": "85bcf03cf0e6988795319f853ae1138c",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04d_tail_examples.png": {
+    "mtime": 1796298439.21713,
+    "seen": 1796298531.6427102,
+    "ast_hash": "39a4260d069a8f49f4901a811922b61c",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04d_verdict_summary.png": {
+    "mtime": 1796298435.6840816,
+    "seen": 1796298531.6427126,
+    "ast_hash": "12cbe52d1c978ef4cac399182afa393d",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04e_extremal_dependence.png": {
+    "mtime": 1796298451.4331021,
+    "seen": 1796298531.6427147,
+    "ast_hash": "d82ff0332e145bbed74de48f5220cf18",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04e_gpd_hill.png": {
+    "mtime": 1796298448.8500144,
+    "seen": 1796298531.642717,
+    "ast_hash": "f1cc3b0ada661b6eb5fbc28413a20766",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/eda/04e_tail_stability.png": {
+    "mtime": 1796298453.399124,
+    "seen": 1796298531.642719,
+    "ast_hash": "310443ce11780208433bb1814cac2e55",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_1970c583f1ee.meta.json": {
+    "mtime": 1796298032.313706,
+    "seen": 1796298531.5926912,
+    "ast_hash": "b650e2b5fab7ce3e086f3d59d64f305a",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_kexp_real_54678db2e6f7.meta.json": {
+    "mtime": 1796298079.625988,
+    "seen": 1796298531.5945654,
+    "ast_hash": "6abb336b50058dd9550166e59e02e399",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_mc_35d131b80c35.meta.json": {
+    "mtime": 1796298113.722332,
+    "seen": 1796298531.5949326,
+    "ast_hash": "9634027eb74629c2d0abb99fcb4a9d5e",
+    "semantic_hash": ""
+  },
+  "data/interim/ease_methods_6658641c53ac.meta.json": {
+    "mtime": 1796298038.71232,
+    "seen": 1796298531.5966287,
+    "ast_hash": "a3a9f0d0eec25cfba11b95f8af0c4c85",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E2c_baselines.pdf": {
+    "mtime": 1796298347.622744,
+    "seen": 1796298531.6198976,
+    "ast_hash": "e839ad2b9f2955b052713cfa71ddba43",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4b_noise_independence_daily_raw.pdf": {
+    "mtime": 1796298369.7038083,
+    "seen": 1796298531.619911,
+    "ast_hash": "412fac8910a1fa98af4b8c6671eb8117",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4b_noise_independence_weekly.pdf": {
+    "mtime": 1796298376.2371032,
+    "seen": 1796298531.6199129,
+    "ast_hash": "ee2b92b2a41434c8f2ba6cb0049677d9",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4b_noise_rv_daily_raw.pdf": {
+    "mtime": 1796298371.3045335,
+    "seen": 1796298531.6199155,
+    "ast_hash": "b104fe779f5a918dc11cd85318535970",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4b_noise_rv_weekly.pdf": {
+    "mtime": 1796298377.9206812,
+    "seen": 1796298531.6199174,
+    "ast_hash": "881d874ef64aa8e907640ad71ebb39f5",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4b_von_mises_daily_raw.pdf": {
+    "mtime": 1796298373.6039648,
+    "seen": 1796298531.619919,
+    "ast_hash": "35216f5b5aa6ed15318ff6440e5ae0eb",
+    "semantic_hash": ""
+  },
+  "report/_quick/pdf/ease/E4b_von_mises_weekly.pdf": {
+    "mtime": 1796298380.0868912,
+    "seen": 1796298531.6199212,
+    "ast_hash": "5ed6a01cee037d034a235d3a8607c286",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E2c_baselines.png": {
+    "mtime": 1796298346.722252,
+    "seen": 1796298531.642651,
+    "ast_hash": "786b136e5fba549440a64ba19580bb62",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4b_noise_independence_daily_raw.png": {
+    "mtime": 1796298368.38762,
+    "seen": 1796298531.642665,
+    "ast_hash": "f403d5bad35b8b84c7baad6986cc0e07",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4b_noise_independence_weekly.png": {
+    "mtime": 1796298374.954356,
+    "seen": 1796298531.6426673,
+    "ast_hash": "602ddc3aed08876157f6532d6214409e",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4b_noise_rv_daily_raw.png": {
+    "mtime": 1796298370.570794,
+    "seen": 1796298531.6426692,
+    "ast_hash": "a385b070bd784b0d5c065736c5e8bf7a",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4b_noise_rv_weekly.png": {
+    "mtime": 1796298377.1876676,
+    "seen": 1796298531.642671,
+    "ast_hash": "ebf2f85f7ba2cd47d612dba2aa1672a6",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4b_von_mises_daily_raw.png": {
+    "mtime": 1796298372.4706492,
+    "seen": 1796298531.6426733,
+    "ast_hash": "42cda910834ed10cc55e85f5c9066a8f",
+    "semantic_hash": ""
+  },
+  "report/_quick/figure/ease/E4b_von_mises_weekly.png": {
+    "mtime": 1796298379.2036405,
+    "seen": 1796298531.642675,
+    "ast_hash": "17aa9de3b391a0a7cb1aae206d072950",
+    "semantic_hash": ""
+  }
+}

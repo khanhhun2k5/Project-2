@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Các trường dẫn xuất sau tiền xử lý}
+\label{tab:01_derived_fields}
+\begin{tabular}{llll}
+\toprule
+column & meaning & unit & constraint \\
+\midrule
+logret\_raw & Lợi suất log ngày chưa làm sạch: ln(C\_t / C\_\{t-1\}) & — & theo từng mã \\
+logret & Lợi suất log ngày đã làm sạch (bỏ phiên sau khoảng trống, vượt biên độ) & — & |e\textasciicircum{}r - 1| \$\textbackslash{}leq\$ 7\% + sai số làm tròn \\
+gap & Số phiên của lịch VN-Index giữa hai quan sát liên tiếp & phiên & \$\textbackslash{}geq\$ 1 \\
+flag\_beyond\_limit & Cờ: thay đổi giá vượt biên độ \$\textbackslash{}pm 7\textbackslash{}\%\$ (sau dung sai làm tròn) & bool & — \\
+flag\_hard\_outlier & Cờ: |thay đổi giá| > 20\% — lỗi dữ liệu & bool & — \\
+flag\_ohlc\_repaired & Cờ: đã sửa high/low cho nhất quán với open/close & bool & — \\
+flag\_no\_trade & Cờ: khối lượng = 0 (không khớp lệnh) & bool & — \\
+source & File nguồn của bản ghi sau khi gộp & — & \$\textbackslash{}in\$ LONG\_SOURCE\_PRIORITY \\
+\bottomrule
+\end{tabular}
+\end{table}

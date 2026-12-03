@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp: giả định, chẩn đoán (kích thước/độ mạnh từ mô phỏng) và kết quả trên dữ liệu thật}
+\label{tab:E6_assumption_synthesis}
+\begin{tabular}{llllllll}
+\toprule
+gia\_dinh & chan\_doan & bao\_dong\_sai\_mo\_phong & do\_manh\_mo\_phong & kich\_ban & tang\_sai\_thu\_tu & daily\_raw & weekly \\
+\midrule
+A1 Nhiễu đuôi nặng, biến thiên chính quy (đuôi trái) & A1 không RV > 25\% số đuôi trái & 0.1333 & 0.8 & gaussian & 0.1704 & VI PHẠM & ổn \\
+A2 Cùng chỉ số đuôi \$\textbackslash{}alpha\$ & A2 dị biệt \$\textbackslash{}alpha\$: \$I\textasciicircum{}2 > 0.65\$ & 0.2333 & 0.6 & unequal\_alpha & 0.09063 & VI PHẠM & ổn \\
+A3/A4 Nhiễu độc lập, không biến ẩn & A3/A4 phụ thuộc đuôi phần dư & 0 & 0.3333 & market\_factor & -0.02499 & VI PHẠM & VI PHẠM \\
+A5 Quan sát i.i.d. (không cụm cực trị) & A5 chỉ số cực trị \$\textbackslash{}theta < 0.8\$ & 0 & 0.9667 & garch\_indep & 0.1307 & VI PHẠM & ổn \\
+A6 Quan hệ tuyến tính & A6 RESET > 20\% biến & 0.03333 & 0.8333 & nonlinear & -0.04777 & VI PHẠM & VI PHẠM \\
+\bottomrule
+\end{tabular}
+\end{table}

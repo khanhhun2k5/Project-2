@@ -1,0 +1,9 @@
+﻿kiem_tra,gia_tri
+Kendall $\tau$: bootstrap khối vs mẫu gốc (trung vị),0.4545454545454545
+Kendall $\tau$: bootstrap khối (phân vị 5%),0.2121212121212121
+Tỷ lệ bootstrap giữ nguyên nút gốc,0.24
+Kendall $\tau$: nửa đầu vs nửa sau,-0.0606060606060606
+Tương quan $\hat\Gamma^L$: nửa đầu vs nửa sau,0.3395302694737697
+Kendall $\tau$: $k = n^{0.3..0.6}$ vs mặc định (nhỏ nhất),0.3333333333333333
+SID bootstrap vs mẫu gốc (trung bình),0.5701515151515152
+Vị trí VN-Index khi đưa vào EASE (0 = gốc),11.0

@@ -1,0 +1,53 @@
+\begin{table}[htbp]
+\centering
+\caption{Khôi phục chiều thời gian từ ma trận 6 trễ (Mục 5.3 bài báo)}
+\label{tab:E3d_time_direction}
+\begin{tabular}{lllllllll}
+\toprule
+chuoi & phuong\_phap & acf1 & kendall\_tau & correct & mean\_asymmetry & first\_is\_oldest & last\_is\_current & order \\
+\midrule
+STB & EASE & -0.008466 & -1 & 0 & -0.2216 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+STB & ICA-LiNGAM & -0.008466 & -0.9048 & 0 & -0.2216 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-6) → X(t-5) \\
+STB & Pairwise LiNGAM & -0.008466 & 1 & 1 & -0.2216 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+HPG & EASE & 0.03649 & -1 & 0 & -0.2351 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+HPG & ICA-LiNGAM & 0.03649 & -1 & 0 & -0.2351 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+HPG & Pairwise LiNGAM & 0.03649 & -1 & 0 & -0.2351 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VNM & EASE & -0.04196 & -1 & 0 & -0.4017 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VNM & ICA-LiNGAM & -0.04196 & -0.7143 & 0 & -0.4017 & 0 & 0 & X(t) → X(t-1) → X(t-4) → X(t-3) → X(t-2) → X(t-5) → X(t-6) \\
+VNM & Pairwise LiNGAM & -0.04196 & 1 & 1 & -0.4017 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+SSI & EASE & 0.01953 & -1 & 0 & -0.169 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+SSI & ICA-LiNGAM & 0.01953 & -0.7143 & 0 & -0.169 & 0 & 0 & X(t) → X(t-3) → X(t-2) → X(t-1) → X(t-4) → X(t-5) → X(t-6) \\
+SSI & Pairwise LiNGAM & 0.01953 & -1 & 0 & -0.169 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+MSN & EASE & 0.07418 & -1 & 0 & -0.3102 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+MSN & ICA-LiNGAM & 0.07418 & -1 & 0 & -0.3102 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+MSN & Pairwise LiNGAM & 0.07418 & -1 & 0 & -0.3102 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+CTG & EASE & -0.02289 & -1 & 0 & -0.2764 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+CTG & ICA-LiNGAM & -0.02289 & 0.4286 & 0 & -0.2764 & 0 & 0 & X(t) → X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) \\
+CTG & Pairwise LiNGAM & -0.02289 & 1 & 1 & -0.2764 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+SHB & EASE & -0.001323 & -1 & 0 & -0.1242 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+SHB & ICA-LiNGAM & -0.001323 & -1 & 0 & -0.1242 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+SHB & Pairwise LiNGAM & -0.001323 & 0.7143 & 0 & -0.1242 & 1 & 0 & X(t-6) → X(t-5) → X(t-4) → X(t) → X(t-3) → X(t-2) → X(t-1) \\
+DXG & EASE & 0.06622 & -1 & 0 & -0.1533 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+DXG & ICA-LiNGAM & 0.06622 & -0.2381 & 0 & -0.1533 & 0 & 0 & X(t) → X(t-3) → X(t-4) → X(t-6) → X(t-2) → X(t-1) → X(t-5) \\
+DXG & Pairwise LiNGAM & 0.06622 & -1 & 0 & -0.1533 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+KBC & EASE & 0.06654 & -1 & 0 & -0.252 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+KBC & ICA-LiNGAM & 0.06654 & -1 & 0 & -0.252 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+KBC & Pairwise LiNGAM & 0.06654 & -1 & 0 & -0.252 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+MBB & EASE & -0.005713 & -1 & 0 & -0.3293 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+MBB & ICA-LiNGAM & -0.005713 & -0.7143 & 0 & -0.3293 & 0 & 0 & X(t) → X(t-3) → X(t-2) → X(t-1) → X(t-4) → X(t-5) → X(t-6) \\
+MBB & Pairwise LiNGAM & -0.005713 & 1 & 1 & -0.3293 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+VCB & EASE & 0.02431 & -1 & 0 & -0.2791 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VCB & ICA-LiNGAM & 0.02431 & -1 & 0 & -0.2791 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VCB & Pairwise LiNGAM & 0.02431 & -0.5238 & 0 & -0.2791 & 0 & 0 & X(t) → X(t-1) → X(t-4) → X(t-5) → X(t-2) → X(t-6) → X(t-3) \\
+HAG & EASE & 0.08188 & -1 & 0 & -0.2303 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+HAG & ICA-LiNGAM & 0.08188 & -0.7143 & 0 & -0.2303 & 0 & 0 & X(t-1) → X(t) → X(t-3) → X(t-4) → X(t-2) → X(t-5) → X(t-6) \\
+HAG & Pairwise LiNGAM & 0.08188 & -1 & 0 & -0.2303 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VNINDEX & EASE & 0.0729 & -1 & 0 & -0.2889 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VNINDEX & ICA-LiNGAM & 0.0729 & -1 & 0 & -0.2889 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+VNINDEX & Pairwise LiNGAM & 0.0729 & -1 & 0 & -0.2889 & 0 & 0 & X(t) → X(t-1) → X(t-2) → X(t-3) → X(t-4) → X(t-5) → X(t-6) \\
+AR(2) mô phỏng & EASE & 0.632 & 1 & 1 & 0.2046 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+AR(2) mô phỏng & ICA-LiNGAM & 0.632 & 1 & 1 & 0.2046 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+AR(2) mô phỏng & Pairwise LiNGAM & 0.632 & 1 & 1 & 0.2046 & 1 & 1 & X(t-6) → X(t-5) → X(t-4) → X(t-3) → X(t-2) → X(t-1) → X(t) \\
+\bottomrule
+\end{tabular}
+\end{table}

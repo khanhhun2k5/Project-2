@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Tỷ lệ đảo chiều tổ tiên và SID của EASE theo kịch bản (n=2913, p=12, \$\textbackslash{}alpha\$=4.3, 30 lần)}
+\label{tab:E5_accuracy}
+\begin{tabular}{lllllllllll}
+\toprule
+scenario & inv\_ease\_mean & inv\_ease\_se & inv\_random\_mean & ad\_ease\_mean & ad\_random\_mean & exact\_order\_rate & sid\_ease\_mean & sid\_random\_mean & delta\_vs\_baseline & violated \\
+\midrule
+baseline & 0.1484 & 0.01923 & 0.5012 & 0.07879 & 0.2551 & 0.06667 & 0.1962 & 0.4629 & 0 & — \\
+gaussian & 0.3188 & 0.02251 & 0.5208 & 0.15 & 0.253 & 0 & 0.3298 & 0.4598 & 0.1704 & A1 đuôi nặng \\
+unequal\_alpha & 0.239 & 0.02358 & 0.4767 & 0.1187 & 0.2343 & 0 & 0.2649 & 0.4134 & 0.09063 & A2 cùng chỉ số đuôi \\
+hidden\_confounders & 0.2058 & 0.02297 & 0.5164 & 0.1066 & 0.2677 & 0 & 0.2495 & 0.4972 & 0.05741 & A4 không có biến ẩn \\
+market\_factor & 0.1234 & 0.0119 & 0.4871 & 0.05909 & 0.2354 & 0 & 0.1407 & 0.4364 & -0.02499 & A4 không có biến ẩn \\
+garch\_indep & 0.2791 & 0.02529 & 0.497 & 0.1515 & 0.2712 & 0 & 0.3449 & 0.4841 & 0.1307 & A5 i.i.d. theo thời gian \\
+garch\_common & 0.3057 & 0.02364 & 0.4846 & 0.1753 & 0.2747 & 0.03333 & 0.3846 & 0.504 & 0.1573 & A3/A5 nhiễu độc lập + i.i.d. \\
+nonlinear & 0.1006 & 0.01463 & 0.5057 & 0.05758 & 0.2848 & 0.1333 & 0.1518 & 0.503 & -0.04777 & A6 tuyến tính \\
+\bottomrule
+\end{tabular}
+\end{table}

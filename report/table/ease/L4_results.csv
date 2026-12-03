@@ -1,0 +1,5 @@
+﻿cach_xu_ly,n,thu_tu,nut_goc,ty_le_bootstrap_giu_goc,tau_bootstrap_trung_vi,tau_bootstrap_p5
+Ngày gốc (hoà: first),2913,MSN $\to$ VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ CTG $\to$ MBB $\to$ SSI $\to$ HPG $\to$ STB $\to$ KBC $\to$ DXG,MSN,0.21,0.4242424242424242,0.2121212121212121
+"Ngày, bỏ phiên có mã chạm biên (mẫu cắt cụt)",2473,MSN $\to$ VNM $\to$ KBC $\to$ HAG $\to$ HPG $\to$ DXG $\to$ SSI $\to$ SHB $\to$ VCB $\to$ MBB $\to$ CTG $\to$ STB,MSN,0.23,0.5757575757575757,0.3333333333333333
+Tuần gốc,595,SHB $\to$ MSN $\to$ SSI $\to$ HPG $\to$ DXG $\to$ HAG $\to$ MBB $\to$ CTG $\to$ STB $\to$ KBC $\to$ VNM $\to$ VCB,SHB,0.37,0.0909090909090909,-0.27424242424242423
+Phần dư GARCH-$t$ kiểm duyệt,2913,VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ DXG $\to$ MSN $\to$ HPG $\to$ MBB $\to$ SSI $\to$ CTG $\to$ STB $\to$ KBC,VNM,0.58,0.5454545454545454,0.39393939393939387

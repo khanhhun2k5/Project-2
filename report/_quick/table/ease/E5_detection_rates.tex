@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Tỷ lệ lần lặp mỗi chẩn đoán báo vi phạm (dòng baseline = sai lầm loại I)}
+\label{tab:E5_detection_rates}
+\begin{tabular}{lllllll}
+\toprule
+scenario & A1 không RV > 25\% số đuôi trái & A2 dị biệt \$\textbackslash{}alpha\$: \$I\textasciicircum{}2 > 0.65\$ & A3/A4 phụ thuộc đuôi phần dư & A5 chỉ số cực trị \$\textbackslash{}theta < 0.8\$ & A5 Ljung–Box \$X\textasciicircum{}2\$ > 50\% biến & A6 RESET > 20\% biến \\
+\midrule
+baseline & 0 & 0.3333 & 0 & 0 & 0 & 0 \\
+gaussian & 0.6667 & 0 & 0 & 0 & 0 & 0 \\
+unequal\_alpha & 0 & 0 & 0 & 0 & 0 & 0 \\
+hidden\_confounders & 0 & 0 & 0 & 0 & 0 & 0 \\
+market\_factor & 0 & 0 & 0.3333 & 0 & 0 & 0.6667 \\
+garch\_indep & 0.6667 & 0 & 0 & 1 & 1 & 0 \\
+garch\_common & 0 & 0 & 1 & 1 & 1 & 0 \\
+nonlinear & 0 & 0 & 0.6667 & 0 & 0 & 0.6667 \\
+\bottomrule
+\end{tabular}
+\end{table}

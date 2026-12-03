@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idea3"
+version = "0.1.0"
+description = "EDA cổ phiếu HOSE và khám phá nhân quả đuôi nặng (EASE)"
+# Cài đặt: chỉ hỗ trợ `pip install -e .` (config.ROOT trỏ vào thư mục mã nguồn).
+requires-python = ">=3.11"
+# Cận dưới = phiên bản (major.minor) đã cài và chạy được trên máy phát triển (pip freeze), chưa thử bản cũ hơn
+dependencies = [
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "scipy>=1.18",
+    "statsmodels>=0.15",
+    "matplotlib>=3.11",
+    "pypdf>=7.1",
+    "pyarrow>=26.0",
+    "jinja2>=3.1",
+    "networkx>=3.7",
+    "lingam>=1.13",
+    "causal-learn>=0.1.4,<0.2",  # benchmark._pdag2dag dùng hàm nội bộ PDAG2DAG.check2
+    "joblib>=1.6",
+    "threadpoolctl>=3.6",
+    "duckdb>=2.0",          # kho dữ liệu sql/ (src.warehouse)
+    "arch>=9.0",            # GARCH-t (src.filtering.timeseries)
+    "scikit-learn>=1.9",    # FA (src.filtering.factors)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "ruff", "nbconvert>=7.17", "nbformat>=5.11", "ipykernel>=7.4"]
+
+[project.scripts]
+idea3 = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+markers = ["slow: chạy song song thật bằng nhiều tiến trình (bỏ bằng: pytest -m 'not slow')"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebook", "Paper", "graphify-out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

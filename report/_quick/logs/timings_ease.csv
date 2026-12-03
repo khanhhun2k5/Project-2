@@ -1,0 +1,17 @@
+﻿step,seconds
+stepE0_configurations,6.11
+stepE0_validation,5.46
+stepE0_k_exponent,1.09
+stepE0_methods,1.38
+stepE1_data,2.13
+stepE1_tail_shape,1.69
+stepE2_ease,5.38
+stepE2_baselines,26.22
+stepE2_tail_coeff_path,1.25
+stepE3_robustness,3.83
+stepE3_bootstrap_sid,3.73
+stepE3_time_direction,4.11
+stepE4_assumptions,5.03
+stepE4_noise_suite,15.5
+stepE5_simulation,2.12
+stepE6_report,2.92

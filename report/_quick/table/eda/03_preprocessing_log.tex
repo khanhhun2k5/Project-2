@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Nhật ký tiền xử lý (số bản ghi ảnh hưởng)}
+\label{tab:03_preprocessing_log}
+\begin{tabular}{lll}
+\toprule
+step & n\_affected & note \\
+\midrule
+vnindex\_deduplicate & 0 & Bỏ ngày trùng trong VN-Index \\
+vnindex\_zero\_volume & 2 & Ngày VN-Index có khối lượng = 0 (nghi thiếu dữ liệu khối lượng) \\
+drop\_missing\_key & 0 & Bỏ dòng thiếu symbol/time \\
+deduplicate\_sources & 145568 & Bỏ bản ghi trùng (symbol, time) giữa các file, giữ nguồn ưu tiên \\
+nonpositive\_price\_to\_nan & 7 & Giá \$\textbackslash{}leq\$ 0 (lỗi nguồn) đặt thành NaN \\
+drop\_missing\_close & 7 & Bỏ phiên không có giá đóng cửa hợp lệ \\
+repair\_ohlc & 71 & Đặt high = max(O,H,L,C), low = min(O,H,L,C) \\
+flag\_no\_trade & 2697 & Gắn cờ phiên khối lượng = 0 \\
+off\_calendar\_rows & 90 & Phiên không có trong lịch VN-Index (không tính gap) \\
+flag\_post\_gap & 44 & Lợi suất sau khoảng trống > 1 phiên (lợi suất nhiều ngày) — loại khỏi logret \\
+flag\_beyond\_limit & 682 & |\$\textbackslash{}Delta\textbackslash{}\%\$| vượt biên độ 7\% + dung sai làm tròn (nghi lỗi điều chỉnh) — loại khỏi logret \\
+flag\_hard\_outlier & 12 & |\$\textbackslash{}Delta\textbackslash{}\%\$| > 20\%: chắc chắn lỗi dữ liệu (tập con của flag\_beyond\_limit) \\
+\bottomrule
+\end{tabular}
+\end{table}

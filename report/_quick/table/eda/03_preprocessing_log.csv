@@ -1,0 +1,13 @@
+﻿step,n_affected,note
+vnindex_deduplicate,0,Bỏ ngày trùng trong VN-Index
+vnindex_zero_volume,2,Ngày VN-Index có khối lượng = 0 (nghi thiếu dữ liệu khối lượng)
+drop_missing_key,0,Bỏ dòng thiếu symbol/time
+deduplicate_sources,145568,"Bỏ bản ghi trùng (symbol, time) giữa các file, giữ nguồn ưu tiên"
+nonpositive_price_to_nan,7,Giá $\leq$ 0 (lỗi nguồn) đặt thành NaN
+drop_missing_close,7,Bỏ phiên không có giá đóng cửa hợp lệ
+repair_ohlc,71,"Đặt high = max(O,H,L,C), low = min(O,H,L,C)"
+flag_no_trade,2697,Gắn cờ phiên khối lượng = 0
+off_calendar_rows,90,Phiên không có trong lịch VN-Index (không tính gap)
+flag_post_gap,44,Lợi suất sau khoảng trống > 1 phiên (lợi suất nhiều ngày) — loại khỏi logret
+flag_beyond_limit,682,|$\Delta\%$| vượt biên độ 7% + dung sai làm tròn (nghi lỗi điều chỉnh) — loại khỏi logret
+flag_hard_outlier,12,|$\Delta\%$| > 20%: chắc chắn lỗi dữ liệu (tập con của flag_beyond_limit)

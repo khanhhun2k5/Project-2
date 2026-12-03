@@ -1,0 +1,6 @@
+﻿file,n_rows,n_symbols,start,end,n_missing_cells,n_duplicate_keys,n_unparsed_dates,n_weekend_rows,n_nonpositive_price,n_ohlc_violation,n_zero_volume,n_negative_volume,n_return_beyond_7pct,n_return_beyond_20pct
+hose_ohlcv_long,167962,60,2015-01-05,2026-11-25,0,0,0,0,1,4.0,784.0,0.0,54.0,4.0
+extended_ohlcv_long,243800,90,2015-01-05,2026-11-26,0,0,0,0,7,78.0,2087.0,0.0,735.0,8.0
+market_ohlcv_long,34960,12,2014-06-18,2026-11-25,0,0,0,0,0,0.0,22.0,0.0,0.0,0.0
+vnindex_ohlcv,3108,1,2014-06-18,2026-11-25,0,0,0,0,0,9.0,2.0,0.0,,
+hose_close_wide,2969,60,2015-01-05,2026-11-25,10178,0,0,0,1,,,,,

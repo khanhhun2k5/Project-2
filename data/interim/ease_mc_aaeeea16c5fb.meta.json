@@ -1,0 +1,57 @@
+{
+ "name": "ease_mc",
+ "key": "aaeeea16c5fb",
+ "version": "1+rv1",
+ "created": "2026-12-03T14:45:42",
+ "spec": {
+  "n": 2913,
+  "p": 12,
+  "alpha": 15.0,
+  "reps": 3,
+  "pc": 0.3,
+  "seed": 20261203,
+  "scenarios": {
+   "baseline": "Mọi giả định thoả: SCM tuyến tính, nhiễu t(α) độc lập, i.i.d.",
+   "gaussian": "Nhiễu chuẩn (đuôi nhẹ, không biến thiên chính quy)",
+   "unequal_alpha": "Nửa số nhiễu t(α), nửa còn lại t(2.5α)",
+   "clipped": "Cắt mỗi biến tại phân vị 1% và 99% — mô phỏng biên độ ±7% tạo hoà ở đuôi",
+   "hidden_confounders": "Thêm nút ẩn là cha chung của các cặp ngẫu nhiên (như causalXtreme, xác suất 2/(3(p−1)))",
+   "market_factor": "Một nhân tố thị trường ẩn t(α) tác động lên mọi biến với hệ số U(0.5, 1)",
+   "garch_indep": "Mỗi nhiễu là GARCH(1,1) riêng (cụm biến động, cực trị theo cụm)",
+   "garch_common": "Mọi nhiễu chung một quá trình biến động GARCH(1,1) — cực trị đồng thời",
+   "nonlinear": "SCM phi tuyến dạng 'broken hockey-stick' của causalXtreme"
+  },
+  "rules": {
+   "A1 không RV > 25% số đuôi": [
+    "not_rv_fraction",
+    "> 0.25"
+   ],
+   "A1' cắt cụt > 10% cực trị": [
+    "censored_fraction",
+    "> 0.10"
+   ],
+   "A2 dị biệt α: I² > 0.65": [
+    "alpha_i2",
+    "> 0.65"
+   ],
+   "A3/A4 phụ thuộc đuôi phần dư": [
+    "resid_dep_flag",
+    "> 0.5"
+   ],
+   "A5 chỉ số cực trị θ < 0.8": [
+    "extremal_index_mean",
+    "< 0.8"
+   ],
+   "A5 Ljung–Box X² > 50% biến": [
+    "lb_sq_reject",
+    "> 0.5"
+   ],
+   "A6 RESET > 20% biến": [
+    "reset_reject",
+    "> 0.2"
+   ]
+  },
+  "n_boot": 200,
+  "n_perm": 299
+ }
+}

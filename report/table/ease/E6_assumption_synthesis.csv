@@ -1,0 +1,6 @@
+﻿gia_dinh,chan_doan,bao_dong_sai_mo_phong,do_manh_mo_phong,kich_ban,tang_sai_thu_tu,daily_raw,weekly
+"A1 Nhiễu đuôi nặng, biến thiên chính quy (đuôi trái)",A1 không RV > 25% số đuôi trái,0.13333333333333333,0.8,gaussian,0.1703895688564534,VI PHẠM,ổn
+A2 Cùng chỉ số đuôi $\alpha$,A2 dị biệt $\alpha$: $I^2 > 0.65$,0.23333333333333334,0.6,unequal_alpha,0.09063257561005217,VI PHẠM,ổn
+"A3/A4 Nhiễu độc lập, không biến ẩn",A3/A4 phụ thuộc đuôi phần dư,0.0,0.3333333333333333,market_factor,-0.024993193734421645,VI PHẠM,VI PHẠM
+A5 Quan sát i.i.d. (không cụm cực trị),A5 chỉ số cực trị $\theta < 0.8$,0.0,0.9666666666666667,garch_indep,0.13067967659112667,VI PHẠM,ổn
+A6 Quan hệ tuyến tính,A6 RESET > 20% biến,0.03333333333333333,0.8333333333333334,nonlinear,-0.047770708820460486,VI PHẠM,VI PHẠM

@@ -1,0 +1,35 @@
+{
+ "name": "ease_methods",
+ "key": "eda4401cdc12",
+ "version": "2",
+ "created": "2026-12-03T17:56:51",
+ "spec": {
+  "ns": [
+   500,
+   1000,
+   3000
+  ],
+  "ps": [
+   4,
+   7,
+   12
+  ],
+  "alpha": 1.5,
+  "reps": 20,
+  "seed": 20261203,
+  "settings": [
+   "linear",
+   "hidden_confounders",
+   "nonlinear",
+   "uniform_margins"
+  ],
+  "methods": [
+   "ease",
+   "ica_lingam",
+   "pairwise_lingam",
+   "rank_pc",
+   "random"
+  ],
+  "v": 2
+ }
+}

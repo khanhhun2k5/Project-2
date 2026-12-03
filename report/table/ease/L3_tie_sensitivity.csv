@@ -1,0 +1,6 @@
+﻿chi_so,gia_tri,du_lieu_tho
+"Kendall $\tau$(first, hạng trung bình)",0.909090909090909,0.9999999999999998
+"Kendall $\tau$(first, ngẫu nhiên): trung vị",0.7272727272727272,0.9999999999999998
+"Kendall $\tau$(first, ngẫu nhiên): phân vị 5%",0.5757575757575757,0.9999999999999998
+Tỷ lệ lần phá hoà ngẫu nhiên giữ nút gốc của first,0.51,1.0
+$\max |\hat\Gamma^L_{first} - \hat\Gamma^L_{avg}|$,0.14699301039114543,0.00281782812678788

@@ -1,0 +1,11 @@
+﻿exponent,k,kendall_tau_vs_default,root,order
+0.25,7,0.1515151515151515,MSN,MSN $\to$ VCB $\to$ HAG $\to$ SHB $\to$ DXG $\to$ KBC $\to$ MBB $\to$ STB $\to$ SSI $\to$ CTG $\to$ VNM $\to$ HPG
+0.3,10,0.4242424242424242,MSN,MSN $\to$ VCB $\to$ HPG $\to$ VNM $\to$ KBC $\to$ SHB $\to$ HAG $\to$ CTG $\to$ DXG $\to$ SSI $\to$ MBB $\to$ STB
+0.35,16,0.5151515151515151,MSN,MSN $\to$ VNM $\to$ SHB $\to$ KBC $\to$ HPG $\to$ VCB $\to$ HAG $\to$ STB $\to$ CTG $\to$ MBB $\to$ SSI $\to$ DXG
+0.4,24,0.9999999999999998,MSN,MSN $\to$ VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ CTG $\to$ MBB $\to$ SSI $\to$ HPG $\to$ STB $\to$ KBC $\to$ DXG
+0.45,36,0.5454545454545454,VNM,VNM $\to$ MSN $\to$ HAG $\to$ KBC $\to$ VCB $\to$ HPG $\to$ SHB $\to$ MBB $\to$ CTG $\to$ SSI $\to$ STB $\to$ DXG
+0.5,53,0.4242424242424242,VNM,VNM $\to$ MSN $\to$ HAG $\to$ VCB $\to$ HPG $\to$ SHB $\to$ DXG $\to$ KBC $\to$ STB $\to$ CTG $\to$ MBB $\to$ SSI
+0.55,80,0.3333333333333333,VNM,VNM $\to$ HAG $\to$ MSN $\to$ SHB $\to$ VCB $\to$ DXG $\to$ KBC $\to$ HPG $\to$ STB $\to$ SSI $\to$ CTG $\to$ MBB
+0.6,119,0.39393939393939387,VNM,VNM $\to$ HAG $\to$ MSN $\to$ VCB $\to$ KBC $\to$ SHB $\to$ HPG $\to$ DXG $\to$ SSI $\to$ MBB $\to$ CTG $\to$ STB
+0.65,178,0.2424242424242424,VNM,VNM $\to$ HAG $\to$ MSN $\to$ KBC $\to$ VCB $\to$ HPG $\to$ DXG $\to$ SHB $\to$ SSI $\to$ STB $\to$ MBB $\to$ CTG
+0.7,266,0.1818181818181818,VNM,VNM $\to$ HAG $\to$ MSN $\to$ KBC $\to$ HPG $\to$ VCB $\to$ DXG $\to$ SHB $\to$ STB $\to$ SSI $\to$ MBB $\to$ CTG

@@ -1,0 +1,23 @@
+{
+ "name": "tail_detection",
+ "key": "eb708a5079d1",
+ "version": "1",
+ "created": "2026-12-03T14:47:01",
+ "spec": {
+  "data": "5b19484ea0c949c42759ba9b71752999bcf3e2d6",
+  "detector": {
+   "min_n": 200,
+   "k_min": 30,
+   "k_max_frac": 0.15,
+   "n_grid": 40,
+   "level": 0.05,
+   "gof_threshold": 0.1,
+   "n_boot": 100,
+   "seed": 20261202
+  },
+  "min_obs": [
+   750,
+   250
+  ]
+ }
+}

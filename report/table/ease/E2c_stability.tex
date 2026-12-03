@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Độ ổn định bootstrap khối (30 lần): SID chuẩn hoá so với DAG trên mẫu đầy đủ}
+\label{tab:E2c_stability}
+\begin{tabular}{llllll}
+\toprule
+dataset & method & sid\_on\_dinh\_tb & sid\_on\_dinh\_se & so\_canh\_tb & so\_lan \\
+\midrule
+daily\_raw & ease & 0.5687 & 0.01475 & 66 & 30 \\
+daily\_raw & ica\_lingam & 0.4821 & 0.02939 & 66 & 30 \\
+daily\_raw & pairwise\_lingam & 0.5841 & 0.01814 & 66 & 30 \\
+daily\_raw & random & 0.8369 & 0.01631 & 32.27 & 30 \\
+daily\_raw & rank\_pc & 0.7532 & 0.02785 & 31.79 & 19 \\
+weekly & ease & 0.6854 & 0.02483 & 66 & 30 \\
+weekly & ica\_lingam & 0.4419 & 0.03661 & 66 & 30 \\
+weekly & pairwise\_lingam & 0.6379 & 0.02028 & 66 & 30 \\
+weekly & random & 0.8076 & 0.01858 & 33.1 & 30 \\
+weekly & rank\_pc & 0.4773 & 0.02489 & 12.3 & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}

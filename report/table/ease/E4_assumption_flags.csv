@@ -1,0 +1,7 @@
+﻿quy_tac,daily_raw,weekly
+A1 không RV > 25% số đuôi trái,VI PHẠM,ổn
+A2 dị biệt $\alpha$: $I^2 > 0.65$,VI PHẠM,ổn
+A3/A4 phụ thuộc đuôi phần dư,VI PHẠM,VI PHẠM
+A5 chỉ số cực trị $\theta < 0.8$,VI PHẠM,ổn
+A5 Ljung–Box $X^2$ > 50% biến,VI PHẠM,VI PHẠM
+A6 RESET > 20% biến,VI PHẠM,VI PHẠM

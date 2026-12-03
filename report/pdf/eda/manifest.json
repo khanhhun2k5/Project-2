@@ -1,0 +1,277 @@
+[
+ {
+  "name": "01_dataset_overview",
+  "kind": "figure",
+  "caption": "Tổng quan các file: giao tập mã và phạm vi thời gian"
+ },
+ {
+  "name": "01_derived_fields",
+  "kind": "table",
+  "caption": "Các trường dẫn xuất sau tiền xử lý"
+ },
+ {
+  "name": "01_field_dictionary",
+  "kind": "table",
+  "caption": "Từ điển dữ liệu cấp trường"
+ },
+ {
+  "name": "01_file_dictionary",
+  "kind": "table",
+  "caption": "Từ điển dữ liệu cấp file"
+ },
+ {
+  "name": "02_anomaly_rows",
+  "kind": "table",
+  "caption": "Các dòng có giá ≤ 0 hoặc vi phạm ràng buộc OHLC"
+ },
+ {
+  "name": "02_coverage_by_symbol",
+  "kind": "table",
+  "caption": "Độ phủ dữ liệu theo mã so với lịch VN-Index"
+ },
+ {
+  "name": "02_coverage_heatmap",
+  "kind": "figure",
+  "caption": "Độ phủ dữ liệu theo mã × năm"
+ },
+ {
+  "name": "02_cross_file_consistency",
+  "kind": "table",
+  "caption": "Đối chiếu giá trị giữa các file trên phần giao"
+ },
+ {
+  "name": "02_profile_overview",
+  "kind": "table",
+  "caption": "Hồ sơ chất lượng từng file thô"
+ },
+ {
+  "name": "02_quality_and_limit",
+  "kind": "figure",
+  "caption": "Vấn đề chất lượng dữ liệu và dồn tụ lợi suất tại biên độ ±7%"
+ },
+ {
+  "name": "02_return_magnitude_bins",
+  "kind": "table",
+  "caption": "Phân bố |thay đổi giá ngày| quanh biên độ ±7%"
+ },
+ {
+  "name": "03_flags_by_symbol",
+  "kind": "table",
+  "caption": "Số cờ chất lượng theo mã sau tiền xử lý"
+ },
+ {
+  "name": "03_flags_by_year",
+  "kind": "table",
+  "caption": "Số cờ chất lượng theo năm"
+ },
+ {
+  "name": "03_preprocessing_effect",
+  "kind": "figure",
+  "caption": "Cờ chất lượng theo năm và tác động của làm sạch"
+ },
+ {
+  "name": "03_preprocessing_log",
+  "kind": "table",
+  "caption": "Nhật ký tiền xử lý (số bản ghi ảnh hưởng)"
+ },
+ {
+  "name": "04a_cross_section_moments",
+  "kind": "figure",
+  "caption": "Mô men, độ nhọn, độ lệch và tỷ lệ chạm biên độ theo mã"
+ },
+ {
+  "name": "04a_descriptive_stocks",
+  "kind": "table",
+  "caption": "Thống kê mô tả lợi suất log ngày theo mã"
+ },
+ {
+  "name": "04a_descriptive_vnindex",
+  "kind": "table",
+  "caption": "Thống kê mô tả lợi suất VN-Index theo tần suất"
+ },
+ {
+  "name": "04a_distribution_fit_vnindex",
+  "kind": "table",
+  "caption": "So sánh phân phối khớp cho lợi suất VN-Index"
+ },
+ {
+  "name": "04a_stationarity_tests",
+  "kind": "table",
+  "caption": "Kiểm định tính dừng ADF/KPSS"
+ },
+ {
+  "name": "04a_vnindex_distribution",
+  "kind": "figure",
+  "caption": "Phân phối lợi suất ngày VN-Index: chuẩn vs Student-t vs NIG"
+ },
+ {
+  "name": "04b_calendar_effects",
+  "kind": "figure",
+  "caption": "Hiệu ứng ngày trong tuần, tháng và Tết Nguyên đán"
+ },
+ {
+  "name": "04b_calendar_tests",
+  "kind": "table",
+  "caption": "Kiểm định Kruskal–Wallis/ANOVA cho hiệu ứng lịch"
+ },
+ {
+  "name": "04b_dependence_tests",
+  "kind": "table",
+  "caption": "Ljung–Box cho r và r² (tự tương quan, cụm biến động)"
+ },
+ {
+  "name": "04b_mann_kendall",
+  "kind": "table",
+  "caption": "Kiểm định xu hướng Mann–Kendall và độ dốc Sen"
+ },
+ {
+  "name": "04b_month_effect",
+  "kind": "table",
+  "caption": "Hiệu ứng tháng (lợi suất tháng VN-Index)"
+ },
+ {
+  "name": "04b_stl_decomposition",
+  "kind": "figure",
+  "caption": "Phân rã STL xu hướng – mùa vụ – phần dư (theo tháng)"
+ },
+ {
+  "name": "04b_stl_strength",
+  "kind": "table",
+  "caption": "Độ mạnh xu hướng và mùa vụ (STL)"
+ },
+ {
+  "name": "04b_tet_effect",
+  "kind": "table",
+  "caption": "Lợi suất trung bình quanh Tết Nguyên đán (phiên 0 = phiên đầu sau Tết)"
+ },
+ {
+  "name": "04b_vnindex_trend",
+  "kind": "figure",
+  "caption": "Xu hướng, sụt giảm và biến động trượt của VN-Index"
+ },
+ {
+  "name": "04b_volatility_clustering",
+  "kind": "figure",
+  "caption": "Tự tương quan và cụm biến động"
+ },
+ {
+  "name": "04b_weekday_effect",
+  "kind": "table",
+  "caption": "Hiệu ứng ngày trong tuần"
+ },
+ {
+  "name": "04c_beta_tail_dependence",
+  "kind": "table",
+  "caption": "Beta thị trường và phụ thuộc đuôi với VN-Index (q = 5%)"
+ },
+ {
+  "name": "04c_correlation_heatmap",
+  "kind": "figure",
+  "caption": "Ma trận tương quan sắp theo phân cụm phân cấp"
+ },
+ {
+  "name": "04c_correlation_matrix",
+  "kind": "table",
+  "caption": "Ma trận tương quan lợi suất (sắp theo phân cụm)"
+ },
+ {
+  "name": "04c_pca_beta_taildep",
+  "kind": "figure",
+  "caption": "PCA so với Marchenko–Pastur, tương quan trượt, beta và phụ thuộc đuôi"
+ },
+ {
+  "name": "04c_pca_eigen",
+  "kind": "table",
+  "caption": "PCA: trị riêng và cận Marchenko–Pastur λ+ = 1.503"
+ },
+ {
+  "name": "04c_volume_volatility",
+  "kind": "table",
+  "caption": "Tương quan Spearman |r| – log khối lượng theo mã"
+ },
+ {
+  "name": "04d_alpha_left_right",
+  "kind": "figure",
+  "caption": "Chỉ số đuôi Hill α̂ đuôi trái so với đuôi phải"
+ },
+ {
+  "name": "04d_gamma_forest",
+  "kind": "figure",
+  "caption": "Chỉ số cực trị γ̂ (moment) và CI 95% theo mã: γ<0 → bị chặn, γ>0 → Fréchet/RV"
+ },
+ {
+  "name": "04d_non_rv_tails",
+  "kind": "table",
+  "caption": "Danh sách đuôi KHÔNG biến thiên chính quy và lý do"
+ },
+ {
+  "name": "04d_tail_detector_full",
+  "kind": "table",
+  "caption": "Kết quả bộ phát hiện đuôi cho mọi mã, chuỗi và đuôi"
+ },
+ {
+  "name": "04d_tail_examples",
+  "kind": "figure",
+  "caption": "Đường Hill/moment, hàm sống sót log–log và ℓ(x) ước lượng cho các chuỗi ví dụ (đuôi trái)"
+ },
+ {
+  "name": "04d_tail_verdict_by_symbol",
+  "kind": "table",
+  "caption": "Kết luận theo mã (cột = chuỗi_đuôi)"
+ },
+ {
+  "name": "04d_tail_verdict_summary",
+  "kind": "table",
+  "caption": "Số mã theo kết luận của bộ phát hiện"
+ },
+ {
+  "name": "04d_verdict_summary",
+  "kind": "figure",
+  "caption": "Tổng hợp kết luận bộ phát hiện đuôi"
+ },
+ {
+  "name": "04e_censoring_by_year",
+  "kind": "table",
+  "caption": "Tỷ lệ cực trị (top 5% |r|) chạm biên độ theo năm — nhóm EASE"
+ },
+ {
+  "name": "04e_chi_matrix",
+  "kind": "table",
+  "caption": "Ma trận χ̂(0.95) trên |r| — nhóm EASE + VN-Index"
+ },
+ {
+  "name": "04e_chi_vnindex",
+  "kind": "table",
+  "caption": "χ̂(u) giữa từng mã nhóm EASE và VN-Index (độc lập: 1 − u)"
+ },
+ {
+  "name": "04e_coexceedance",
+  "kind": "table",
+  "caption": "Phân phối số mã cùng rơi vào đuôi dưới 5% trong một phiên"
+ },
+ {
+  "name": "04e_extremal_dependence",
+  "kind": "figure",
+  "caption": "Phụ thuộc cực trị chéo và theo thời gian trên lợi suất ngày gốc"
+ },
+ {
+  "name": "04e_extremogram",
+  "kind": "table",
+  "caption": "Extremogram của |r|: P(|r_{t+h}| > c | |r_t| > c)"
+ },
+ {
+  "name": "04e_gpd_hill",
+  "kind": "figure",
+  "caption": "ξ̂ GPD hai đuôi cho mọi mã và đường Hill của nhóm mã dùng cho EASE"
+ },
+ {
+  "name": "04e_gpd_shape",
+  "kind": "table",
+  "caption": "ξ̂ GPD (± SE) đuôi trên/dưới, phần vượt phân vị 95%, lợi suất ngày gốc"
+ },
+ {
+  "name": "04e_tail_stability",
+  "kind": "figure",
+  "caption": "Độ ổn định chỉ số đuôi và mức cắt cụt theo năm"
+ }
+]

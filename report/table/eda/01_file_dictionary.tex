@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Từ điển dữ liệu cấp file}
+\label{tab:01_file_dictionary}
+\begin{tabular}{llllllll}
+\toprule
+file & description & grain & n\_rows & n\_columns & n\_symbols & start & end \\
+\midrule
+hose\_ohlcv\_long & OHLCV ngày của 60 mã HOSE vốn hoá lớn/thanh khoản cao (dạng long) & (symbol, time) & 167962 & 8 & 60 & 2015-01-05 & 2026-11-25 \\
+extended\_ohlcv\_long & OHLCV ngày của 90 mã HOSE mở rộng (dạng long), giao với hose\_ohlcv\_long 40 mã & (symbol, time) & 243800 & 8 & 90 & 2015-01-05 & 2026-11-26 \\
+market\_ohlcv\_long & OHLCV ngày của 12 mã trụ, bắt đầu sớm hơn (06/2014) & (symbol, time) & 34960 & 7 & 12 & 2014-06-18 & 2026-11-25 \\
+vnindex\_ohlcv & Chỉ số VN-Index theo ngày — dùng làm lịch giao dịch chuẩn & (time) & 3108 & 6 & 1 & 2014-06-18 & 2026-11-25 \\
+hose\_close\_wide & Giá đóng cửa 60 mã HOSE dạng wide (mỗi cột một mã) & (time) & 2969 & 61 & 60 & 2015-01-05 & 2026-11-25 \\
+\bottomrule
+\end{tabular}
+\end{table}

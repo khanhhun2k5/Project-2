@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Quy tắc phát hiện vi phạm áp dụng cho dữ liệu thật}
+\label{tab:E4_assumption_flags}
+\begin{tabular}{lll}
+\toprule
+quy\_tac & daily\_raw & weekly \\
+\midrule
+A1 không RV > 25\% số đuôi trái & VI PHẠM & ổn \\
+A2 dị biệt \$\textbackslash{}alpha\$: \$I\textasciicircum{}2 > 0.65\$ & VI PHẠM & ổn \\
+A3/A4 phụ thuộc đuôi phần dư & VI PHẠM & VI PHẠM \\
+A5 chỉ số cực trị \$\textbackslash{}theta < 0.8\$ & VI PHẠM & ổn \\
+A5 Ljung–Box \$X\textasciicircum{}2\$ > 50\% biến & VI PHẠM & VI PHẠM \\
+A6 RESET > 20\% biến & VI PHẠM & VI PHẠM \\
+\bottomrule
+\end{tabular}
+\end{table}

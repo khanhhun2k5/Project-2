@@ -1,0 +1,5 @@
+﻿pair,n_overlap_rows,n_overlap_symbols,n_mismatch_open,n_mismatch_high,n_mismatch_low,n_mismatch_close,n_mismatch_volume
+hose_long vs extended_long,111841,40,0.0,0.0,0.0,0,0.0
+hose_long vs market_long,33727,12,0.0,0.0,0.0,0,0.0
+extended_long vs market_long,0,0,0.0,0.0,0.0,0,0.0
+hose_long vs hose_close_wide,167962,60,,,,0,

@@ -1,0 +1,45 @@
+\begin{table}[htbp]
+\centering
+\caption{Từ điển dữ liệu cấp trường}
+\label{tab:01_field_dictionary}
+\begin{tabular}{lllllllllllll}
+\toprule
+file & column & meaning & unit & constraint & dtype & n\_non\_null & n\_missing & pct\_missing & n\_unique & min & max & example \\
+\midrule
+hose\_ohlcv\_long & symbol & Mã chứng khoán (ticker) niêm yết & — & 3 ký tự in hoa, khác rỗng & string & 167962 & 0 & 0 & 60 &  &  & VCB \\
+hose\_ohlcv\_long & time & Ngày giao dịch & ngày (YYYY-MM-DD) & Ngày làm việc, không trùng trong cùng mã & datetime64[us] & 167962 & 0 & 0 & 2969 & 2015-01-05 00:00:00 & 2026-11-25 00:00:00 & 2015-01-05 00:00:00 \\
+hose\_ohlcv\_long & open & Giá mở cửa đã điều chỉnh & nghìn VND & > 0; low ≤ open ≤ high & float64 & 167962 & 0 & 0 & 1.036e+04 & 0.63 & 256.1 & 9.24 \\
+hose\_ohlcv\_long & high & Giá cao nhất phiên đã điều chỉnh & nghìn VND & > 0; high = max(O,H,L,C) & float64 & 167962 & 0 & 0 & 1.05e+04 & 0.68 & 265.0 & 9.36 \\
+hose\_ohlcv\_long & low & Giá thấp nhất phiên đã điều chỉnh & nghìn VND & > 0; low = min(O,H,L,C) & float64 & 167962 & 0 & 0 & 1.034e+04 & 0.63 & 245.0 & 9.15 \\
+hose\_ohlcv\_long & close & Giá đóng cửa đã điều chỉnh & nghìn VND & > 0; |Δ\%| ≤ 7\% (biên độ HOSE) & float64 & 167962 & 0 & 0 & 1.028e+04 & 0.0 & 256.1 & 9.3 \\
+hose\_ohlcv\_long & volume & Khối lượng khớp lệnh & cổ phiếu & số nguyên ≥ 0 & int64 & 167962 & 0 & 0 & 1.435e+05 & 0 & 216265261 & 310010 \\
+hose\_ohlcv\_long & exchange & Sàn niêm yết & — & ∈ \{HOSE\} & string & 167962 & 0 & 0 & 1 &  &  & HOSE \\
+extended\_ohlcv\_long & symbol & Mã chứng khoán (ticker) niêm yết & — & 3 ký tự in hoa, khác rỗng & string & 243800 & 0 & 0 & 90 &  &  & ACB \\
+extended\_ohlcv\_long & time & Ngày giao dịch & ngày (YYYY-MM-DD) & Ngày làm việc, không trùng trong cùng mã & datetime64[us] & 243800 & 0 & 0 & 2970 & 2015-01-05 00:00:00 & 2026-11-26 00:00:00 & 2015-01-05 00:00:00 \\
+extended\_ohlcv\_long & open & Giá mở cửa đã điều chỉnh & nghìn VND & > 0; low ≤ open ≤ high & float64 & 243800 & 0 & 0 & 9698 & 0.63 & 170.43 & 2.03 \\
+extended\_ohlcv\_long & high & Giá cao nhất phiên đã điều chỉnh & nghìn VND & > 0; high = max(O,H,L,C) & float64 & 243800 & 0 & 0 & 9725 & 0.0 & 172.38 & 2.03 \\
+extended\_ohlcv\_long & low & Giá thấp nhất phiên đã điều chỉnh & nghìn VND & > 0; low = min(O,H,L,C) & float64 & 243800 & 0 & 0 & 9535 & 0.0 & 164.66 & 2.0 \\
+extended\_ohlcv\_long & close & Giá đóng cửa đã điều chỉnh & nghìn VND & > 0; |Δ\%| ≤ 7\% (biên độ HOSE) & float64 & 243800 & 0 & 0 & 9555 & 0.0 & 170.16 & 2.02 \\
+extended\_ohlcv\_long & volume & Khối lượng khớp lệnh & cổ phiếu & số nguyên ≥ 0 & int64 & 243800 & 0 & 0 & 1.791e+05 & 0 & 249760712 & 55888 \\
+extended\_ohlcv\_long & exchange & Sàn niêm yết & — & ∈ \{HOSE\} & string & 243800 & 0 & 0 & 1 &  &  & HOSE \\
+market\_ohlcv\_long & symbol & Mã chứng khoán (ticker) niêm yết & — & 3 ký tự in hoa, khác rỗng & string & 34960 & 0 & 0 & 12 &  &  & VCB \\
+market\_ohlcv\_long & time & Ngày giao dịch & ngày (YYYY-MM-DD) & Ngày làm việc, không trùng trong cùng mã & datetime64[us] & 34960 & 0 & 0 & 3108 & 2014-06-18 00:00:00 & 2026-11-25 00:00:00 & 2014-06-18 00:00:00 \\
+market\_ohlcv\_long & open & Giá mở cửa đã điều chỉnh & nghìn VND & > 0; low ≤ open ≤ high & float64 & 34960 & 0 & 0 & 7803 & 1.76 & 142.28 & 7.61 \\
+market\_ohlcv\_long & high & Giá cao nhất phiên đã điều chỉnh & nghìn VND & > 0; high = max(O,H,L,C) & float64 & 34960 & 0 & 0 & 7921 & 1.77 & 144.76 & 7.69 \\
+market\_ohlcv\_long & low & Giá thấp nhất phiên đã điều chỉnh & nghìn VND & > 0; low = min(O,H,L,C) & float64 & 34960 & 0 & 0 & 7800 & 1.73 & 140.21 & 7.52 \\
+market\_ohlcv\_long & close & Giá đóng cửa đã điều chỉnh & nghìn VND & > 0; |Δ\%| ≤ 7\% (biên độ HOSE) & float64 & 34960 & 0 & 0 & 7753 & 1.76 & 142.28 & 7.58 \\
+market\_ohlcv\_long & volume & Khối lượng khớp lệnh & cổ phiếu & số nguyên ≥ 0 & int64 & 34960 & 0 & 0 & 3.374e+04 & 0 & 117609377 & 1258160 \\
+vnindex\_ohlcv & time & Ngày giao dịch & ngày (YYYY-MM-DD) & Ngày làm việc, không trùng trong cùng mã & datetime64[us] & 3108 & 0 & 0 & 3108 & 2014-06-18 00:00:00 & 2026-11-25 00:00:00 & 2014-06-18 00:00:00 \\
+vnindex\_ohlcv & open & Điểm mở cửa VN-Index & điểm & > 0 & float64 & 3108 & 0 & 0 & 3035 & 511.13 & 1933.01 & 571.74 \\
+vnindex\_ohlcv & high & Điểm cao nhất phiên VN-Index & điểm & > 0; high = max(O,H,L,C) & float64 & 3108 & 0 & 0 & 3039 & 525.83 & 1933.11 & 575.03 \\
+vnindex\_ohlcv & low & Điểm thấp nhất phiên VN-Index & điểm & > 0; low = min(O,H,L,C) & float64 & 3108 & 0 & 0 & 3036 & 511.13 & 1909.69 & 570.03 \\
+vnindex\_ohlcv & close & Điểm đóng cửa VN-Index & điểm & > 0 & float64 & 3108 & 0 & 0 & 3054 & 518.22 & 1927.94 & 570.03 \\
+vnindex\_ohlcv & volume & Tổng khối lượng khớp toàn sàn HOSE & cổ phiếu & số nguyên ≥ 0 & int64 & 3108 & 0 & 0 & 3107 & 0 & 2698901575 & 95680950 \\
+hose\_close\_wide & time & Ngày giao dịch & ngày (YYYY-MM-DD) & Ngày làm việc, không trùng trong cùng mã & datetime64[us] & 2969 & 0 & 0 & 2969 & 2015-01-05 00:00:00 & 2026-11-25 00:00:00 & 2015-01-05 00:00:00 \\
+hose\_close\_wide & VCB & Giá đóng cửa đã điều chỉnh của mã VCB & nghìn VND & > 0 hoặc trống (chưa niêm yết) & float64 & 2969 & 0 & 0 & 1274 & 9.3 & 75.37 & 9.3 \\
+hose\_close\_wide & BID & Giá đóng cửa đã điều chỉnh của mã BID & nghìn VND & > 0 hoặc trống (chưa niêm yết) & float64 & 2969 & 0 & 0 & 1274 & 5.41 & 50.89 & 5.41 \\
+hose\_close\_wide & CTG & Giá đóng cửa đã điều chỉnh của mã CTG & nghìn VND & > 0 hoặc trống (chưa niêm yết) & float64 & 2969 & 0 & 0 & 1110 & 5.52 & 40.87 & 5.52 \\
+hose\_close\_wide & ... (+57 mã khác) & Giá đóng cửa đã điều chỉnh của các mã còn lại & nghìn VND & > 0 hoặc trống & float64 & 159055 & 10178 & 6.014 &  & 0.0 & 256.1 &  \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,657 @@
+[
+ {
+  "name": "E0_consistency",
+  "kind": "figure",
+  "caption": "EASE hội tụ về thứ tự đúng khi mọi giả định thoả"
+ },
+ {
+  "name": "E0_consistency",
+  "kind": "table",
+  "caption": "EASE trên dữ liệu thoả giả định (p=12, 20 lần/ô)"
+ },
+ {
+  "name": "E0a_configurations",
+  "kind": "figure",
+  "caption": "Hệ số đuôi nhân quả trái $\\Gamma^L$ trong sáu cấu hình hai biến (Hình 1 bài báo) và DAG kim cương (Hình 2)"
+ },
+ {
+  "name": "E0a_configurations",
+  "kind": "table",
+  "caption": "$\\hat\\Gamma^L$ (đuôi trái) trong sáu cấu hình (n = 5000, k = 30, nhiễu t(1.5))"
+ },
+ {
+  "name": "E0b_best_exponent",
+  "kind": "table",
+  "caption": "$\\nu$ cho SID nhỏ nhất theo ($\\alpha$, n, p)"
+ },
+ {
+  "name": "E0b_k_exponent",
+  "kind": "figure",
+  "caption": "SID của EASE theo số mũ $\\nu$ của k (Hình 3 bài báo); đường đứt: $\\nu = 0.4$"
+ },
+ {
+  "name": "E0b_k_exponent",
+  "kind": "table",
+  "caption": "SID chuẩn hoá của EASE theo $\\nu$ ($k = \\lfloor n^{\\nu} \\rfloor$), 10 lần/ô"
+ },
+ {
+  "name": "E0c_methods",
+  "kind": "figure",
+  "caption": "So sánh phương pháp theo SID, nhiễu t(1.5) (Hình 4 bài báo)"
+ },
+ {
+  "name": "E0c_methods",
+  "kind": "table",
+  "caption": "SID chuẩn hoá theo phương pháp, thiết lập, n, p (nhiễu t(1.5), 20 lần)"
+ },
+ {
+  "name": "E1_data_overview",
+  "kind": "figure",
+  "caption": "Cực trị trái đồng thời giữa các mã và đuôi trái của các bộ dữ liệu gốc"
+ },
+ {
+  "name": "E1_datasets",
+  "kind": "table",
+  "caption": "Các bộ dữ liệu đầu vào của EASE (biến gốc), $k = \\lfloor n^{0.4} \\rfloor$"
+ },
+ {
+  "name": "E1_universe",
+  "kind": "table",
+  "caption": "Các mã dùng cho EASE (thanh khoản cao nhất, đủ dữ liệu)"
+ },
+ {
+  "name": "E1b_gpd_overlap",
+  "kind": "table",
+  "caption": "Kiểm tra 'cùng chỉ số đuôi' theo bài báo: các khoảng $\\hat\\xi \\pm 2$SE có giao nhau?"
+ },
+ {
+  "name": "E1b_gpd_shape",
+  "kind": "figure",
+  "caption": "Tham số hình dạng $\\hat\\xi$ GPD của đuôi trái theo mã (Mục 5.2 bài báo)"
+ },
+ {
+  "name": "E1b_gpd_shape",
+  "kind": "table",
+  "caption": "$\\hat\\xi$ GPD và SE của đuôi trái trên phần vượt phân vị 95% (biến gốc)"
+ },
+ {
+  "name": "E2_ease_result",
+  "kind": "figure",
+  "caption": "Ma trận $\\hat\\Gamma^L$, các bước EASE và mức đồng thuận với LiNGAM (lợi suất ngày gốc)"
+ },
+ {
+  "name": "E2_ease_steps",
+  "kind": "table",
+  "caption": "Các bước EASE trên lợi suất ngày gốc: max $\\hat\\Gamma^L$ và khoảng cách tới ứng viên kế tiếp"
+ },
+ {
+  "name": "E2_gamma_matrix",
+  "kind": "table",
+  "caption": "Ma trận $\\hat\\Gamma^L$ (hàng = nguyên nhân, cột = kết quả), lợi suất ngày gốc"
+ },
+ {
+  "name": "E2_method_orders",
+  "kind": "table",
+  "caption": "Thứ tự nhân quả trên lợi suất ngày gốc theo phương pháp (SID so với EASE $\\Gamma^L$)"
+ },
+ {
+  "name": "E2_order_agreement",
+  "kind": "table",
+  "caption": "Kendall τ giữa thứ tự EASE của các bộ dữ liệu"
+ },
+ {
+  "name": "E2_positions",
+  "kind": "table",
+  "caption": "Vị trí trong thứ tự nhân quả (0 = gốc) theo từng bộ dữ liệu"
+ },
+ {
+  "name": "E2_psi_matrix",
+  "kind": "table",
+  "caption": "Ma trận Ψ̂ (hàng = nguyên nhân, cột = kết quả), lợi suất ngày gốc"
+ },
+ {
+  "name": "E2b_gamma_vs_k",
+  "kind": "figure",
+  "caption": "$\\hat\\Gamma^L$ theo $\\nu$ cho các cặp (nút gốc EASE, mã khác) với KTC bootstrap 90% (Hình 6 bài báo)"
+ },
+ {
+  "name": "E2b_gamma_vs_k",
+  "kind": "table",
+  "caption": "$\\hat\\Gamma^L$ theo $\\nu$ với KTC bootstrap khối 90% (200 lần)"
+ },
+ {
+  "name": "E2c_baselines",
+  "kind": "figure",
+  "caption": "EASE ($\\Gamma^L$) và các phương pháp cơ sở của bài báo trên dữ liệu thật: khác biệt và độ ổn định"
+ },
+ {
+  "name": "E2c_edges",
+  "kind": "table",
+  "caption": "Số cạnh của DAG ước lượng (Rank PC: liệt kê cạnh)"
+ },
+ {
+  "name": "E2c_sid_between",
+  "kind": "table",
+  "caption": "SID chuẩn hoá giữa DAG của các phương pháp (hàng = tham chiếu), Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E2c_stability",
+  "kind": "table",
+  "caption": "Độ ổn định bootstrap khối (30 lần): SID chuẩn hoá so với DAG trên mẫu đầy đủ"
+ },
+ {
+  "name": "E3_consensus_edges",
+  "kind": "table",
+  "caption": "Cạnh của DAG đồng thuận (đứng trước ở $\\geq$ 80% bootstrap, rút gọn bắc cầu)"
+ },
+ {
+  "name": "E3_k_sensitivity",
+  "kind": "table",
+  "caption": "Độ nhạy của thứ tự EASE theo $k = n^{e}$"
+ },
+ {
+  "name": "E3_orders",
+  "kind": "table",
+  "caption": "Thứ tự nhân quả theo các đối chứng"
+ },
+ {
+  "name": "E3_precedence",
+  "kind": "table",
+  "caption": "Tỷ lệ 200 mẫu bootstrap khối trong đó mã hàng đứng trước mã cột"
+ },
+ {
+  "name": "E3_robustness",
+  "kind": "figure",
+  "caption": "Độ vững của thứ tự EASE: theo k, bootstrap khối dừng"
+ },
+ {
+  "name": "E3_stability_summary",
+  "kind": "table",
+  "caption": "Tóm tắt độ vững của thứ tự nhân quả (lợi suất ngày gốc)"
+ },
+ {
+  "name": "E3b_consensus_dag",
+  "kind": "figure",
+  "caption": "Cấu trúc nhân quả ước lượng dạng DAG (tương tự Hình 5, 7 bài báo)"
+ },
+ {
+  "name": "E3c_bootstrap_sid",
+  "kind": "figure",
+  "caption": "SID theo $\\nu$ với dải 90% (Hình 8 bài báo): dữ liệu thật và mô phỏng"
+ },
+ {
+  "name": "E3c_bootstrap_sid",
+  "kind": "table",
+  "caption": "SID bootstrap (50 lần) theo $\\nu$ so với thứ tự mẫu đầy đủ"
+ },
+ {
+  "name": "E3c_simulated_sid",
+  "kind": "table",
+  "caption": "SID so với DAG thật trên mô phỏng cùng n = 2913, p = 12, $\\alpha$ = 4.3"
+ },
+ {
+  "name": "E3d_time_direction",
+  "kind": "figure",
+  "caption": "EASE có khôi phục được chiều thời gian từ dữ liệu trễ? (Mục 5.3 bài báo)"
+ },
+ {
+  "name": "E3d_time_direction",
+  "kind": "table",
+  "caption": "Khôi phục chiều thời gian từ ma trận 6 trễ (Mục 5.3 bài báo)"
+ },
+ {
+  "name": "E3d_time_direction_summary",
+  "kind": "table",
+  "caption": "Số chuỗi được khôi phục đúng chiều thời gian theo phương pháp"
+ },
+ {
+  "name": "E4_assumption_checks",
+  "kind": "figure",
+  "caption": "Kiểm tra giả định của EASE trên các bộ dữ liệu gốc (đuôi trái)"
+ },
+ {
+  "name": "E4_assumption_flags",
+  "kind": "table",
+  "caption": "Quy tắc phát hiện vi phạm áp dụng cho dữ liệu thật"
+ },
+ {
+  "name": "E4_diagnostic_summary",
+  "kind": "table",
+  "caption": "Chỉ số chẩn đoán giả định theo bộ dữ liệu (đuôi trái)"
+ },
+ {
+  "name": "E4_reset",
+  "kind": "table",
+  "caption": "Kiểm định RESET (HC3) cho hồi quy tuần tự theo thứ tự EASE"
+ },
+ {
+  "name": "E4_residual_pairs",
+  "kind": "table",
+  "caption": "30 cặp phần dư hồi quy tuần tự (chỉ để kiểm định A3/A4) phụ thuộc đuôi trái mạnh nhất ($\\hat\\chi^L$, $u = 0.95$)"
+ },
+ {
+  "name": "E4_rv_verdicts",
+  "kind": "table",
+  "caption": "Kết luận của bộ phát hiện biến thiên chính quy cho đuôi trái"
+ },
+ {
+  "name": "E4_serial_dependence",
+  "kind": "table",
+  "caption": "Ljung–Box, chỉ số cực trị $\\hat\\theta$ đuôi trái và tỷ lệ hoà trong tập cực trị EASE theo mã"
+ },
+ {
+  "name": "E4_tail_index",
+  "kind": "table",
+  "caption": "Chỉ số đuôi trái Hill $\\hat\\alpha$ ($k$ = 2% $n$) và KTC 95% bootstrap khối"
+ },
+ {
+  "name": "E4b_noise_independence_daily_raw",
+  "kind": "figure",
+  "caption": "Độc lập của nhiễu $\\hat\\varepsilon$ — Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E4b_noise_independence_weekly",
+  "kind": "figure",
+  "caption": "Độc lập của nhiễu $\\hat\\varepsilon$ — Lợi suất tuần (gốc)"
+ },
+ {
+  "name": "E4b_noise_rv_daily_raw",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy (đuôi trái) của nhiễu $\\hat\\varepsilon$ — Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E4b_noise_rv_weekly",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy (đuôi trái) của nhiễu $\\hat\\varepsilon$ — Lợi suất tuần (gốc)"
+ },
+ {
+  "name": "E4b_noise_summary",
+  "kind": "table",
+  "caption": "Tóm tắt giả định nhiễu $\\hat\\varepsilon$ và von Mises theo bộ dữ liệu"
+ },
+ {
+  "name": "E4b_rv_daily_raw",
+  "kind": "table",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E4b_rv_weekly",
+  "kind": "table",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — Lợi suất tuần (gốc)"
+ },
+ {
+  "name": "E4b_serial_daily_raw",
+  "kind": "table",
+  "caption": "Độc lập theo thời gian của $\\hat\\varepsilon$: Ljung–Box, ARCH-LM, $\\hat\\theta$ — Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E4b_serial_weekly",
+  "kind": "table",
+  "caption": "Độc lập theo thời gian của $\\hat\\varepsilon$: Ljung–Box, ARCH-LM, $\\hat\\theta$ — Lợi suất tuần (gốc)"
+ },
+ {
+  "name": "E4b_von_mises_daily_raw",
+  "kind": "figure",
+  "caption": "Mật độ $f_j$ và điều kiện von Mises — Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E4b_von_mises_daily_raw",
+  "kind": "table",
+  "caption": "Điều kiện von Mises của $X_j$ — Lợi suất ngày (gốc)"
+ },
+ {
+  "name": "E4b_von_mises_weekly",
+  "kind": "figure",
+  "caption": "Mật độ $f_j$ và điều kiện von Mises — Lợi suất tuần (gốc)"
+ },
+ {
+  "name": "E4b_von_mises_weekly",
+  "kind": "table",
+  "caption": "Điều kiện von Mises của $X_j$ — Lợi suất tuần (gốc)"
+ },
+ {
+  "name": "E5_accuracy",
+  "kind": "table",
+  "caption": "Tỷ lệ đảo chiều tổ tiên và SID của EASE theo kịch bản (n=2913, p=12, $\\alpha$=4.3, 30 lần)"
+ },
+ {
+  "name": "E5_detection_rates",
+  "kind": "table",
+  "caption": "Tỷ lệ lần lặp mỗi chẩn đoán báo vi phạm (dòng baseline = sai lầm loại I)"
+ },
+ {
+  "name": "E5_scenarios",
+  "kind": "table",
+  "caption": "Các kịch bản mô phỏng"
+ },
+ {
+  "name": "E5_violation_experiments",
+  "kind": "figure",
+  "caption": "Thí nghiệm Monte Carlo: tác động của vi phạm giả định và độ mạnh chẩn đoán"
+ },
+ {
+  "name": "E6_assumption_synthesis",
+  "kind": "table",
+  "caption": "Tổng hợp: giả định, chẩn đoán (kích thước/độ mạnh từ mô phỏng) và kết quả trên dữ liệu thật"
+ },
+ {
+  "name": "F1_clustering",
+  "kind": "figure",
+  "caption": "Kiểm định cụm biến động trước khi chọn bộ lọc GARCH"
+ },
+ {
+  "name": "F1_clustering",
+  "kind": "table",
+  "caption": "Kiểm định cụm biến động (Ljung–Box của $r$, $r^2$ và ARCH-LM, 10 trễ)"
+ },
+ {
+  "name": "F2_garch_params",
+  "kind": "figure",
+  "caption": "Tham số GARCH-$t$ của các mã có cụm biến động"
+ },
+ {
+  "name": "F2_models",
+  "kind": "table",
+  "caption": "Mô hình lọc theo mã: bậc $(p, q)$, GARCH, độ bền $\\alpha_1 + \\beta_1$, $\\nu$"
+ },
+ {
+  "name": "F3_censored_garch",
+  "kind": "figure",
+  "caption": "Ảnh hưởng của việc mô hình hoá biên độ $\\pm 7\\%$ lên tham số GARCH-$t$"
+ },
+ {
+  "name": "F3_censored_garch",
+  "kind": "table",
+  "caption": "GARCH-$t$ có kiểm duyệt vs thường: tham số, số phiên chạm sàn/trần"
+ },
+ {
+  "name": "F4_factors",
+  "kind": "figure",
+  "caption": "Nhân tố ẩn: số nhân tố, tương quan phần dư và hệ số tải"
+ },
+ {
+  "name": "F4_factors",
+  "kind": "table",
+  "caption": "Mô hình nhân tố: số nhân tố (Marchenko–Pastur), hạng và tương quan của phần dư, khả năng chạy LiNGAM"
+ },
+ {
+  "name": "F5_assumptions",
+  "kind": "figure",
+  "caption": "Tỷ lệ đạt giả định của nhiễu $\\hat\\varepsilon$ và von Mises theo bộ lọc"
+ },
+ {
+  "name": "F5_comparison",
+  "kind": "table",
+  "caption": "EASE ($\\Gamma^L$) theo bộ lọc: thứ tự, Kendall $\\tau$ và SID so với dữ liệu gốc, tỷ lệ đạt giả định"
+ },
+ {
+  "name": "F5_noise_independence_ar",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — AR"
+ },
+ {
+  "name": "F5_noise_independence_ar_garch",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — AR-GARCH-$t$"
+ },
+ {
+  "name": "F5_noise_independence_arma",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — ARMA"
+ },
+ {
+  "name": "F5_noise_independence_arma_garch",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — ARMA-GARCH-$t$"
+ },
+ {
+  "name": "F5_noise_independence_fa",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — FA"
+ },
+ {
+  "name": "F5_noise_independence_garch_censored",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — GARCH-$t$ kiểm duyệt"
+ },
+ {
+  "name": "F5_noise_independence_garch_plain",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — GARCH-$t$ thường"
+ },
+ {
+  "name": "F5_noise_independence_loo",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — LOO thị trường"
+ },
+ {
+  "name": "F5_noise_independence_pca",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — PCA"
+ },
+ {
+  "name": "F5_noise_independence_pca_aug",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — Gốc + nhân tố PCA (nút)"
+ },
+ {
+  "name": "F5_noise_independence_raw",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — Gốc (không lọc)"
+ },
+ {
+  "name": "F5_noise_rv_ar",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — AR"
+ },
+ {
+  "name": "F5_noise_rv_ar_garch",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — AR-GARCH-$t$"
+ },
+ {
+  "name": "F5_noise_rv_arma",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — ARMA"
+ },
+ {
+  "name": "F5_noise_rv_arma_garch",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — ARMA-GARCH-$t$"
+ },
+ {
+  "name": "F5_noise_rv_fa",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — FA"
+ },
+ {
+  "name": "F5_noise_rv_garch_censored",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — GARCH-$t$ kiểm duyệt"
+ },
+ {
+  "name": "F5_noise_rv_garch_plain",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — GARCH-$t$ thường"
+ },
+ {
+  "name": "F5_noise_rv_loo",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — LOO thị trường"
+ },
+ {
+  "name": "F5_noise_rv_pca",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — PCA"
+ },
+ {
+  "name": "F5_noise_rv_pca_aug",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — Gốc + nhân tố PCA (nút)"
+ },
+ {
+  "name": "F5_noise_rv_raw",
+  "kind": "figure",
+  "caption": "Biến thiên chính quy đuôi trái của $\\hat\\varepsilon$ — Gốc (không lọc)"
+ },
+ {
+  "name": "F5_order_agreement",
+  "kind": "figure",
+  "caption": "Kendall $\\tau$ giữa các thứ tự EASE theo bộ lọc"
+ },
+ {
+  "name": "F5_von_mises_ar",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — AR"
+ },
+ {
+  "name": "F5_von_mises_ar_garch",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — AR-GARCH-$t$"
+ },
+ {
+  "name": "F5_von_mises_arma",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — ARMA"
+ },
+ {
+  "name": "F5_von_mises_arma_garch",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — ARMA-GARCH-$t$"
+ },
+ {
+  "name": "F5_von_mises_fa",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — FA"
+ },
+ {
+  "name": "F5_von_mises_garch_censored",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — GARCH-$t$ kiểm duyệt"
+ },
+ {
+  "name": "F5_von_mises_garch_plain",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — GARCH-$t$ thường"
+ },
+ {
+  "name": "F5_von_mises_loo",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — LOO thị trường"
+ },
+ {
+  "name": "F5_von_mises_pca",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — PCA"
+ },
+ {
+  "name": "F5_von_mises_pca_aug",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — Gốc + nhân tố PCA (nút)"
+ },
+ {
+  "name": "F5_von_mises_raw",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — Gốc (không lọc)"
+ },
+ {
+  "name": "L1_cohits",
+  "kind": "table",
+  "caption": "Số mã cùng chạm sàn trong một phiên: thực tế vs giả thuyết độc lập"
+ },
+ {
+  "name": "L1_limit_hits",
+  "kind": "figure",
+  "caption": "Biên độ $\\pm 7\\%$: tần suất chạm biên, tập cực trị trái của EASE và chạm sàn đồng loạt"
+ },
+ {
+  "name": "L1_limit_hits",
+  "kind": "table",
+  "caption": "Chạm biên $\\pm 7\\%$ theo mã và mức độ chúng chiếm tập cực trị trái mà EASE dùng ($k = \\lfloor n^{0.4} \\rfloor$ = 24)"
+ },
+ {
+  "name": "L2_assumptions",
+  "kind": "figure",
+  "caption": "Biên độ $\\pm 7\\%$ phá giả định mật độ, von Mises và biến thiên chính quy"
+ },
+ {
+  "name": "L2_assumptions",
+  "kind": "table",
+  "caption": "Giả định của EASE dưới các cách xử lý biên độ $\\pm 7\\%$"
+ },
+ {
+  "name": "L2_noise_independence_daily_first",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — Ngày gốc (hoà: first)"
+ },
+ {
+  "name": "L2_noise_independence_daily_no_limit",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — Ngày, bỏ phiên có mã chạm biên (mẫu cắt cụt)"
+ },
+ {
+  "name": "L2_noise_independence_garch_censored",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — Phần dư GARCH-$t$ kiểm duyệt"
+ },
+ {
+  "name": "L2_noise_independence_weekly",
+  "kind": "figure",
+  "caption": "Độc lập của $\\hat\\varepsilon$ — Tuần gốc"
+ },
+ {
+  "name": "L2_von_mises_daily_first",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — Ngày gốc (hoà: first)"
+ },
+ {
+  "name": "L2_von_mises_daily_no_limit",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — Ngày, bỏ phiên có mã chạm biên (mẫu cắt cụt)"
+ },
+ {
+  "name": "L2_von_mises_garch_censored",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — Phần dư GARCH-$t$ kiểm duyệt"
+ },
+ {
+  "name": "L2_von_mises_weekly",
+  "kind": "figure",
+  "caption": "Điều kiện von Mises — Tuần gốc"
+ },
+ {
+  "name": "L3_clip_simulation",
+  "kind": "table",
+  "caption": "SID của EASE khi biến bị chặn dưới tại phân vị $q$ (mô phỏng, n = 2913, p = 12, $\\alpha$ = 4.3)"
+ },
+ {
+  "name": "L3_estimation",
+  "kind": "figure",
+  "caption": "Ước lượng $\\hat\\Gamma^L$ khi đuôi trái có hoà do biên độ $\\pm 7\\%$"
+ },
+ {
+  "name": "L3_tie_orders",
+  "kind": "table",
+  "caption": "Thứ tự EASE theo quy tắc hoà"
+ },
+ {
+  "name": "L3_tie_sensitivity",
+  "kind": "table",
+  "caption": "Độ nhạy của thứ tự EASE với quy tắc hoà: gia_tri = sàn kiểm duyệt cùng giá trị, du_lieu_tho = lợi suất ngày gốc"
+ },
+ {
+  "name": "L4_order_agreement",
+  "kind": "figure",
+  "caption": "Đồng thuận thứ tự EASE giữa các cách xử lý biên độ $\\pm 7\\%$"
+ },
+ {
+  "name": "L4_results",
+  "kind": "table",
+  "caption": "Kết quả EASE ($\\Gamma^L$) dưới các cách xử lý biên độ $\\pm 7\\%$, bootstrap khối 100 lần"
+ },
+ {
+  "name": "L4_stability",
+  "kind": "figure",
+  "caption": "Độ ổn định của thứ tự EASE dưới các cách xử lý biên độ $\\pm 7\\%$"
+ }
+]

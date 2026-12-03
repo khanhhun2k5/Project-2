@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{So sánh phân phối khớp cho lợi suất VN-Index}
+\label{tab:04a_distribution_fit_vnindex}
+\begin{tabular}{llllllll}
+\toprule
+distribution & loglik & aic & bic & ks\_stat & ks\_pvalue & delta\_aic & params \\
+\midrule
+nig & 9815 & -1.962e+04 & -1.96e+04 & 0.01246 & 0.7151 & 0 & (np.float64(0.568585), np.float64(-0.124194), np.float64(0.002223), np.float64(0.00837)) \\
+student\_t & 9796 & -1.959e+04 & -1.957e+04 & 0.01633 & 0.3747 & 36.77 & (np.float64(2.948491), np.float64(0.001109), np.float64(0.007207)) \\
+laplace & 9777 & -1.955e+04 & -1.954e+04 & 0.02851 & 0.01255 & 72.78 & (np.float64(0.001148), np.float64(0.007909)) \\
+logistic & 9707 & -1.941e+04 & -1.94e+04 & 0.03736 & 0.0003338 & 211.7 & (np.float64(0.000875), np.float64(0.005778)) \\
+normal & 9455 & -1.891e+04 & -1.889e+04 & 0.08733 & 4.559e-21 & 716.6 & (np.float64(0.000349), np.float64(0.011539)) \\
+\bottomrule
+\end{tabular}
+\end{table}

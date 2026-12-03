@@ -1,0 +1,59 @@
+\begin{table}[htbp]
+\centering
+\caption{Mô hình lọc theo mã: bậc \$(p, q)\$, GARCH, độ bền \$\textbackslash{}alpha\_1 + \textbackslash{}beta\_1\$, \$\textbackslash{}nu\$}
+\label{tab:F2_models}
+\begin{tabular}{llllllllll}
+\toprule
+variable & mean\_model & p & q & vol\_model & persistence & nu & bic\_mean & converged & spec \\
+\midrule
+STB & ar & 0 & 0 & none & None & None & -1.376e+04 & True & ar \\
+HPG & ar & 0 & 0 & none & None & None & -1.45e+04 & True & ar \\
+VNM & ar & 0 & 0 & none & None & None & -1.627e+04 & True & ar \\
+SSI & ar & 0 & 0 & none & None & None & -1.375e+04 & True & ar \\
+MSN & ar & 1 & 0 & none & None & None & -1.442e+04 & True & ar \\
+CTG & ar & 0 & 0 & none & None & None & -1.444e+04 & True & ar \\
+SHB & ar & 0 & 0 & none & None & None & -1.42e+04 & True & ar \\
+DXG & ar & 1 & 0 & none & None & None & -1.251e+04 & True & ar \\
+KBC & ar & 1 & 0 & none & None & None & -1.366e+04 & True & ar \\
+MBB & ar & 0 & 0 & none & None & None & -1.517e+04 & True & ar \\
+VCB & ar & 0 & 0 & none & None & None & -1.537e+04 & True & ar \\
+HAG & ar & 1 & 0 & none & None & None & -1.278e+04 & True & ar \\
+STB & arma & 0 & 0 & none & None & None & -1.376e+04 & True & arma \\
+HPG & arma & 0 & 0 & none & None & None & -1.45e+04 & True & arma \\
+VNM & arma & 0 & 0 & none & None & None & -1.627e+04 & True & arma \\
+SSI & arma & 0 & 0 & none & None & None & -1.375e+04 & True & arma \\
+MSN & arma & 0 & 1 & none & None & None & -1.443e+04 & True & arma \\
+CTG & arma & 0 & 0 & none & None & None & -1.444e+04 & True & arma \\
+SHB & arma & 0 & 0 & none & None & None & -1.42e+04 & True & arma \\
+DXG & arma & 0 & 1 & none & None & None & -1.251e+04 & True & arma \\
+KBC & arma & 0 & 1 & none & None & None & -1.366e+04 & True & arma \\
+MBB & arma & 0 & 0 & none & None & None & -1.517e+04 & True & arma \\
+VCB & arma & 0 & 0 & none & None & None & -1.537e+04 & True & arma \\
+HAG & arma & 0 & 1 & none & None & None & -1.278e+04 & True & arma \\
+STB & ar & 0 & 0 & garch & 0.972 & 4.447 & -1.376e+04 & True & ar\_garch \\
+HPG & ar & 0 & 0 & garch & 0.9627 & 4.873 & -1.45e+04 & True & ar\_garch \\
+VNM & ar & 0 & 0 & garch & 0.9263 & 4.544 & -1.627e+04 & True & ar\_garch \\
+SSI & ar & 0 & 0 & garch & 0.9905 & 4.999 & -1.375e+04 & True & ar\_garch \\
+MSN & ar & 1 & 0 & garch & 0.9823 & 3.592 & -1.442e+04 & True & ar\_garch \\
+CTG & ar & 0 & 0 & garch & 0.985 & 4.298 & -1.444e+04 & True & ar\_garch \\
+SHB & ar & 0 & 0 & garch & 0.9959 & 4.881 & -1.42e+04 & True & ar\_garch \\
+DXG & ar & 1 & 0 & garch & 0.9792 & 8.078 & -1.251e+04 & True & ar\_garch \\
+KBC & ar & 1 & 0 & garch & 0.9958 & 4.486 & -1.366e+04 & True & ar\_garch \\
+MBB & ar & 0 & 0 & garch & 1 & 3.806 & -1.517e+04 & True & ar\_garch \\
+VCB & ar & 0 & 0 & garch & 0.9858 & 3.922 & -1.537e+04 & True & ar\_garch \\
+HAG & ar & 1 & 0 & garch & 1 & 4.885 & -1.278e+04 & True & ar\_garch \\
+STB & arma & 0 & 0 & garch & 0.972 & 4.447 & -1.376e+04 & True & arma\_garch \\
+HPG & arma & 0 & 0 & garch & 0.9627 & 4.873 & -1.45e+04 & True & arma\_garch \\
+VNM & arma & 0 & 0 & garch & 0.9263 & 4.544 & -1.627e+04 & True & arma\_garch \\
+SSI & arma & 0 & 0 & garch & 0.9905 & 4.999 & -1.375e+04 & True & arma\_garch \\
+MSN & arma & 0 & 1 & garch & 0.9823 & 3.589 & -1.443e+04 & True & arma\_garch \\
+CTG & arma & 0 & 0 & garch & 0.985 & 4.298 & -1.444e+04 & True & arma\_garch \\
+SHB & arma & 0 & 0 & garch & 0.9959 & 4.881 & -1.42e+04 & True & arma\_garch \\
+DXG & arma & 0 & 1 & garch & 0.9792 & 8.077 & -1.251e+04 & True & arma\_garch \\
+KBC & arma & 0 & 1 & garch & 0.9958 & 4.477 & -1.366e+04 & True & arma\_garch \\
+MBB & arma & 0 & 0 & garch & 1 & 3.806 & -1.517e+04 & True & arma\_garch \\
+VCB & arma & 0 & 0 & garch & 0.9858 & 3.922 & -1.537e+04 & True & arma\_garch \\
+HAG & arma & 0 & 1 & garch & 1 & 4.888 & -1.278e+04 & True & arma\_garch \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,5 @@
+﻿series,tail,RV,NOT_RV_BOUNDED,NOT_RV_LIGHT,NOT_RV_POOR_FIT,INCONCLUSIVE,INSUFFICIENT_DATA
+daily,left,0,38,56,4,13,0
+daily,right,0,57,31,9,14,0
+weekly,left,10,0,7,14,70,10
+weekly,right,1,4,23,9,67,7

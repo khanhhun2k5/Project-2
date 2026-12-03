@@ -1,0 +1,13 @@
+{
+ "name": "limits_clip_sim",
+ "key": "6918d8911b8f",
+ "version": "2",
+ "created": "2026-12-03T17:48:55",
+ "spec": {
+  "n": 2913,
+  "p": 12,
+  "alpha": 3.0,
+  "reps": 6,
+  "seed": 20261203
+ }
+}

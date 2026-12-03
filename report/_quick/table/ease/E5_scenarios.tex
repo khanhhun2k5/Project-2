@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Các kịch bản mô phỏng}
+\label{tab:E5_scenarios}
+\begin{tabular}{lll}
+\toprule
+scenario & gia\_dinh\_vi\_pham & mo\_ta \\
+\midrule
+baseline & — & Mọi giả định thoả: SCM tuyến tính, nhiễu \$t(\textbackslash{}alpha)\$ độc lập, i.i.d. \\
+gaussian & A1 đuôi nặng & Nhiễu chuẩn (đuôi nhẹ, không biến thiên chính quy) \\
+unequal\_alpha & A2 cùng chỉ số đuôi & Nửa số nhiễu \$t(\textbackslash{}alpha)\$, nửa còn lại \$t(2.5\textbackslash{}alpha)\$ \\
+hidden\_confounders & A4 không có biến ẩn & Thêm nút ẩn là cha chung của các cặp ngẫu nhiên (như causalXtreme, xác suất 2/(3(p-1))) \\
+market\_factor & A4 không có biến ẩn & Một nhân tố thị trường ẩn \$t(\textbackslash{}alpha)\$ tác động lên mọi biến với hệ số U(0.5, 1) \\
+garch\_indep & A5 i.i.d. theo thời gian & Mỗi nhiễu là GARCH(1,1) riêng (cụm biến động, cực trị theo cụm) \\
+garch\_common & A3/A5 nhiễu độc lập + i.i.d. & Mọi nhiễu chung một quá trình biến động GARCH(1,1) — cực trị đồng thời \\
+nonlinear & A6 tuyến tính & SCM phi tuyến dạng 'broken hockey-stick' của causalXtreme \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,4 @@
+﻿phuong_phap,thu_tu,kendall_tau_vs_EASE,SID_vs_EASE
+EASE ($\Gamma^L$),MSN $\to$ VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ CTG $\to$ MBB $\to$ SSI $\to$ HPG $\to$ STB $\to$ KBC $\to$ DXG,0.9999999999999998,0.0
+ICA-LiNGAM,STB $\to$ HPG $\to$ VNM $\to$ MSN $\to$ CTG $\to$ SHB $\to$ DXG $\to$ KBC $\to$ MBB $\to$ VCB $\to$ SSI $\to$ HAG,-0.0303030303030303,0.7575757575757576
+Pairwise LiNGAM,MBB $\to$ HPG $\to$ MSN $\to$ VCB $\to$ SSI $\to$ VNM $\to$ SHB $\to$ CTG $\to$ STB $\to$ KBC $\to$ DXG $\to$ HAG,0.2727272727272727,0.6818181818181818

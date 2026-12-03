@@ -1,0 +1,10 @@
+﻿step,seconds
+step1_data_dictionary,1.42
+step2_profiling,7.75
+step3_preprocessing,3.05
+step4a_descriptive_distribution,15.92
+step4b_seasonality_trend,6.82
+step4c_multivariate,9.49
+step4d_tail,9.54
+step4e_extremal_dependence,10.45
+step5_report,2.75

@@ -1,0 +1,32 @@
+{
+ "name": "ease_methods",
+ "key": "6658641c53ac",
+ "version": "2",
+ "created": "2026-12-03T18:40:38",
+ "spec": {
+  "ns": [
+   500
+  ],
+  "ps": [
+   4,
+   7
+  ],
+  "alpha": 1.5,
+  "reps": 2,
+  "seed": 20261203,
+  "settings": [
+   "linear",
+   "hidden_confounders",
+   "nonlinear",
+   "uniform_margins"
+  ],
+  "methods": [
+   "ease",
+   "ica_lingam",
+   "pairwise_lingam",
+   "rank_pc",
+   "random"
+  ],
+  "v": 2
+ }
+}
