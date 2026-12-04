@@ -46,3 +46,14 @@ def tiny_raw(calendar: pd.DatetimeIndex) -> dict[str, pd.DataFrame]:
     wide.columns.name = None
     return {"hose_ohlcv_long": hose, "extended_ohlcv_long": ext, "market_ohlcv_long": market,
             "vnindex_ohlcv": vn, "hose_close_wide": wide}
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _isolated_interim(tmp_path_factory):
+    """Đệm parquet của test ghi vào thư mục tạm, không làm bẩn ``data/interim/`` thật (``cache_path`` đọc
+    ``config.DATA_INTERIM`` mỗi lần gọi). Phạm vi session để cả fixture mức module cũng được cách ly."""
+    from src import config
+    mp = pytest.MonkeyPatch()
+    mp.setattr(config, "DATA_INTERIM", tmp_path_factory.mktemp("interim"))
+    yield config.DATA_INTERIM
+    mp.undo()

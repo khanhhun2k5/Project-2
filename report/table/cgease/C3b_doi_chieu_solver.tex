@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu 6 solver Lasso trên nút KBC (\$\textbackslash{}lambda=0.1\textbackslash{}lambda\_\{\textbackslash{}max\}\$): sai khác hệ số lớn nhất so với CD tham chiếu, khoảng cách mục tiêu \$F-F\textasciicircum{}\textbackslash{}star\$, số vòng; ``time\_record`` = thời gian ở chế độ ghi lịch sử (dùng cho C3a), ``time\_fit`` = trung vị 5 lần chạy một lần fit (sklearn: ``record=False``; solver tự cài vẫn ghi mục tiêu mỗi vòng)}
+\label{tab:C3b_doi_chieu_solver}
+\begin{tabular}{llllllllllll}
+\toprule
+solver & coef\_maxdiff & obj\_gap & n\_iter & time\_record & converged & time\_fit & ten & nut & lam & lam\_frac & F\_star \\
+\midrule
+ista & 1.231e-09 & 1.11e-16 & 219 & 0.0065 & True & 0.00709 & ISTA & KBC & 0.04137 & 0.1 & 0.3616 \\
+fista & 2.244e-09 & 1.11e-16 & 270 & 0.008008 & True & 0.01125 & FISTA & KBC & 0.04137 & 0.1 & 0.3616 \\
+admm & 3.5e-07 & 3.525e-14 & 157 & 0.01133 & True & 0.0186 & ADMM & KBC & 0.04137 & 0.1 & 0.3616 \\
+cd & 1.104e-12 & 5.551e-17 & 60 & 0.003329 & True & 0.00408 & CD (tự cài) & KBC & 0.04137 & 0.1 & 0.3616 \\
+sklearn\_cd & 3.829e-12 & 0 & 58 & 0.04766 & True & 0.002516 & CD (sklearn) & KBC & 0.04137 & 0.1 & 0.3616 \\
+lars & 8.632e-15 & 1.11e-16 & 9 & 0.002115 & True & 0.002575 & LARS & KBC & 0.04137 & 0.1 & 0.3616 \\
+\bottomrule
+\end{tabular}
+\end{table}

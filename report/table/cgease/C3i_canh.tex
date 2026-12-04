@@ -1,0 +1,67 @@
+\begin{table}[htbp]
+\centering
+\caption{Các cạnh khác 0 theo OLS (p HC3 \$<0.01\$), Ridge (\$|\textbackslash{}hat\textbackslash{}beta|>0.05\$) hoặc Lasso (\$\textbackslash{}hat\textbackslash{}beta\textbackslash{}neq0\$)}
+\label{tab:C3i_canh}
+\begin{tabular}{lllllllll}
+\toprule
+nguyen\_nhan & ket\_qua & beta\_ols & p\_hc3\_ols & beta\_ridge & beta\_lasso & canh\_ols & canh\_ridge & canh\_lasso \\
+\midrule
+MBB & CTG & 0.3776 & 9.779e-48 & 0.1957 & 0.3564 & True & True & True \\
+SHB & MBB & 0.269 & 2.492e-31 & 0.1875 & 0.2513 & True & True & True \\
+MBB & STB & 0.2241 & 3.906e-14 & 0.0849 & 0.2049 & True & True & True \\
+DXG & SSI & 0.234 & 1.121e-38 & 0.143 & 0.2018 & True & True & True \\
+VCB & MBB & 0.2192 & 8.405e-25 & 0.1572 & 0.2006 & True & True & True \\
+SHB & DXG & 0.2437 & 5.856e-34 & 0.1358 & 0.192 & True & True & True \\
+MBB & SSI & 0.1986 & 5.327e-24 & 0.1362 & 0.1918 & True & True & True \\
+HPG & SSI & 0.209 & 9.85e-32 & 0.1393 & 0.1889 & True & True & True \\
+SHB & VCB & 0.2704 & 4.783e-38 & 0.1233 & 0.1669 & True & True & True \\
+DXG & HPG & 0.2136 & 1.58e-25 & 0.104 & 0.1628 & True & True & True \\
+VCB & CTG & 0.2182 & 1.551e-19 & 0.1396 & 0.1619 & True & True & True \\
+SSI & KBC & 0.1561 & 1.797e-12 & 0.07113 & 0.1554 & True & True & True \\
+HPG & MBB & 0.1679 & 1.181e-17 & 0.1348 & 0.1551 & True & True & True \\
+DXG & KBC & 0.1789 & 3.722e-16 & 0.07288 & 0.146 & True & True & True \\
+SSI & CTG & 0.146 & 7.47e-14 & 0.1145 & 0.1299 & True & True & True \\
+VCB & HPG & 0.17 & 1.726e-15 & 0.09495 & 0.1247 & True & True & True \\
+VNM & MSN & 0.1739 & 7.588e-19 & 0.08046 & 0.1219 & True & True & True \\
+CTG & STB & 0.1394 & 2.438e-06 & 0.0747 & 0.1197 & True & True & True \\
+DXG & MBB & 0.1389 & 8.623e-14 & 0.1169 & 0.119 & True & True & True \\
+HAG & DXG & 0.1754 & 1.15e-20 & 0.1054 & 0.1143 & True & True & True \\
+VNM & VCB & 0.2302 & 7.922e-28 & 0.1064 & 0.1131 & True & True & True \\
+VCB & MSN & 0.1532 & 2.26e-13 & 0.07753 & 0.1126 & True & True & True \\
+MSN & HPG & 0.1681 & 1.337e-15 & 0.08898 & 0.1097 & True & True & True \\
+SHB & HPG & 0.1498 & 1.128e-14 & 0.09203 & 0.1065 & True & True & True \\
+SHB & HAG & 0.2134 & 7.148e-23 & 0.06648 & 0.1028 & True & True & True \\
+DXG & MSN & 0.1443 & 6.578e-11 & 0.07188 & 0.1011 & True & True & True \\
+SSI & STB & 0.1047 & 2.7e-07 & 0.06342 & 0.09533 & True & True & True \\
+VCB & DXG & 0.1433 & 3.666e-12 & 0.09593 & 0.09058 & True & True & True \\
+VCB & SSI & 0.09787 & 2.432e-08 & 0.09104 & 0.06839 & True & True & True \\
+SHB & STB & 0.113 & 7.116e-08 & 0.06357 & 0.06403 & True & True & True \\
+SHB & CTG & 0.1037 & 3.743e-09 & 0.1018 & 0.05713 & True & True & True \\
+CTG & KBC & 0.06754 & 0.003536 & 0.04797 & 0.052 & True & False & True \\
+SHB & SSI & 0.07654 & 9.072e-06 & 0.08809 & 0.0489 & True & True & True \\
+HAG & MSN & 0.0908 & 4.331e-07 & 0.05529 & 0.04404 & True & True & True \\
+MSN & SSI & 0.08425 & 5.378e-07 & 0.0778 & 0.04399 & True & True & True \\
+STB & KBC & 0.07538 & 0.0003786 & 0.04649 & 0.04261 & True & False & True \\
+HAG & KBC & 0.08411 & 9.938e-07 & 0.04741 & 0.04126 & True & False & True \\
+HPG & KBC & 0.06889 & 0.0007265 & 0.04968 & 0.04081 & True & False & True \\
+SHB & MSN & 0.07521 & 0.0003915 & 0.05772 & 0.03986 & True & True & True \\
+MSN & MBB & 0.06251 & 0.0002271 & 0.06914 & 0.0381 & True & True & True \\
+VNM & HPG & 0.09396 & 2.911e-07 & 0.06686 & 0.03473 & True & True & True \\
+HAG & MBB & 0.05934 & 0.0002461 & 0.0628 & 0.03378 & True & True & True \\
+VNM & SSI & 0.07575 & 2.724e-07 & 0.06878 & 0.03279 & True & True & True \\
+VNM & DXG & 0.09403 & 1.194e-07 & 0.06939 & 0.03094 & True & True & True \\
+VNM & HAG & 0.1416 & 1.179e-08 & 0.04848 & 0.02474 & True & False & True \\
+SHB & KBC & 0.04501 & 0.03185 & 0.04163 & 0.01732 & False & False & True \\
+HAG & SSI & 0.05899 & 6.934e-05 & 0.06242 & 0.01679 & True & True & True \\
+VNM & MBB & 0.04073 & 0.01206 & 0.05536 & 0.01479 & False & True & True \\
+MSN & KBC & 0.06206 & 0.002081 & 0.03892 & 0.01095 & True & False & True \\
+MBB & KBC & 0.01525 & 0.5175 & 0.04243 & 0.00859 & False & False & True \\
+HPG & STB & 0.04715 & 0.01549 & 0.04753 & 0.001251 & False & False & True \\
+VNM & SHB & 0.2366 & 5.021e-29 & 0.009595 & 0 & True & False & False \\
+HAG & VCB & 0.09187 & 1.321e-06 & 0.06133 & 0 & True & True & False \\
+HAG & HPG & 0.04649 & 0.004438 & 0.05 & 0 & True & True & False \\
+HPG & CTG & 0.04017 & 0.01901 & 0.07022 & 0 & False & True & False \\
+DXG & CTG & 0.03062 & 0.1088 & 0.05971 & 0 & False & True & False \\
+\bottomrule
+\end{tabular}
+\end{table}

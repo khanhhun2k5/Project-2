@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{\$\textbackslash{}lambda\$ của Lasso chọn bởi CV (min), 1SE và BIC cho từng nút (số biến giải thích = số nút đứng trước) và số cạnh khác 0; \$\textbackslash{}lambda\$ của Ridge theo CV; ``cv\_cham\_bien\_duoi``: \$\textbackslash{}lambda\_\{\textbackslash{}mathrm\{CV\}\}\$ nằm đúng biên dưới của lưới (\$10\textasciicircum{}\{-4\}\textbackslash{}lambda\_\{\textbackslash{}max\}\$)}
+\label{tab:C3g_lambda}
+\begin{tabular}{llllllllllll}
+\toprule
+nut & so\_cha & lam\_max & lam\_cv & so\_canh\_cv & lam\_min\_luoi & cv\_cham\_bien\_duoi & lam\_1se & so\_canh\_1se & lam\_bic & so\_canh\_bic & lam\_ridge\_cv \\
+\midrule
+SHB & 1 & 0.234 & 2.34e-05 & 1 & 2.34e-05 & True & 0.234 & 0 & 0 & 1 & 2.34e-05 \\
+HAG & 2 & 0.2533 & 0.01088 & 2 & 2.533e-05 & False & 0.1414 & 2 & 0 & 2 & 0.1589 \\
+VCB & 3 & 0.3562 & 0.01932 & 3 & 3.562e-05 & False & 0.1575 & 2 & 0 & 3 & 0.1322 \\
+DXG & 4 & 0.369 & 3.69e-05 & 4 & 3.69e-05 & True & 0.1023 & 4 & 0 & 4 & 3.69e-05 \\
+MSN & 5 & 0.2918 & 2.918e-05 & 5 & 2.918e-05 & True & 0.09093 & 5 & 0 & 5 & 2.918e-05 \\
+HPG & 6 & 0.3846 & 3.846e-05 & 6 & 3.846e-05 & True & 0.1199 & 5 & 0 & 6 & 3.846e-05 \\
+MBB & 7 & 0.5091 & 5.091e-05 & 7 & 5.091e-05 & True & 0.05556 & 7 & 0 & 7 & 5.091e-05 \\
+SSI & 8 & 0.5322 & 5.322e-05 & 8 & 5.322e-05 & True & 0.09259 & 8 & 0 & 8 & 0.02423 \\
+CTG & 9 & 0.6547 & 0.008762 & 9 & 6.547e-05 & False & 0.128 & 4 & 0.008825 & 9 & 0.0298 \\
+STB & 10 & 0.5067 & 5.067e-05 & 10 & 5.067e-05 & True & 0.1405 & 5 & 0 & 10 & 5.067e-05 \\
+KBC & 11 & 0.4137 & 4.137e-05 & 11 & 4.137e-05 & True & 0.09087 & 9 & 0.007181 & 10 & 0.01327 \\
+\bottomrule
+\end{tabular}
+\end{table}

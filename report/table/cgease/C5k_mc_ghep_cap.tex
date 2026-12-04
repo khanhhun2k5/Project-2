@@ -1,0 +1,113 @@
+\begin{table}[htbp]
+\centering
+\caption{Hiệu GHÉP CẶP theo lần lặp (30 cặp; cùng DAG, hệ số, nhiễu giữa các kịch bản): kịch bản \$-\$ không kiểm duyệt, và phương pháp \$-\$ CGEASE (đuôi trái) trong cùng kịch bản; trung bình \$\textbackslash{}pm\$ SE}
+\label{tab:C5k_mc_ghep_cap}
+\begin{tabular}{lllllllll}
+\toprule
+scenario & ref & method & metric & diff\_mean & diff\_se & n\_pairs & kind & ref\_method \\
+\midrule
+censor\_7pct & no\_censor & cgease\_bic & sid & 0.004444 & 0.009686 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_ged & sid & 0.001111 & 0.009109 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_normal & sid & -0.006667 & 0.006667 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_t & sid & 0.004444 & 0.009686 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_tail & sid & 0.004444 & 0.009686 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ease\_oracle & sid & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ease\_x & sid & 0.003333 & 0.003333 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ica\_lingam & sid & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & pairwise\_lingam & sid & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & random & sid & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & rank\_pc & sid & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_bic & ancestral & 0 & 0.005536 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_ged & ancestral & 4.626e-19 & 0.005536 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_normal & ancestral & -0.004444 & 0.004444 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_t & ancestral & 0 & 0.005536 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_tail & ancestral & 0 & 0.005536 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ease\_oracle & ancestral & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ease\_x & ancestral & 0.004444 & 0.004444 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ica\_lingam & ancestral & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & pairwise\_lingam & ancestral & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & random & ancestral & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & rank\_pc & ancestral & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_bic & anc\_tau & -0.03074 & 0.03691 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_ged & anc\_tau & -0.005736 & 0.01779 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_normal & anc\_tau & 0.01212 & 0.01212 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_t & anc\_tau & -0.03074 & 0.03691 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & cgease\_tail & anc\_tau & -0.03074 & 0.03691 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ease\_oracle & anc\_tau & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ease\_x & anc\_tau & -0.03333 & 0.03333 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & ica\_lingam & anc\_tau & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & pairwise\_lingam & anc\_tau & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & random & anc\_tau & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct & no\_censor & rank\_pc & anc\_tau & 0 & 0 & 30 & kich\_ban\_tru\_goc &  \\
+censor\_7pct &  & cgease\_bic & sid & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_bic & ancestral & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_bic & anc\_tau & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_ged & sid & -0.003333 & 0.003333 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_ged & ancestral & -0.002222 & 0.002222 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_ged & anc\_tau & 0.03333 & 0.03333 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_normal & sid & 0 & 0.01119 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_normal & ancestral & 0 & 0.005536 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_normal & anc\_tau & 0.02804 & 0.03799 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_t & sid & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_t & ancestral & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & cgease\_t & anc\_tau & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ease\_oracle & sid & 0.004444 & 0.008567 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ease\_oracle & ancestral & 0.004444 & 0.005475 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ease\_oracle & anc\_tau & 0.0138 & 0.03676 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ease\_x & sid & 0.03111 & 0.01983 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ease\_x & ancestral & 0.02667 & 0.01135 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ease\_x & anc\_tau & -0.1131 & 0.06603 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ica\_lingam & sid & -0.04444 & 0.01724 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ica\_lingam & ancestral & -0.02667 & 0.01041 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & ica\_lingam & anc\_tau & 0.1321 & 0.05233 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & pairwise\_lingam & sid & -0.04444 & 0.01724 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & pairwise\_lingam & ancestral & -0.02667 & 0.01041 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & pairwise\_lingam & anc\_tau & 0.1321 & 0.05233 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_ged & sid & 0.003333 & 0.007556 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_ged & ancestral & 0.002222 & 0.005037 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_ged & anc\_tau & 0.02121 & 0.03586 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_normal & sid & 0.006667 & 0.01302 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_normal & ancestral & 0.004444 & 0.0071 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_normal & anc\_tau & 0.01592 & 0.04017 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_t & sid & 0.006667 & 0.008212 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_t & ancestral & 0.004444 & 0.005475 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & plain\_t & anc\_tau & 0.007879 & 0.03851 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & random & sid & 0.2778 & 0.03739 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & random & ancestral & 0.1822 & 0.02391 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & random & anc\_tau & -0.9678 & 0.106 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & rank\_pc & sid & 0.1644 & 0.03703 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & rank\_pc & ancestral & 0.09333 & 0.02296 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+censor\_7pct &  & rank\_pc & anc\_tau & -0.5368 & 0.1354 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_bic & sid & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_bic & ancestral & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_bic & anc\_tau & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_ged & sid & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_ged & ancestral & -0.002222 & 0.002222 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_ged & anc\_tau & 0.008333 & 0.008333 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_normal & sid & 0.01111 & 0.009088 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_normal & ancestral & 0.004444 & 0.004444 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_normal & anc\_tau & -0.01481 & 0.01481 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_t & sid & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_t & ancestral & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & cgease\_t & anc\_tau & 0 & 0 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ease\_oracle & sid & 0.008889 & 0.00638 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ease\_oracle & ancestral & 0.004444 & 0.003088 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ease\_oracle & anc\_tau & -0.01693 & 0.01186 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ease\_x & sid & 0.03222 & 0.01398 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ease\_x & ancestral & 0.02222 & 0.008656 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ease\_x & anc\_tau & -0.1105 & 0.04576 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ica\_lingam & sid & -0.04 & 0.01617 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ica\_lingam & ancestral & -0.02667 & 0.01089 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & ica\_lingam & anc\_tau & 0.1014 & 0.04352 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & pairwise\_lingam & sid & -0.04 & 0.01617 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & pairwise\_lingam & ancestral & -0.02667 & 0.01089 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & pairwise\_lingam & anc\_tau & 0.1014 & 0.04352 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & random & sid & 0.2822 & 0.03445 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & random & ancestral & 0.1822 & 0.02454 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & random & anc\_tau & -0.9985 & 0.1155 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & rank\_pc & sid & 0.1689 & 0.03461 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & rank\_pc & ancestral & 0.09333 & 0.02228 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+no\_censor &  & rank\_pc & anc\_tau & -0.5675 & 0.1283 & 30 & phuong\_phap\_tru\_cgease\_tail & cgease\_tail \\
+\bottomrule
+\end{tabular}
+\end{table}

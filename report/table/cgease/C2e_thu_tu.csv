@@ -1,0 +1,11 @@
+﻿bien_the,mo_ta,thu_tu,kendall_tau_vs_cg_tail,vi_tri_STB,vi_tri_HPG,vi_tri_VNM,vi_tri_SSI,vi_tri_MSN,vi_tri_CTG,vi_tri_SHB,vi_tri_DXG,vi_tri_KBC,vi_tri_MBB,vi_tri_VCB,vi_tri_HAG
+cg_normal,CGEASE Normal,MSN $\to$ VNM $\to$ SHB $\to$ VCB $\to$ HAG $\to$ DXG $\to$ HPG $\to$ MBB $\to$ SSI $\to$ CTG $\to$ STB $\to$ KBC,0.8181818181818181,10,6,1,8,0,9,2,5,11,7,3,4
+cg_t,CGEASE Student-$t$,VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ DXG $\to$ MSN $\to$ HPG $\to$ MBB $\to$ SSI $\to$ CTG $\to$ STB $\to$ KBC,0.9999999999999998,10,6,0,8,5,9,1,4,11,7,3,2
+cg_ged,CGEASE GED,VNM $\to$ SHB $\to$ VCB $\to$ HAG $\to$ MSN $\to$ DXG $\to$ HPG $\to$ STB $\to$ MBB $\to$ SSI $\to$ CTG $\to$ KBC,0.8484848484848484,7,6,0,9,4,10,1,5,11,8,2,3
+cg_tail,CGEASE (đuôi trái từng mã),VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ DXG $\to$ MSN $\to$ HPG $\to$ MBB $\to$ SSI $\to$ CTG $\to$ STB $\to$ KBC,0.9999999999999998,10,6,0,8,5,9,1,4,11,7,3,2
+cg_bic,CGEASE (BIC từng mã),VNM $\to$ SHB $\to$ VCB $\to$ HAG $\to$ MSN $\to$ DXG $\to$ HPG $\to$ STB $\to$ MBB $\to$ SSI $\to$ CTG $\to$ KBC,0.8484848484848484,7,6,0,9,4,10,1,5,11,8,2,3
+cg_common,CGEASE (một phân phối chung),VNM $\to$ SHB $\to$ VCB $\to$ HAG $\to$ MSN $\to$ DXG $\to$ HPG $\to$ STB $\to$ MBB $\to$ SSI $\to$ CTG $\to$ KBC,0.8484848484848484,7,6,0,9,4,10,1,5,11,8,2,3
+plain_normal,GARCH thường Normal,MSN $\to$ VNM $\to$ SHB $\to$ VCB $\to$ HAG $\to$ DXG $\to$ HPG $\to$ STB $\to$ KBC $\to$ MBB $\to$ SSI $\to$ CTG,0.6363636363636362,7,6,1,10,0,11,2,5,8,9,3,4
+plain_t,GARCH thường Student-$t$,VNM $\to$ SHB $\to$ MSN $\to$ HAG $\to$ VCB $\to$ DXG $\to$ HPG $\to$ STB $\to$ KBC $\to$ MBB $\to$ SSI $\to$ CTG,0.7272727272727272,7,6,0,10,2,11,1,5,8,9,4,3
+plain_ged,GARCH thường GED,VNM $\to$ MSN $\to$ SHB $\to$ VCB $\to$ HAG $\to$ DXG $\to$ HPG $\to$ MBB $\to$ SSI $\to$ CTG $\to$ KBC $\to$ STB,0.8181818181818181,11,6,0,8,1,9,2,5,10,7,3,4
+raw_X,EASE trên $X$ gốc,MSN $\to$ VNM $\to$ SHB $\to$ HAG $\to$ VCB $\to$ CTG $\to$ MBB $\to$ SSI $\to$ HPG $\to$ STB $\to$ KBC $\to$ DXG,0.5151515151515151,9,8,1,7,0,5,2,11,10,6,4,3

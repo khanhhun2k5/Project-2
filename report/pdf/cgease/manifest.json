@@ -1,0 +1,297 @@
+[
+ {
+  "name": "C1a_tham_so",
+  "kind": "table",
+  "caption": "Tham số GARCH(1,1) theo mã, phân phối (Normal, $t$, GED) và mô hình (kiểm duyệt / thường); $\\nu$ là bậc tự do ($t$) hoặc tham số hình dạng (GED)"
+ },
+ {
+  "name": "C1b_loglik_aic_bic",
+  "kind": "table",
+  "caption": "Log-likelihood, AIC, BIC và $\\Delta$BIC (so với phân phối tốt nhất cùng mã, cùng mô hình)"
+ },
+ {
+  "name": "C1c_chon_phan_phoi",
+  "kind": "table",
+  "caption": "Phân phối được chọn theo BIC toàn phần, theo điểm đuôi trái (biến thể chính), theo BIC bỏ phiên lợi suất bằng 0, $\\max-\\min$ BIC giữa ba phân phối và phân phối chung (tổng BIC nhỏ nhất)"
+ },
+ {
+  "name": "C1d_delta_bic",
+  "kind": "figure",
+  "caption": "$\\Delta$BIC của ba phân phối nhiễu theo mã: (a) GARCH kiểm duyệt, (b) GARCH thường"
+ },
+ {
+  "name": "C1e_qq",
+  "kind": "figure",
+  "caption": "QQ của $\\Phi^{-1}$(PIT ngẫu nhiên hoá) so với $N(0,1)$ theo phân phối (mọi phiên, kể cả chạm biên); hàng cuối: đuôi trái 5% theo thang log–log"
+ },
+ {
+  "name": "C1f_pit_hist",
+  "kind": "figure",
+  "caption": "Histogram PIT ngẫu nhiên hoá của GARCH kiểm duyệt theo phân phối (a–c) và thống kê KS theo mã (d)"
+ },
+ {
+  "name": "C1g_pit_ks",
+  "kind": "table",
+  "caption": "Kiểm định Kolmogorov–Smirnov của PIT ngẫu nhiên hoá với $U(0,1)$ (p-value xấp xỉ, bỏ qua sai số ước lượng tham số)"
+ },
+ {
+  "name": "C1h_bien_dong",
+  "kind": "figure",
+  "caption": "Biến động có điều kiện: (a) mã nhiều phiên chạm biên nhất, (b) tỷ số $\\sigma_t$ kiểm duyệt / thường theo mã"
+ },
+ {
+  "name": "C1i_phan_du_kiem_duyet",
+  "kind": "figure",
+  "caption": "Phần dư gán cho phiên chạm biên: đường lý thuyết (tham số hình dạng trung vị) và giá trị thực tế (chấm)"
+ },
+ {
+  "name": "C1j_tieu_chi_duoi_trai",
+  "kind": "table",
+  "caption": "Điểm log-likelihood kiểm duyệt ở đuôi trái (10% thấp nhất; lớn hơn = tốt hơn), tỷ lệ phiên lợi suất bằng 0 và BIC tính lại khi bỏ các phiên đó (tham số giữ nguyên)"
+ },
+ {
+  "name": "C2a_gamma_Z_X",
+  "kind": "figure",
+  "caption": "Hệ số đuôi nhân quả trái: (a) trên phần dư chuẩn hoá $Z$, (b) trên lợi suất gốc $X$, (c) hiệu; hàng/cột theo thứ tự EASE của $Z$"
+ },
+ {
+  "name": "C2b_gamma_Z",
+  "kind": "table",
+  "caption": "$\\hat\\Gamma^L(Z)$ (hàng = nguyên nhân, cột = kết quả), thứ tự theo EASE"
+ },
+ {
+  "name": "C2c_gamma_se",
+  "kind": "figure",
+  "caption": "Sai số chuẩn bootstrap khối dừng của $\\hat\\Gamma^L(Z)$ (có điều kiện theo bộ lọc, không ước lượng lại GARCH)"
+ },
+ {
+  "name": "C2c_gamma_se",
+  "kind": "table",
+  "caption": "Sai số chuẩn bootstrap khối dừng của $\\hat\\Gamma^L(Z)$ (có điều kiện theo bộ lọc, không ước lượng lại GARCH)"
+ },
+ {
+  "name": "C2d_precedence",
+  "kind": "figure",
+  "caption": "Tỷ lệ mẫu bootstrap trong đó $i$ đứng trước $j$ trong thứ tự EASE (hàng/cột theo thứ tự mẫu đầy đủ)"
+ },
+ {
+  "name": "C2d_precedence",
+  "kind": "table",
+  "caption": "Tỷ lệ mẫu bootstrap trong đó $i$ đứng trước $j$ trong thứ tự EASE (hàng/cột theo thứ tự mẫu đầy đủ)"
+ },
+ {
+  "name": "C2e_thu_tu",
+  "kind": "table",
+  "caption": "Thứ tự nhân quả EASE ($\\Gamma^L$) theo biến thể dữ liệu; vị trí 0 = nút gốc"
+ },
+ {
+  "name": "C2f_kendall_tau",
+  "kind": "figure",
+  "caption": "Kendall $\\tau$ giữa các thứ tự EASE theo biến thể dữ liệu"
+ },
+ {
+  "name": "C2g_margins",
+  "kind": "figure",
+  "caption": "Quyết định ở từng bước EASE: (a) điểm của nút được chọn, (b) khoảng cách tới ứng viên kế"
+ },
+ {
+  "name": "C2h_k_sensitivity",
+  "kind": "figure",
+  "caption": "Độ nhạy của thứ tự EASE theo $\\nu$: (a) tự nhất quán, (b) so với EASE trên $X$ gốc"
+ },
+ {
+  "name": "C2h_k_sensitivity",
+  "kind": "table",
+  "caption": "Độ nhạy của thứ tự EASE theo $\\nu$ ($k=\\lfloor n^\\nu\\rfloor$), tham chiếu $\\nu=0.4$"
+ },
+ {
+  "name": "C3a_hoi_tu",
+  "kind": "figure",
+  "caption": "Hội tụ của 6 solver Lasso (nút KBC): $\\log_{10}(F-F^\\star)$ theo (a) vòng lặp, (b) thời gian"
+ },
+ {
+  "name": "C3b_doi_chieu_solver",
+  "kind": "table",
+  "caption": "Đối chiếu 6 solver Lasso trên nút KBC ($\\lambda=0.1\\lambda_{\\max}$): sai khác hệ số lớn nhất so với CD tham chiếu, khoảng cách mục tiêu $F-F^\\star$, số vòng; ``time_record`` = thời gian ở chế độ ghi lịch sử (dùng cho C3a), ``time_fit`` = trung vị 5 lần chạy một lần fit (sklearn: ``record=False``; solver tự cài vẫn ghi mục tiêu mỗi vòng)"
+ },
+ {
+  "name": "C3c_fista_restart",
+  "kind": "figure",
+  "caption": "Tác dụng của backtracking (ISTA) và restart (FISTA) lên tốc độ hội tụ: (a) theo vòng, (b) theo thời gian"
+ },
+ {
+  "name": "C3d_admm_rho",
+  "kind": "figure",
+  "caption": "Độ nhạy của ADMM theo tham số phạt $\\rho$: (a) hội tụ, (b) số vòng"
+ },
+ {
+  "name": "C3e_lasso_path",
+  "kind": "figure",
+  "caption": "Đường nghiệm theo $\\lambda$ của nút KBC: (a) Lasso, (b) Ridge, (c) Elastic Net ($\\rho=0.5$); vạch: $\\lambda$ chọn bởi CV, 1SE, BIC"
+ },
+ {
+  "name": "C3f_cv_curve",
+  "kind": "figure",
+  "caption": "Đường CV chuỗi thời gian của nút KBC: (a) Lasso, (b) Ridge, (c) Elastic Net"
+ },
+ {
+  "name": "C3g_lambda",
+  "kind": "table",
+  "caption": "$\\lambda$ của Lasso chọn bởi CV (min), 1SE và BIC cho từng nút (số biến giải thích = số nút đứng trước) và số cạnh khác 0; $\\lambda$ của Ridge theo CV; ``cv_cham_bien_duoi``: $\\lambda_{\\mathrm{CV}}$ nằm đúng biên dưới của lưới ($10^{-4}\\lambda_{\\max}$)"
+ },
+ {
+  "name": "C3h_B_heatmap",
+  "kind": "figure",
+  "caption": "Ma trận hệ số $\\hat\\beta^Z$ (hàng = nguyên nhân, cột = kết quả) theo thứ tự EASE: (a) OLS, (b) Ridge, (c) Lasso"
+ },
+ {
+  "name": "C3i_canh",
+  "kind": "table",
+  "caption": "Các cạnh khác 0 theo OLS (p HC3 $<0.01$), Ridge ($|\\hat\\beta|>0.05$) hoặc Lasso ($\\hat\\beta\\neq0$)"
+ },
+ {
+  "name": "C3j_r2_oos",
+  "kind": "figure",
+  "caption": "$R^2$ ngoài mẫu của hồi quy theo thứ tự EASE (đánh giá độ thưa / điều chuẩn, không kiểm chứng chiều nhân quả; thứ tự và bộ lọc ước lượng trên toàn mẫu)"
+ },
+ {
+  "name": "C3j_r2_oos",
+  "kind": "table",
+  "caption": "$R^2$ ngoài mẫu (TimeSeriesSplit) theo nút và phương pháp; nút gốc không có biến giải thích (NaN)"
+ },
+ {
+  "name": "C4a_ty_so_sigma",
+  "kind": "figure",
+  "caption": "Phân phối theo thời gian của $\\sigma_j/\\sigma_i$ cho các cạnh mạnh nhất"
+ },
+ {
+  "name": "C4b_beta_x_t",
+  "kind": "figure",
+  "caption": "$\\beta^X_{ij,t}$ theo thời gian và 4 mức tổng hợp (đường nét đứt) cho hai cạnh mạnh nhất"
+ },
+ {
+  "name": "C4c_beta_x",
+  "kind": "table",
+  "caption": "$\\beta^X_{ij}=\\beta^Z_{ij}\\bar r_{ij}$ theo 4 cách tổng hợp $\\bar r_{ij}$ của $\\sigma_j/\\sigma_i$ (median, mean, geomean, ls) và OLS trực tiếp trên $X$ gốc theo cùng thứ tự"
+ },
+ {
+  "name": "C4d_gamma_4",
+  "kind": "figure",
+  "caption": "Bốn ma trận $\\Gamma^L$ (hàng/cột theo $\\hat\\pi^Z$, $k=24$, $R=20$): (a) $Z$, (b) $X$ thực nghiệm, (c) mô hình, (d) lý thuyết"
+ },
+ {
+  "name": "C4e_gamma_scatter",
+  "kind": "figure",
+  "caption": "$\\Gamma^L$ lý thuyết so với thực nghiệm trên $Z$, trên $X$ và theo mô hình (mỗi chấm là một cặp $i\\neq j$)"
+ },
+ {
+  "name": "C4f_hang_so_duoi",
+  "kind": "table",
+  "caption": "Chỉ số đuôi Hill ($\\hat\\alpha^\\mp$ của $\\hat\\varepsilon$, $\\hat\\alpha^Z$ của $Z$) và hằng số đuôi $\\hat c^\\mp_h$; $\\alpha$ chung = 3.53 (trung vị)"
+ },
+ {
+  "name": "C4g_thu_tu_X",
+  "kind": "table",
+  "caption": "Thứ tự nhân quả (bước 1 = nút gốc) suy ra từ bốn ma trận $\\Gamma^L$ bằng EASE"
+ },
+ {
+  "name": "C4h_tau_orders",
+  "kind": "figure",
+  "caption": "Kendall $\\tau$ giữa các thứ tự suy ra từ bốn ma trận $\\Gamma^L$"
+ },
+ {
+  "name": "C5a_sid_giua_phuong_phap",
+  "kind": "figure",
+  "caption": "Khác biệt giữa các phương pháp trên dữ liệu thật: (a) SID chuẩn hoá, (b) Kendall $\\tau$ của thứ tự"
+ },
+ {
+  "name": "C5b_on_dinh_bootstrap",
+  "kind": "figure",
+  "caption": "Ổn định bootstrap khối của DAG (a) và $R^2$ ngoài mẫu của hồi quy theo thứ tự của từng phương pháp (b)"
+ },
+ {
+  "name": "C5c_tau_baselines",
+  "kind": "table",
+  "caption": "Các phương pháp trên dữ liệu thật: Kendall $\\tau$ và SID so với CGEASE (đuôi trái), SID bootstrap (thấp = ổn định) và $R^2$ ngoài mẫu trung bình của Lasso theo thứ tự"
+ },
+ {
+  "name": "C5d_mc_sid",
+  "kind": "figure",
+  "caption": "SID chuẩn hoá của các phương pháp (30 lần lặp, $p=6$, $n=2000$); mẫu hình: kịch bản"
+ },
+ {
+  "name": "C5e_mc_ancestral",
+  "kind": "figure",
+  "caption": "Ancestral distance của các phương pháp (chỉ phương pháp cho thứ tự toàn phần hoặc DAG không chu trình) (30 lần lặp, $p=6$, $n=2000$); mẫu hình: kịch bản"
+ },
+ {
+  "name": "C5f_mc_beta",
+  "kind": "figure",
+  "caption": "Ước lượng $\\hat B$ theo thứ tự ước lượng: (a) MSE, (b) F1 của tập cạnh"
+ },
+ {
+  "name": "C5g_mc_gamma_err",
+  "kind": "figure",
+  "caption": "Sai số của $\\Gamma^L$ khôi phục so với $\\Gamma^L$ lý thuyết của mô hình thật (CGEASE đuôi trái)"
+ },
+ {
+  "name": "C5h_mc_tom_tat",
+  "kind": "table",
+  "caption": "Monte Carlo (30 lần lặp, $p=6$, $n=2000$): trung bình và sai số chuẩn của SID, ancestral distance, $\\tau$ trên các cặp tổ tiên của DAG thật và thời gian chạy theo kịch bản và phương pháp"
+ },
+ {
+  "name": "C5i_thoi_gian",
+  "kind": "table",
+  "caption": "Thời gian chạy trung bình (giây) mỗi lần lặp; CGEASE gồm cả thời gian lọc GARCH"
+ },
+ {
+  "name": "C5j_tong_hop",
+  "kind": "table",
+  "caption": "Tổng hợp: dữ liệu thật ($\\tau$, SID so với CGEASE, ổn định, $R^2$ ngoài mẫu) và Monte Carlo (SID, ancestral distance, $\\tau$ với thứ tự đúng)"
+ },
+ {
+  "name": "C5k_mc_ghep_cap",
+  "kind": "figure",
+  "caption": "Hiệu ghép cặp theo lần lặp (30 cặp), trung bình $\\pm$ 2SE: (a) tác động của kiểm duyệt lên từng phương pháp, (b) chênh lệch so với CGEASE (đuôi trái) trên cùng dữ liệu"
+ },
+ {
+  "name": "C5k_mc_ghep_cap",
+  "kind": "table",
+  "caption": "Hiệu GHÉP CẶP theo lần lặp (30 cặp; cùng DAG, hệ số, nhiễu giữa các kịch bản): kịch bản $-$ không kiểm duyệt, và phương pháp $-$ CGEASE (đuôi trái) trong cùng kịch bản; trung bình $\\pm$ SE"
+ },
+ {
+  "name": "C6a_mau",
+  "kind": "table",
+  "caption": "Số phiên, số điểm đuôi và tỷ lệ chạm biên theo giai đoạn"
+ },
+ {
+  "name": "C6b_ties",
+  "kind": "table",
+  "caption": "Chẩn đoán giá trị đồng hạng quanh ngưỡng đuôi dưới"
+ },
+ {
+  "name": "C6c_chenh_lech_gamma",
+  "kind": "table",
+  "caption": "Hiệu hệ số đuôi và khoảng bootstrap từng cặp"
+ },
+ {
+  "name": "C6d_chenh_lech_beta_z",
+  "kind": "table",
+  "caption": "Hiệu hệ số OLS trên Z với thứ tự EASE cố định"
+ },
+ {
+  "name": "C6e_gamma_truot",
+  "kind": "table",
+  "caption": "Hệ số đuôi của X theo cửa sổ trượt cho các cặp minh họa"
+ },
+ {
+  "name": "C6f_heatmap_delta_gamma",
+  "kind": "figure",
+  "caption": "Hiệu hệ số đuôi giữa hai giai đoạn"
+ },
+ {
+  "name": "C6g_gamma_truot",
+  "kind": "figure",
+  "caption": "Hệ số đuôi thực nghiệm trên X theo thời gian"
+ }
+]

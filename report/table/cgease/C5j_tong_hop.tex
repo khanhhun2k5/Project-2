@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp: dữ liệu thật (\$\textbackslash{}tau\$, SID so với CGEASE, ổn định, \$R\textasciicircum{}2\$ ngoài mẫu) và Monte Carlo (SID, ancestral distance, \$\textbackslash{}tau\$ với thứ tự đúng)}
+\label{tab:C5j_tong_hop}
+\begin{tabular}{llllllllllll}
+\toprule
+method & ten & tau\_vs\_cgease & sid\_vs\_cgease & sid\_bootstrap & oos\_r2\_lasso & mc\_sid\_censor\_7pct & mc\_sid\_no\_censor & mc\_ancestral\_censor\_7pct & mc\_ancestral\_no\_censor & mc\_anc\_tau\_censor\_7pct & mc\_anc\_tau\_no\_censor \\
+\midrule
+cgease\_bic & CGEASE (BIC) &  &  &  &  & 0.04444 & 0.04 & 0.02667 & 0.02667 & 0.8679 & 0.8986 \\
+cgease\_ged & CGEASE GED &  &  &  &  & 0.04111 & 0.04 & 0.02444 & 0.02444 & 0.9012 & 0.907 \\
+cgease\_normal & CGEASE Normal &  &  &  &  & 0.04444 & 0.05111 & 0.02667 & 0.03111 & 0.8959 & 0.8838 \\
+cgease\_t & CGEASE Student-\$t\$ &  &  &  &  & 0.04444 & 0.04 & 0.02667 & 0.02667 & 0.8679 & 0.8986 \\
+cgease\_tail & CGEASE (đuôi trái) & 1 & 0 & 0.521 & 0.1936 & 0.04444 & 0.04 & 0.02667 & 0.02667 & 0.8679 & 0.8986 \\
+ease\_oracle & EASE trên \$Z\$ thật &  &  &  &  & 0.04889 & 0.04889 & 0.03111 & 0.03111 & 0.8817 & 0.8817 \\
+ease\_x & EASE trên \$X\$ & 0.5152 & 0.6212 & 0.5621 & 0.1918 & 0.07556 & 0.07222 & 0.05333 & 0.04889 & 0.7548 & 0.7881 \\
+ica\_lingam & ICA-LiNGAM & -0.1212 & 0.7803 & 0.3722 & 0.1934 & 0 & 0 & 0 & 0 & 1 & 1 \\
+pairwise\_lingam & Pairwise/Direct LiNGAM & -0.2121 & 0.803 & 0.5821 & 0.192 & 0 & 0 & 0 & 0 & 1 & 1 \\
+plain\_ged & GARCH thường GED &  &  &  &  & 0.04778 &  & 0.02889 &  & 0.8891 &  \\
+plain\_normal & GARCH thường Normal &  &  &  &  & 0.05111 &  & 0.03111 &  & 0.8838 &  \\
+plain\_t & GARCH thường \$t\$ & 0.7273 & 0.3712 &  & 0.1875 & 0.05111 &  & 0.03111 &  & 0.8758 &  \\
+random & Ngẫu nhiên & -0.2121 & 0.803 & 0.8492 & 0.2018 & 0.3222 & 0.3222 & 0.2089 & 0.2089 & -0.09989 & -0.09989 \\
+rank\_pc & Rank PC &  &  &  &  & 0.2089 & 0.2089 & 0.12 & 0.12 & 0.3311 & 0.3311 \\
+\bottomrule
+\end{tabular}
+\end{table}

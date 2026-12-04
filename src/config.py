@@ -72,15 +72,22 @@ EASE_START = pd.Timestamp("2015-01-06")  # ngày bắt đầu chung của các m
 EASE_MAX_MISSING = 0.03                  # tỷ lệ ngày thiếu tối đa sau EASE_START
 EASE_SEED = 20261203
 
+# --- CGEASE (Censored GARCH + EASE + SEM tuyến tính) ------------------------
+REPORT_FIGURE_CGEASE = ROOT / "report" / "figure" / "cgease"
+REPORT_PDF_CGEASE = ROOT / "report" / "pdf" / "cgease"
+REPORT_TABLE_CGEASE = ROOT / "report" / "table" / "cgease"
+CGEASE_SEED = 20261204
+
 # Cấu hình lần chạy hiện tại (CLI/notebook có thể sửa trường của đối tượng này)
 RUN = RunSettings()
 QUICK_ROOT = ROOT / "report" / "_quick"
 
 
 def report_dirs(kind: str) -> tuple[Path, Path, Path]:
-    """(figure, pdf, table) của ``"eda"`` hoặc ``"ease"``; ``RUN.quick`` ghi vào ``report/_quick``."""
+    """(figure, pdf, table) của ``"eda"``, ``"ease"`` hoặc ``"cgease"``; ``RUN.quick`` ghi vào ``report/_quick``."""
     dirs = {"eda": (REPORT_FIGURE, REPORT_PDF, REPORT_TABLE),
-            "ease": (REPORT_FIGURE_EASE, REPORT_PDF_EASE, REPORT_TABLE_EASE)}[kind]
+            "ease": (REPORT_FIGURE_EASE, REPORT_PDF_EASE, REPORT_TABLE_EASE),
+            "cgease": (REPORT_FIGURE_CGEASE, REPORT_PDF_CGEASE, REPORT_TABLE_CGEASE)}[kind]
     if RUN.quick:
         return tuple(QUICK_ROOT / d.relative_to(ROOT / "report") for d in dirs)
     return dirs

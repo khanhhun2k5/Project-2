@@ -205,3 +205,83 @@ def simulate_scenario(name: str, n: int, p: int, rng: np.random.Generator, alpha
         x = np.clip(x, lo, hi)
         censored = (x <= lo) | (x >= hi)
     return SimulatedData(x, dag, name, censored=censored)
+
+
+# ---------------------------------------------------------------------------
+# SCM + GARCH + kiểm duyệt (có đáp án) cho Monte Carlo của CGEASE
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class CensoredScmSample:
+    r"""Mẫu mô phỏng $X^* = \sigma \odot Z$ (tiềm ẩn) bị chặn thành $X$ (quan sát).
+
+    ``b_true``: hệ số của $Z$ sau chuẩn hoá phương sai (hàng = nguyên nhân); ``censored``: mặt nạ $n \times p$."""
+
+    x_obs: np.ndarray
+    x_latent: np.ndarray
+    z: np.ndarray
+    sigma: np.ndarray
+    dag: np.ndarray
+    b_true: np.ndarray
+    censored: np.ndarray
+
+
+def garch_scale_paths(z: np.ndarray, rng: np.random.Generator, a_range: tuple[float, float],
+                      b_range: tuple[float, float], target_vol: float, burn: int) -> np.ndarray:
+    r"""Đường độ lệch chuẩn có điều kiện $\sigma_{jt}$ của GARCH(1,1) điều khiển bởi $Z$ cho trước.
+
+    $\sigma^2_{jt} = \omega_j + a_j\sigma^2_{j,t-1}Z^2_{j,t-1} + b_j\sigma^2_{j,t-1}$ với $a_j \sim U(\text{a\_range})$,
+    $b_j \sim U(\text{b\_range})$ (cắt để $a_j + b_j \le 0.995$), $\omega_j = v(1 - a_j - b_j)$,
+    $v = \text{target\_vol}^2$ (phương sai vô điều kiện khi $E Z^2 = 1$). ``z`` có $n + \text{burn}$ hàng; trả về
+    $\sigma$ của $n$ hàng sau ``burn`` hàng đầu."""
+    z = np.asarray(z, dtype=float)
+    total, p = z.shape
+    if not 0 <= burn < total:
+        raise ValueError("burn phải thuộc [0, số hàng của z)")
+    a = rng.uniform(*a_range, size=p)
+    b = np.minimum(rng.uniform(*b_range, size=p), 0.995 - a)
+    v = target_vol ** 2
+    omega = v * (1.0 - a - b)
+    sig2 = np.empty((total, p))
+    sig2[0] = v
+    for t in range(1, total):
+        sig2[t] = omega + (a * z[t - 1] ** 2 + b) * sig2[t - 1]
+    return np.sqrt(sig2[burn:])
+
+
+def simulate_censored_garch_scm(n: int, p: int, rng: np.random.Generator, noise_df: float = 3.0,
+                                prob_connect: float = 0.3, coef: tuple[float, float] = (0.1, 0.9),
+                                positive: bool = True,
+                                garch: tuple[tuple[float, float], tuple[float, float]] = ((0.05, 0.12), (0.82, 0.90)),
+                                target_vol: float = 0.02,
+                                limits: tuple[float, float] | None = None) -> CensoredScmSample:
+    r"""SCM tuyến tính nhiễu $t_\nu$ $\to$ chuẩn hoá phương sai $\to$ nhân với GARCH(1,1) $\to$ chặn tại ``limits``.
+
+    $Z^\circ = \varepsilon(I-B)^{-1}$, $d_j^2 = \frac{\nu}{\nu-2}\sum_h A_{hj}^2$, $Z = Z^\circ D^{-1}$ và
+    $B^{\text{true}}_{ij} = B_{ij}d_i/d_j$; $X^* = \sigma\odot Z$; $X = \operatorname{clip}(X^*, \text{lo}, \text{hi})$
+    (``limits=None``: không kiểm duyệt). Cần $\nu > 2$ và $p \ge 2$."""
+    if noise_df <= 2:
+        raise ValueError("noise_df phải > 2 (cần phương sai hữu hạn để chuẩn hoá)")
+    if p < 2:
+        raise ValueError("p phải >= 2")
+    if limits is not None and not limits[0] < limits[1]:
+        raise ValueError("limits phải có dạng (lo, hi) với lo < hi")
+    burn = 500
+    dag = random_dag(p, prob_connect, rng)
+    B = random_coeff(dag, rng, coef[0], coef[1], two_intervals=not positive)
+    eps = simulate_noise(n + burn, p, rng, "student_t", noise_df)
+    z0 = linear_scm(B, eps)
+    A = np.linalg.inv(np.eye(p) - B)
+    d = np.sqrt(noise_df / (noise_df - 2.0) * np.sum(A ** 2, axis=0))
+    z = z0 / d
+    b_true = B * d[:, None] / d[None, :]
+    sigma = garch_scale_paths(z, rng, garch[0], garch[1], target_vol, burn)
+    z = z[burn:]
+    x_latent = sigma * z
+    if limits is None:
+        x_obs, censored = x_latent.copy(), np.zeros(x_latent.shape, dtype=bool)
+    else:
+        x_obs = np.clip(x_latent, limits[0], limits[1])
+        censored = (x_latent <= limits[0]) | (x_latent >= limits[1])
+    return CensoredScmSample(x_obs=x_obs, x_latent=x_latent, z=z, sigma=sigma, dag=dag, b_true=b_true,
+                             censored=censored)

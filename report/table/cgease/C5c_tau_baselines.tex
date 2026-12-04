@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Các phương pháp trên dữ liệu thật: Kendall \$\textbackslash{}tau\$ và SID so với CGEASE (đuôi trái), SID bootstrap (thấp = ổn định) và \$R\textasciicircum{}2\$ ngoài mẫu trung bình của Lasso theo thứ tự}
+\label{tab:C5c_tau_baselines}
+\begin{tabular}{llllllll}
+\toprule
+method & ten & co\_thu\_tu & tau\_vs\_cgease & sid\_vs\_cgease & sid\_bootstrap & sid\_bootstrap\_se & oos\_r2\_lasso \\
+\midrule
+cgease\_tail & CGEASE (đuôi trái) & True & 1 & 0 & 0.521 & 0.0144 & 0.1936 \\
+plain\_t & GARCH thường \$t\$ & True & 0.7273 & 0.3712 &  &  & 0.1875 \\
+ease\_x & EASE trên \$X\$ & True & 0.5152 & 0.6212 & 0.5621 & 0.02519 & 0.1918 \\
+ica\_lingam & ICA-LiNGAM & True & -0.1212 & 0.7803 & 0.3722 & 0.03899 & 0.1934 \\
+pairwise\_lingam & Pairwise/Direct LiNGAM & True & -0.2121 & 0.803 & 0.5821 & 0.02129 & 0.192 \\
+rank\_pc & Rank PC & False &  &  &  &  &  \\
+random & Ngẫu nhiên & True & -0.2121 & 0.803 & 0.8492 & 0.01522 & 0.2018 \\
+\bottomrule
+\end{tabular}
+\end{table}

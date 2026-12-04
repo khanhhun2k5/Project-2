@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\caption{Monte Carlo (30 lần lặp, \$p=6\$, \$n=2000\$): trung bình và sai số chuẩn của SID, ancestral distance, \$\textbackslash{}tau\$ trên các cặp tổ tiên của DAG thật và thời gian chạy theo kịch bản và phương pháp}
+\label{tab:C5h_mc_tom_tat}
+\begin{tabular}{lllllllllll}
+\toprule
+scenario & method & sid\_mean & ancestral\_mean & anc\_tau\_mean & seconds\_mean & sid\_se & ancestral\_se & anc\_tau\_se & seconds\_se & ten \\
+\midrule
+censor\_7pct & cgease\_bic & 0.04444 & 0.02667 & 0.8679 & 55.19 & 0.01724 & 0.01041 & 0.05233 & 1.874 & CGEASE (BIC) \\
+censor\_7pct & cgease\_ged & 0.04111 & 0.02444 & 0.9012 & 4.083 & 0.01719 & 0.01035 & 0.04306 & 0.2226 & CGEASE GED \\
+censor\_7pct & cgease\_normal & 0.04444 & 0.02667 & 0.8959 & 2.999 & 0.01832 & 0.01089 & 0.04416 & 0.09326 & CGEASE Normal \\
+censor\_7pct & cgease\_t & 0.04444 & 0.02667 & 0.8679 & 48.14 & 0.01724 & 0.01041 & 0.05233 & 1.766 & CGEASE Student-\$t\$ \\
+censor\_7pct & cgease\_tail & 0.04444 & 0.02667 & 0.8679 & 56.59 & 0.01724 & 0.01041 & 0.05233 & 1.909 & CGEASE (đuôi trái) \\
+censor\_7pct & ease\_oracle & 0.04889 & 0.03111 & 0.8817 & 1.442 & 0.01667 & 0.01095 & 0.04378 & 0.08402 & EASE trên \$Z\$ thật \\
+censor\_7pct & ease\_x & 0.07556 & 0.05333 & 0.7548 & 0.01449 & 0.02481 & 0.01546 & 0.06847 & 0.001026 & EASE trên \$X\$ \\
+censor\_7pct & ica\_lingam & 0 & 0 & 1 & 0.0807 & 0 & 0 & 0 & 0.00491 & ICA-LiNGAM \\
+censor\_7pct & pairwise\_lingam & 0 & 0 & 1 & 0.2233 & 0 & 0 & 0 & 0.01166 & Pairwise/Direct LiNGAM \\
+censor\_7pct & plain\_ged & 0.04778 & 0.02889 & 0.8891 & 1.312 & 0.01792 & 0.01093 & 0.0438 & 0.07057 & GARCH thường GED \\
+censor\_7pct & plain\_normal & 0.05111 & 0.03111 & 0.8838 & 1.187 & 0.01896 & 0.01141 & 0.04483 & 0.03224 & GARCH thường Normal \\
+censor\_7pct & plain\_t & 0.05111 & 0.03111 & 0.8758 & 1.947 & 0.01792 & 0.01095 & 0.04466 & 0.1431 & GARCH thường \$t\$ \\
+censor\_7pct & random & 0.3222 & 0.2089 & -0.09989 & 0.01487 & 0.0361 & 0.02299 & 0.1005 & 0.0009854 & Ngẫu nhiên \\
+censor\_7pct & rank\_pc & 0.2089 & 0.12 & 0.3311 & 0.05075 & 0.03461 & 0.02032 & 0.1138 & 0.003808 & Rank PC \\
+no\_censor & cgease\_bic & 0.04 & 0.02667 & 0.8986 & 5.875 & 0.01617 & 0.01089 & 0.04352 & 0.2771 & CGEASE (BIC) \\
+no\_censor & cgease\_ged & 0.04 & 0.02444 & 0.907 & 1.856 & 0.01617 & 0.009843 & 0.03989 & 0.07466 & CGEASE GED \\
+no\_censor & cgease\_normal & 0.05111 & 0.03111 & 0.8838 & 1.785 & 0.01896 & 0.01141 & 0.04483 & 0.1862 & CGEASE Normal \\
+no\_censor & cgease\_t & 0.04 & 0.02667 & 0.8986 & 2.271 & 0.01617 & 0.01089 & 0.04352 & 0.1025 & CGEASE Student-\$t\$ \\
+no\_censor & cgease\_tail & 0.04 & 0.02667 & 0.8986 & 7.539 & 0.01617 & 0.01089 & 0.04352 & 0.3006 & CGEASE (đuôi trái) \\
+no\_censor & ease\_oracle & 0.04889 & 0.03111 & 0.8817 & 1.575 & 0.01667 & 0.01095 & 0.04378 & 0.02925 & EASE trên \$Z\$ thật \\
+no\_censor & ease\_x & 0.07222 & 0.04889 & 0.7881 & 0.01711 & 0.02492 & 0.01531 & 0.06375 & 0.001159 & EASE trên \$X\$ \\
+no\_censor & ica\_lingam & 0 & 0 & 1 & 0.08559 & 0 & 0 & 0 & 0.002031 & ICA-LiNGAM \\
+no\_censor & pairwise\_lingam & 0 & 0 & 1 & 0.2455 & 0 & 0 & 0 & 0.005898 & Pairwise/Direct LiNGAM \\
+no\_censor & random & 0.3222 & 0.2089 & -0.09989 & 0.01877 & 0.0361 & 0.02299 & 0.1005 & 0.001306 & Ngẫu nhiên \\
+no\_censor & rank\_pc & 0.2089 & 0.12 & 0.3311 & 0.3018 & 0.03461 & 0.02032 & 0.1138 & 0.06333 & Rank PC \\
+\bottomrule
+\end{tabular}
+\end{table}

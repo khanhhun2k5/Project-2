@@ -23,6 +23,7 @@ from ..filtering import (
     factor_residuals,
     filter_panel,
     marchenko_pastur_count,
+    price_limit_bounds,
     volatility_clustering_tests,
 )
 from ..plotting import PALETTE, create_subplots, panel_label
@@ -105,7 +106,7 @@ def stepF2_timeseries(data: pd.DataFrame, clustering: pd.DataFrame, writer: Repo
 
 def limit_thresholds(near: float = config.NEAR_LIMIT_RETURN) -> tuple[float, float]:
     r"""Ngưỡng log-return coi là chạm sàn / trần: $\ln(1 \mp \text{near})$."""
-    return float(np.log1p(-near)), float(np.log1p(near))
+    return price_limit_bounds(near)
 
 
 @timed_step()
