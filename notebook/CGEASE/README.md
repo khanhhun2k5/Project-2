@@ -15,6 +15,7 @@ $\to$ khôi phục $\beta^X$, $\Gamma^X$, $\hat\pi^X$ của lợi suất gốc $
 | `04_khoi_phuc_X` | $\beta^X=\beta^Z\sigma_j/\sigma_i$; $\Gamma^X$ thực nghiệm / theo mô hình / lý thuyết; $\hat\pi^X$ | `C4*` |
 | `05_baselines_montecarlo` | EASE trên $X$, GARCH thường, ICA-LiNGAM, Pairwise LiNGAM, Rank PC, ngẫu nhiên; Monte Carlo có đáp án, ghép cặp (30 lần lặp) | `C5*` |
 | `06_cang_thang` | $\hat\Gamma^L(X)$ theo cửa sổ trượt, so sánh hai giai đoạn, mô phỏng tác động của biến động với SEM cố định, ước lượng lại $\beta^Z$ và bootstrap khối thăm dò | `C6*` |
+| `07_che_do_thi_truong_Z` | (C7) cùng so sánh hai chế độ như EASE 06 trên $X$ và $Z$ (CGEASE, phân phối chọn theo đuôi trái), trả lời Q3: đổi do cấu trúc hay do $\sigma$; mô phỏng lực phát hiện ($X$ và $Z$ oracle) | `C7*`, `E7*` |
 
 Đầu ra: hình PNG `report/figure/cgease/`, PDF `report/pdf/cgease/`, bảng CSV + LaTeX `report/table/cgease/`.
 

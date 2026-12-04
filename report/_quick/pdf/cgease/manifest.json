@@ -1,0 +1,52 @@
+[
+ {
+  "name": "C7a_X_vs_Z",
+  "kind": "table",
+  "caption": "So sánh hai chế độ trên $X$ và $Z$: $\\tau$, $\\Delta\\Gamma^L$ trung bình và số cạnh vượt BH"
+ },
+ {
+  "name": "C7b_delta_gamma",
+  "kind": "table",
+  "caption": "$\\Delta\\Gamma^L$ theo cạnh trên $X$ và $Z$ (căng thẳng trừ bình ổn), kèm BH"
+ },
+ {
+  "name": "C7c_heatmap_delta",
+  "kind": "figure",
+  "caption": "$\\Delta\\Gamma^L$ giữa hai chế độ trên $X$ (trên) và $Z$ (dưới)"
+ },
+ {
+  "name": "C7d_scatter_delta",
+  "kind": "figure",
+  "caption": "$\\Delta\\Gamma^L(Z)$ theo $\\Delta\\Gamma^L(X)$ từng cạnh"
+ },
+ {
+  "name": "C7e_precedence",
+  "kind": "figure",
+  "caption": "Thay đổi ma trận ưu tiên giữa hai chế độ trên $X$ và $Z$ (Markov-switching)"
+ },
+ {
+  "name": "E7a_che_do",
+  "kind": "table",
+  "caption": "Số phiên và số đoạn liên tục theo chế độ và phương pháp gán nhãn"
+ },
+ {
+  "name": "E7b_che_do_vnindex",
+  "kind": "figure",
+  "caption": "Nhãn chế độ thị trường trên VNINDEX"
+ },
+ {
+  "name": "E7f_power",
+  "kind": "table",
+  "caption": "Tỷ lệ bác bỏ theo kịch bản, tỷ số $\\sigma$, $n$ và chuỗi ($X$ hoặc $Z$ oracle)"
+ },
+ {
+  "name": "E7g_power_tau",
+  "kind": "figure",
+  "caption": "Lực phát hiện của kiểm định thứ tự"
+ },
+ {
+  "name": "E7h_power_delta",
+  "kind": "figure",
+  "caption": "Lực phát hiện của kiểm định $\\Delta\\Gamma^L$ theo cạnh (BH)"
+ }
+]

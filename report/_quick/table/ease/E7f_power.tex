@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Tỷ lệ bác bỏ theo kịch bản, tỷ số \$\textbackslash{}sigma\$, \$n\$ và chuỗi (\$X\$ hoặc \$Z\$ oracle)}
+\label{tab:E7f_power}
+\begin{tabular}{lllllllllllllll}
+\toprule
+scenario & sigma\_ratio & n & series & ty\_le\_tau & ty\_le\_delta & ty\_le\_canh\_doi & ty\_le\_forced & tau\_obs\_tb & tau\_true\_tb & n\_reps & n\_loai & se\_tau & se\_delta & se\_canh\_doi \\
+\midrule
+flip\_edge & 1 & 250 & X & 0 & 0 & 0 & 0.5 & 0.75 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+flip\_edge & 1 & 250 & Z & 0 & 0 & 0 & 0.5 & 0.9167 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+flip\_edge & 3 & 250 & X & 0 & 0 & 0 & 0.5 & 0.75 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+flip\_edge & 3 & 250 & Z & 0 & 0 & 0 & 0.5 & 0.9167 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+null\_sigma & 1 & 250 & X & 0 & 0 &  & 0 & 0.6667 & 1 & 2 & 0 & 0 & 0 &  \\
+null\_sigma & 1 & 250 & Z & 0 & 0 &  & 0 & 0.5833 & 1 & 2 & 0 & 0 & 0 &  \\
+null\_sigma & 3 & 250 & X & 0 & 0 &  & 0 & 0.6667 & 1 & 2 & 0 & 0 & 0 &  \\
+null\_sigma & 3 & 250 & Z & 0 & 0 &  & 0 & 0.5833 & 1 & 2 & 0 & 0 & 0 &  \\
+reorder & 1 & 250 & X & 0 & 0 & 0 & 0 & -0.1667 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+reorder & 1 & 250 & Z & 0 & 0 & 0 & 0 & 0.3333 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+reorder & 3 & 250 & X & 0 & 0 & 0 & 0 & -0.1667 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+reorder & 3 & 250 & Z & 0 & 0 & 0 & 0 & 0.3333 & 0.3333 & 2 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

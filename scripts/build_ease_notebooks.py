@@ -1,8 +1,8 @@
-r"""Dựng (ghi đè) các notebook EASE 01–05 từ nội dung trong file này.
+r"""Dựng (ghi đè) các notebook EASE 01–06 từ nội dung trong file này.
 
 Notebook là sản phẩm sinh ra: sửa nội dung ở đây rồi chạy lại để giữ markdown (LaTeX) và mã thống nhất::
 
-    python scripts/build_ease_notebooks.py            # ghi 5 notebook (chưa chạy)
+    python scripts/build_ease_notebooks.py            # ghi 6 notebook (chưa chạy)
     jupyter nbconvert --to notebook --execute --inplace notebook/EASE/0*.ipynb
 """
 from __future__ import annotations
@@ -646,9 +646,190 @@ cần đo, nên chỉ dùng để kiểm tra độ nhạy, không phải một c
 ]
 
 
+# ===========================================================================
+# 06 — chế độ thị trường (E7)
+# ===========================================================================
+SETUP06 = (SETUP.replace("import sys\n", "import os\nimport sys\n", 1)
+           .replace("writer = pe.make_writer()",
+                    "# QUICK: cấu hình nhẹ để kiểm tra nhanh (đặt biến môi trường NB_QUICK=1); kết quả ghi vào report/_quick\n"
+                    "QUICK = os.environ.get(\"NB_QUICK\") == \"1\"\n"
+                    "N_JOBS = None       # None: theo config.RUN.n_jobs\n"
+                    "config.RUN.quick = QUICK\n"
+                    "writer = pe.make_writer()")
+           .replace("config.REPORT_FIGURE_EASE / f", "writer.figure_dir / f")
+           .replace("từ report/figure/ease", "từ thư mục hình của writer"))
+
+NB06 = [
+    md(r"""
+# (E7) EASE theo chế độ thị trường: biến gốc $X$
+
+Câu hỏi: thứ tự nhân quả đuôi trái của EASE có khác nhau giữa **chế độ bình ổn** và **chế độ căng thẳng** không,
+và cạnh $\Gamma^L_{ij}$ nào đổi? Notebook chạy trên **biến gốc** $X$ (lợi suất ngày 12 mã, đúng quy ước EASE), không
+lọc phần dư và không đặt biên $\pm 7\%$ (xem [05_bien_do_7pct.ipynb](05_bien_do_7pct.ipynb)). Câu hỏi "đổi do cấu trúc
+hay do $\sigma$" (Q3) cần đặt kết quả này cạnh $Z$ của CGEASE: `notebook/CGEASE/07_che_do_thi_truong_Z.ipynb`.
+
+**Thiết kế.**
+
+* Nhãn chế độ gán trên lợi suất VNINDEX theo ba cách: Markov-switching theo **phương sai** (không chuyển trung bình),
+  khoảng **sự kiện** chọn tay (tạm, cần xác nhận), và $RV_{21}$ **trễ 1 phiên** so với phân vị 75%.
+* Hai chế độ so sánh cùng $n$ (số phiên của chế độ ngắn hơn) và cùng $k=\lfloor n^{0.4}\rfloor$; mẫu con lấy theo
+  khối trong từng đoạn liên tục, không nối khối qua hai đoạn khác nhau.
+* $\tau$: Kendall giữa hai thứ tự EASE; null hoán vị nhãn theo khối. $\Delta\Gamma^L_{ij}=\Gamma^L_{ij}(\text{căng """
+r"""thẳng})
+  -\Gamma^L_{ij}(\text{bình ổn})$ theo cạnh, hiệu chỉnh nhiều so sánh bằng Benjamini–Hochberg (BH) trên 132 cạnh.
+
+**Lưu ý thiên lệch chọn mẫu.** VNINDEX chứa chính 12 mã đang xét. Nhãn theo phương sai (không theo dấu lợi suất) và
+nhãn trễ giảm nhưng không loại bỏ thiên lệch này.
+
+""" + OUTPUTS),
+    code(SETUP06 + r'''
+from itertools import combinations
+
+from src.ease import plot_delta_gamma, stepE7_compare, stepE7_power, stepE7_regimes
+from src.plotting import create_subplots, make_heatmap
+
+processed = warehouse.load_processed()
+symbols = pe.select_universe(processed)["symbol"].tolist()
+X = pe.build_datasets(processed, symbols)["daily_raw"]       # log-return ngày gốc, 12 mã
+print(X.shape, X.index.min().date(), X.index.max().date(), "| QUICK =", QUICK)
+KW = dict(n_sub=10, n_boot=19, n_perm=19) if QUICK else dict(n_sub=50, n_boot=200, n_perm=200)
+KW["block_size"] = 10
+'''),
+    md(r"""
+## (E7a) Gán nhãn chế độ trên VNINDEX
+
+Bảng E7a: số phiên và số đoạn liên tục theo chế độ; `threshold_mode` (RV) và `prob` (Markov-switching: xác suất làm
+trơn hay lọc) cho biết quy tắc đã dùng. Phiên có xác suất lưng chừng (Markov) hoặc chưa đủ lịch sử (RV) không được
+gán nhãn và không đi vào so sánh. Nhãn Markov dùng xác suất **làm trơn** (nhìn cả mẫu) nên chỉ phù hợp phân tích """
+r"""hồi cứu.
+"""),
+    code("regimes = stepE7_regimes(processed, writer)\npd.read_csv(writer.table_dir / 'E7a_che_do.csv')"),
+    code('show("E7b_che_do_vnindex", 1100)'),
+    md(r"""
+## (E7b) So sánh hai chế độ: $\tau$, $\Delta\Gamma^L$ và BH
+
+Bảng E7c: `tau_stat` là trung bình $\tau$ trên vài mẫu con đầu, `p_tau` là p hoán vị một phía ($\tau$ thấp = thứ tự
+khác nhau); `n_a`, `n_b` là số phiên có nhãn của từng chế độ, `n` là cỡ mẫu chung. Số mẫu con và số hoán vị/bootstrap
+ở `KW`; cấu hình quick chỉ để kiểm tra chạy được, **không** dùng để đọc kết quả.
+"""),
+    code("cmps = stepE7_compare(X, regimes, writer, **KW)\npd.read_csv(writer.table_dir / 'E7c_tau.csv')"),
+    code('show("E7e_heatmap_delta_gamma", 1250)'),
+    code(r'''
+d_all = pd.concat([c.delta.assign(phuong_phap=m) for m, c in cmps.items()], ignore_index=True)
+summary = (d_all.groupby("phuong_phap")
+           .agg(n_canh=("chenh_lech", "size"), delta_tb=("chenh_lech", "mean"), delta_abs_tb=("chenh_lech", lambda '''
+r'''s: s.abs().mean()),
+                n_p_nho=("p", lambda s: int((s < 0.05).sum())), n_bh=("co_y_nghia", "sum")).reset_index())
+writer.save_table(summary, "E7i_tom_tat_delta", r"Tóm tắt $\Delta\Gamma^L$ theo phương pháp: số cạnh có $p<0{,}05$ '''
+r'''và số cạnh sống sót sau BH")
+summary
+'''),
+    md(r"""
+`delta_tb` $>0$ nghĩa là $\Gamma^L$ trung bình tăng khi sang chế độ căng thẳng (các mã cùng sụt mạnh một lúc nhiều hơn).
+Mức tăng chung này **chưa** cho biết cấu trúc nhân quả đổi: biến động chung tăng cũng tạo ra nó (xem phần mô phỏng).
+Cạnh nào vượt BH thì đọc tiếp ở bảng E7d.
+"""),
+    code("d_all.sort_values('p').head(12)[['phuong_phap', 'nguyen_nhan', 'ket_qua', 'gamma_a', 'gamma_b', "
+         "'chenh_lech', 'p', 'q_bh', 'co_y_nghia']]"),
+    md(r"""
+## (E7c) Ma trận ưu tiên (precedence) theo chế độ
+
+$P_{ij}$ = tỷ lệ mẫu con mà mã $i$ đứng trước $j$ trong thứ tự EASE (gần 1: $i$ thiên về nguồn). Hình: chế độ bình ổn,
+chế độ căng thẳng và hiệu $P^{\text{căng thẳng}}-P^{\text{bình ổn}}$ cho phương pháp Markov-switching.
+"""),
+    code(r'''
+main = cmps["markov"]
+pa, pb = (main.precedence[r].to_numpy() for r in main.regimes)
+names = list(main.precedence[main.regimes[0]].index)
+fig, axes = create_subplots(1, 3, figsize=(15, 4.8))
+for ax, mat, title, lim in zip(axes, (pa, pb, pb - pa), (r"Bình ổn", r"Căng thẳng", r"Hiệu $P^{CT}-P^{BO}$"), ((0, '''
+r'''1), (0, 1), (-1, 1)), strict=True):
+    make_heatmap(ax, mat, names, vmin=lim[0], vmax=lim[1], cbar_label=r"$P_{ij}$" if lim[0] == 0 else r"$\Delta '''
+r'''P_{ij}$", tick_fontsize=8)
+    ax.set(title=title, xlabel="Mã j", ylabel="Mã i")
+writer.save_figure(fig, "E7j_precedence", "Ma trận ưu tiên theo chế độ (Markov-switching)")
+show("E7j_precedence", 1250)
+diff = pd.DataFrame(pb - pa, index=names, columns=names).stack().rename("chenh_lech").rename_axis(["i", '''
+r'''"j"]).reset_index()
+diff = diff[diff["i"] < diff["j"]].assign(abs_cl=lambda f: f["chenh_lech"].abs()).nlargest(8, '''
+r'''"abs_cl").drop(columns="abs_cl")
+diff
+'''),
+    md(r"""
+## (E7d) Đồng thuận giữa ba cách định nghĩa chế độ
+
+* **Nhãn**: trên các phiên cả hai cách đều có nhãn: tỷ lệ trùng, hệ số $\kappa$ Cohen và Jaccard của tập phiên căng """
+r"""thẳng.
+* **Kết quả**: tương quan hạng Spearman của $\Delta\Gamma^L_{ij}$ trên 132 cạnh giữa hai cách, và số cạnh BH chung.
+
+Hai cách đồng thuận cao ở nhãn nhưng bất đồng ở $\Delta\Gamma^L$ nghĩa là kết quả nhạy với phần phiên lệch nhau.
+$\rho$ của $\Delta\Gamma^L$ giữa các cách chỉ mang tính **mô tả**: mỗi cách có $n$ và $k$ khác nhau nên $\Delta\Gamma^L$
+không so trực tiếp được.
+"""),
+    code(r'''
+rows = []
+for a, b in combinations(regimes, 2):
+    la, lb = regimes[a].labels, regimes[b].labels
+    both = la.notna() & lb.notna()
+    sa, sb = (la[both] == "cang_thang"), (lb[both] == "cang_thang")
+    po = float((sa == sb).mean())
+    pe_ = float(sa.mean() * sb.mean() + (1 - sa.mean()) * (1 - sb.mean()))
+    da = cmps[a].delta.set_index(["nguyen_nhan", "ket_qua"])
+    db = cmps[b].delta.set_index(["nguyen_nhan", "ket_qua"])
+    rows.append({"cach_a": a, "cach_b": b, "n_phien_chung": int(both.sum()), "ty_le_trung": po,
+                 "kappa": (po - pe_) / (1 - pe_) if pe_ < 1 else np.nan,
+                 "jaccard_cang_thang": float((sa & sb).sum() / max((sa | sb).sum(), 1)),
+                 "rho_delta": float(da["chenh_lech"].corr(db["chenh_lech"].reindex(da.index), method="spearman")),
+                 "n_bh_chung": int((da["co_y_nghia"] & db["co_y_nghia"].reindex(da.index).fillna(False)).sum())})
+agree = pd.DataFrame(rows)
+writer.save_table(agree, "E7k_dong_thuan", "Đồng thuận giữa các cách định nghĩa chế độ: nhãn và $\\Delta\\Gamma^L$")
+agree
+'''),
+    md(r"""
+## (E7e) Lực phát hiện: mô phỏng P2
+
+Mô phỏng sinh hai chế độ từ một SEM tuyến tính đuôi nặng; $\sigma_t$ **chung** cho mọi mã, thay đổi theo GARCH trong
+từng chế độ, chế độ căng thẳng có mức cao hơn `sigma_ratio` lần. Ba kịch bản: `null_sigma` (cấu trúc không đổi, chỉ
+$\sigma_t$ đổi), `flip_edge` (đảo một cạnh giữa hai nút kề nhau) và `reorder` (hoán vị thứ tự nhân quả). Cột `series`:
+$X$ (quan sát) và $Z$ ($X/\sigma_t$ với $\sigma_t$ **thật**, tức cận trên của điều bộ lọc làm được). Ở `null_sigma` """
+r"""(cấu trúc không
+đổi) chỉ $Z$ oracle được kỳ vọng $\approx 0{,}05$; $X$ có thể vượt xa, đó là hiệu ứng $\sigma$ (báo động giả về cấu """
+r"""trúc),
+không phải lỗi hiệu chuẩn. Ở hai kịch bản còn lại tỷ lệ là **lực phát hiện**.
+
+* Notebook dùng preset `quick` (2 lần lặp, $p=4$, $n=250$): **chỉ kiểm tra chạy được**, tỷ lệ chỉ nhận giá trị 0, """
+r"""0,5, 1.
+* Preset `full` (200 lần lặp, $p=12$, $n \in \{250, 500, 1000\}$) đặt `POWER_PRESET = "full"` (chạy lâu, nên đặt
+  `N_JOBS = -1`); kết quả được đệm trong `data/interim/` nên lần sau đọc lại ngay.
+"""),
+    code(r'''
+POWER_PRESET = "quick"       # "full" cho kết quả đọc được (xem ghi chú ở trên)
+power = stepE7_power(writer, preset=POWER_PRESET, n_jobs=N_JOBS)
+power["summary"].drop(columns=[c for c in ("tau_true_tb",) if c in power["summary"]])
+'''),
+    code('show("E7g_power_tau", 1250)\nshow("E7h_power_delta", 1250)'),
+    md(r"""
+## Cảnh báo và đọc kết quả
+
+1. **Lực phát hiện thấp.** Với $n \approx 250$–$500$ mỗi chế độ, $k=\lfloor n^{0.4}\rfloor$ chỉ cỡ 10–13 quan sát đuôi;
+   $\hat\Gamma^L_{ij}$ có sai số mẫu lớn. Một kết quả "không khác biệt" nhiều khả năng là **không đủ lực**, không phải
+   bằng chứng cấu trúc ổn định. Chỉ khẳng định khi bảng power (preset `full`) cho lực đủ cao ở cỡ $n$ tương ứng.
+2. **Vai trò của $\sigma$.** $\Gamma^L$ chỉ dùng **hạng** theo cột nên nhân cả chế độ với một hằng số không đổi gì.
+   Báo động giả trên $X$ chỉ xảy ra khi $\sigma_t$ **biến thiên theo thời gian và chung giữa các mã** (cực trị đồng """
+r"""thời)
+   hoặc khi kiểm định trộn hai chế độ có thang đo khác nhau. Vì vậy $\Delta\Gamma^L$ trên $X$ chưa đủ để kết luận cấu
+   trúc nhân quả đổi; đối chiếu với $Z$ ở notebook CGEASE 07.
+3. **Chọn mẫu.** Nhãn Markov dùng xác suất làm trơn (nhìn trước); khoảng sự kiện là mặc định tạm. So sánh đa cách
+   định nghĩa (E7d) là kiểm tra độ vững, không thay cho việc xác nhận khoảng sự kiện theo lịch HOSE.
+4. **Nhiều so sánh.** 132 cạnh được hiệu chỉnh bằng BH; các cạnh được chọn sau khi xem kết quả chỉ nên đọc mô tả.
+"""),
+]
+
+
 def main() -> int:
     books = {"01_ease_thuat_toan.ipynb": NB01, "02_ease_du_lieu_hose.ipynb": NB02,
-             "03_kiem_dinh_gia_dinh.ipynb": NB03, "04_ease_bo_loc.ipynb": NB04, "05_bien_do_7pct.ipynb": NB05}
+             "03_kiem_dinh_gia_dinh.ipynb": NB03, "04_ease_bo_loc.ipynb": NB04, "05_bien_do_7pct.ipynb": NB05,
+             "06_che_do_thi_truong.ipynb": NB06}
     only = set(sys.argv[1:])
     for name, cells in books.items():
         if only and name not in only:

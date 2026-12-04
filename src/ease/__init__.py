@@ -35,6 +35,15 @@ from .steps_ease import (
     stepE2_ease,
     stepE2_tail_coeff_path,
 )
+from .steps_regime import (
+    EVENT_WINDOWS,
+    plot_delta_gamma,
+    plot_power_curves,
+    plot_regime_labels,
+    stepE7_compare,
+    stepE7_power,
+    stepE7_regimes,
+)
 from .steps_robustness import consensus_dag, draw_dag, stepE3_bootstrap_sid, stepE3_robustness, stepE3_time_direction
 from .steps_simulation import stepE5_simulation
 from .steps_theory import (
@@ -51,11 +60,14 @@ from .steps_theory import (
 
 __all__ = [
     "ALPHA_COLORS", "ASSUMPTION_MAP", "CACHE_VERSION", "CONFIGURATIONS", "DATASET_COLORS", "DATASET_VI", "G12",
-    "G21", "MAIN_DATASET", "METHOD_COLORS", "NU_LABEL", "NUS", "ORDER_SEP", "QUICK_N_BOOT", "SECTOR_VI",
+    "EVENT_WINDOWS", "G21", "MAIN_DATASET", "METHOD_COLORS", "NU_LABEL", "NUS", "ORDER_SEP", "QUICK_N_BOOT",
+    "SECTOR_VI",
     "assumption_diagnostics", "assumption_synthesis", "build_datasets", "censoring_masks", "choose_pairs",
     "consensus_dag", "diamond_example", "draw_dag", "ica_lingam_order", "limit_masks", "lingam_order", "lower_coexceedance",
-    "make_writer", "real_data_orders", "run_all", "run_ease_all", "select_universe", "simulate_configuration",
+    "make_writer", "plot_delta_gamma", "plot_power_curves", "plot_regime_labels", "real_data_orders", "run_all",
+    "run_ease_all", "select_universe", "simulate_configuration",
     "stepE0_configurations", "stepE0_k_exponent", "stepE0_methods", "stepE0_validation", "stepE1_data",
     "stepE1_tail_shape", "stepE2_baselines", "stepE2_ease", "stepE2_tail_coeff_path", "stepE3_bootstrap_sid", "stepE3_robustness",
     "stepE3_time_direction", "stepE4_assumptions", "stepE4_noise_suite", "stepE5_simulation", "stepE6_report",
+    "stepE7_compare", "stepE7_power", "stepE7_regimes",
 ]

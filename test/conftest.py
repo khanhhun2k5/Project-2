@@ -57,3 +57,29 @@ def _isolated_interim(tmp_path_factory):
     mp.setattr(config, "DATA_INTERIM", tmp_path_factory.mktemp("interim"))
     yield config.DATA_INTERIM
     mp.undo()
+
+
+# ---------------------------------------------------------------------------
+# Fixture CGEASE dùng chung (phạm vi session: lọc GARCH chỉ chạy một lần)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
+def cg_mini() -> pd.DataFrame:
+    """400 phiên x 3 mã A, B, C từ SCM + GARCH có kiểm duyệt (giống ``mini`` của test_cgease_pipeline)."""
+    from src.causal.simulation import simulate_censored_garch_scm
+    from src.filtering import price_limit_bounds
+    s = simulate_censored_garch_scm(400, 3, np.random.default_rng(0), limits=price_limit_bounds(0.0675))
+    return pd.DataFrame(s.x_obs, index=pd.bdate_range("2020-01-01", periods=400), columns=list("ABC"))
+
+
+@pytest.fixture(scope="session")
+def cg_bundle(cg_mini):
+    from src.cgease import fit_filter_bundle
+    return fit_filter_bundle(cg_mini, n_jobs=1, use_cache=False)
+
+
+@pytest.fixture(scope="session")
+def cg_fit(cg_bundle, cg_mini):
+    from src.causal.sem_regression import fit_ordered_sem
+    from src.cgease import z_variants
+    return fit_ordered_sem(z_variants(cg_bundle, cg_mini)["cg_tail"], np.array([0, 1, 2]), "ols")

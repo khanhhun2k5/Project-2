@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .. import config
+from ..causal.diagnostics import moving_block_indices as _moving_block_indices  # giữ tên cũ
 from ..causal.ease import causal_tail_matrix
 from ..causal.sem_regression import SemFit, fit_ordered_sem
 from ..causal.tail_recovery import simulate_x_from_sem
@@ -12,12 +13,6 @@ from ..plotting import PALETTE, create_subplots, make_heatmap
 from ..reporting import ReportWriter
 from .common import _w
 from .steps_filter import FilterBundle, assemble, select_dist
-
-
-def _moving_block_indices(n: int, block_size: int, rng: np.random.Generator) -> np.ndarray:
-    """Bootstrap bằng khối liên tiếp, lấy có hoàn lại, không quấn qua ranh giới."""
-    starts = rng.integers(0, n - block_size + 1, size=(n + block_size - 1) // block_size)
-    return (starts[:, None] + np.arange(block_size)).ravel()[:n]
 
 
 def _tail_diagnostics(data: pd.DataFrame, k: int, regime: str, series: str) -> list[dict]:

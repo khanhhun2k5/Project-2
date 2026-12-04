@@ -1,8 +1,8 @@
-r"""Dựng (ghi đè) các notebook CGEASE 01–06 từ nội dung trong file này.
+r"""Dựng (ghi đè) các notebook CGEASE 01–07 từ nội dung trong file này.
 
 Notebook là sản phẩm sinh ra: sửa nội dung ở đây rồi chạy lại để giữ markdown (LaTeX) và mã thống nhất::
 
-    python scripts/build_cgease_notebooks.py            # ghi 6 notebook (chưa chạy)
+    python scripts/build_cgease_notebooks.py            # ghi 7 notebook (chưa chạy)
     jupyter nbconvert --to notebook --execute --inplace notebook/CGEASE/0*.ipynb
 """
 from __future__ import annotations
@@ -442,11 +442,169 @@ READ_NB05 = r"""
 """
 
 
+# ===========================================================================
+# 07 — chế độ thị trường trên Z (E7 trên CGEASE)
+# ===========================================================================
+SETUP07 = (SETUP.replace("import sys\n", "import os\nimport sys\n", 1)
+           .replace("QUICK = False     # True: cấu hình nhẹ (n_boot = 10, n_reps = 2, p = 4) để kiểm tra nhanh",
+                    "QUICK = os.environ.get(\"NB_QUICK\") == \"1\"   # NB_QUICK=1: cấu hình nhẹ; kết quả ghi vào report/_quick")
+           .replace("writer = pc.make_writer()", "config.RUN.quick = QUICK\nwriter = pc.make_writer()"))
+
+NB07 = [
+    md(r"""
+# (C7) Chế độ thị trường: $X$ hay $Z$ — đổi do cấu trúc hay do $\sigma$? (Q3)
+
+Cùng phép so sánh hai chế độ (bình ổn / căng thẳng) như `notebook/EASE/06_che_do_thi_truong.ipynb` nhưng chạy song song
+trên $X$ (lợi suất gốc) và $Z$ (phần dư chuẩn hoá của bộ lọc GARCH kiểm duyệt, biến thể **chính**: phân phối từng mã
+chọn theo điểm đuôi trái, `select_dist(bundle, "tail")`). Cùng nhãn, cùng $n$, cùng $k=\lfloor n^{0.4}\rfloor$, """
+r"""cùng hạt giống.
+
+**Cách đọc.** $\Gamma^L$ chỉ dùng hạng, nên đổi mức $\sigma$ không đổi hằng số không làm $\Gamma^L$ đổi; nhưng """
+r"""$\sigma_t$
+biến thiên và chung giữa các mã tạo cực trị đồng thời, làm $\Gamma^L(X)$ tăng ở chế độ căng thẳng dù cấu trúc không đổi.
+Bộ lọc gỡ phần này khỏi $Z$. Vì vậy:
+
+* $\Delta\Gamma^L(X)$ lớn mà $\Delta\Gamma^L(Z)$ không có ý nghĩa: **phù hợp với** giả thuyết thay đổi do $\sigma$, chưa
+  chứng minh nó. "Không có ý nghĩa" không đồng nghĩa $\Delta\Gamma^L(Z)\approx 0$ (có thể do thiếu lực, hoặc bộ lọc
+  ước lượng toàn mẫu). Cần thêm: khoảng tin cậy của $\Delta\Gamma^L(Z)$ hẹp và chứa 0, **hoặc** kiểm định trực tiếp hiệu
+  $\Delta\Gamma^L(X)-\Delta\Gamma^L(Z)$ theo cạnh. Kiểm định này chưa có trong `src/`; đây là bước còn phải làm.
+* $\Delta\Gamma^L(Z)$ vẫn có cạnh vượt BH: gợi ý thay đổi cấu trúc (hoặc sai mô hình lọc).
+* Không bên nào có ý nghĩa, kể cả khi $\Delta\Gamma^L(Z)\ge\Delta\Gamma^L(X)$: **không kết luận**; lực phát hiện thấp
+  (xem phần mô phỏng).
+
+Điều kiện: bộ lọc ước lượng trên **toàn mẫu** (không theo chế độ); $Z$ tại điểm kiểm duyệt chứa phần dư nội suy.
+Mọi phép lọc nằm ở `src/cgease/`; không dùng biên $\pm 7\%$ như một biến thể riêng (xem EASE 05).
+
+""" + OUTPUTS),
+    code(SETUP07 + LOAD + r'''
+from src.causal.regime import compare_regimes
+from src.ease import plot_delta_gamma, stepE7_power, stepE7_regimes
+from src.plotting import create_subplots, make_heatmap
+
+KW = dict(n_sub=10, n_boot=19, n_perm=19) if QUICK else dict(n_sub=50, n_boot=200, n_perm=200)
+KW["block_size"] = 10
+assert Z.index.equals(data.index) and list(Z.columns) == list(data.columns)
+print(data.shape, Z.shape, "| QUICK =", QUICK)
+'''),
+    md(r"""
+## (E7a) Nhãn chế độ trên VNINDEX
+
+Ba cách: Markov-switching theo phương sai, sự kiện (khoảng tạm), $RV_{21}$ trễ 1 phiên. Bảng và hình lưu ở thư mục
+cgease dưới tên `E7a`, `E7b`.
+"""),
+    code("regimes = stepE7_regimes(processed, writer)\npd.read_csv(writer.table_dir / 'E7a_che_do.csv')"),
+    code('show("E7b_che_do_vnindex", 1100)'),
+    md(r"""
+## (C7a) So sánh hai chế độ trên $X$ và $Z$
+
+Bảng C7a: $\tau$ (Kendall giữa hai thứ tự EASE, p hoán vị một phía) và tóm tắt $\Delta\Gamma^L$ (căng thẳng trừ bình ổn)
+theo chuỗi. `delta_tb` là trung bình $\Delta\Gamma^L$ trên 132 cạnh; `rho_xz` là tương quan hạng của """
+r"""$\Delta\Gamma^L(X)$ và
+$\Delta\Gamma^L(Z)$ theo cạnh.
+"""),
+    code(r'''
+cmp = {s: {m: compare_regimes(D, reg, series=s, **KW) for m, reg in regimes.items()} for s, D in (("X", data), '''
+r'''("Z", Z))}
+rows = []
+for m in regimes:
+    dx, dz = (cmp[s][m].delta.set_index(["nguyen_nhan", "ket_qua"]) for s in ("X", "Z"))
+    rho = float(dx["chenh_lech"].corr(dz["chenh_lech"].reindex(dx.index), method="spearman"))
+    for s, d in (("X", dx), ("Z", dz)):
+        c = cmp[s][m]
+        rows.append({"phuong_phap": m, "chuoi": s, "n": c.n, "k": c.k, "tau_stat": c.tau_summary["tau_stat"],
+                     "p_tau": c.tau_summary["p_tau"], "delta_tb": d["chenh_lech"].mean(),
+                     "delta_abs_tb": d["chenh_lech"].abs().mean(), "n_p_nho": int((d["p"] < 0.05).sum()),
+                     "n_bh": int(d["co_y_nghia"].sum()), "rho_xz": rho})
+q3 = pd.DataFrame(rows)
+writer.save_table(q3, "C7a_X_vs_Z", r"So sánh hai chế độ trên $X$ và $Z$: $\tau$, $\Delta\Gamma^L$ trung bình và số '''
+r'''cạnh vượt BH")
+writer.save_table(pd.concat([cmp[s][m].delta.assign(phuong_phap=m, chuoi=s) for s in cmp for m in regimes], '''
+r'''ignore_index=True),
+                  "C7b_delta_gamma", r"$\Delta\Gamma^L$ theo cạnh trên $X$ và $Z$ (căng thẳng trừ bình ổn), kèm BH")
+q3
+'''),
+    md("Heatmap $\\Delta\\Gamma^L$ (hàng trên: $X$; hàng dưới: $Z$; chấm = vượt BH) và phân tán $\\Delta\\Gamma^L(Z)$ theo $\\Delta\\Gamma^L(X)$."),
+    code(r'''
+fig, axes = create_subplots(2, len(regimes), figsize=(6 * len(regimes), 10))
+for r, s in enumerate(("X", "Z")):
+    for c_, m in enumerate(regimes):
+        ax = axes[r * len(regimes) + c_]
+        plot_delta_gamma(cmp[s][m], ax=ax)
+        ax.set_title(rf"${s}$: {m}")
+writer.save_figure(fig, "C7c_heatmap_delta", r"$\Delta\Gamma^L$ giữa hai chế độ trên $X$ (trên) và $Z$ (dưới)")
+show("C7c_heatmap_delta", 1250)
+
+fig, axes = create_subplots(1, len(regimes), figsize=(5 * len(regimes), 4.6))
+for ax, m in zip(axes, regimes, strict=True):
+    dx, dz = (cmp[s][m].delta.set_index(["nguyen_nhan", "ket_qua"])["chenh_lech"] for s in ("X", "Z"))
+    ax.scatter(dx, dz.reindex(dx.index), s=10, alpha=0.7)
+    lim = float(max(dx.abs().max(), dz.abs().max())) * 1.05
+    ax.plot([-lim, lim], [-lim, lim], ls=":", color="grey", lw=1)
+    ax.axhline(0, color="grey", lw=0.6); ax.axvline(0, color="grey", lw=0.6)
+    ax.set(title=m, xlabel=r"$\Delta\Gamma^L(X)$", ylabel=r"$\Delta\Gamma^L(Z)$")
+writer.save_figure(fig, "C7d_scatter_delta", r"$\Delta\Gamma^L(Z)$ theo $\Delta\Gamma^L(X)$ từng cạnh")
+show("C7d_scatter_delta", 1200)
+'''),
+    md(r"""
+Điểm nằm dưới đường $y=x$ và gần trục hoành: phần tăng $\Gamma^L$ của $X$ biến mất sau lọc (do $\sigma$). Điểm bám đường
+$y=x$: phần thay đổi còn nguyên trên $Z$. Cạnh nào vượt BH đọc ở `C7b_delta_gamma`.
+"""),
+    code("d_z = pd.read_csv(writer.table_dir / 'C7b_delta_gamma.csv')\nd_z.sort_values('p').groupby('chuoi').head(8)[['chuoi', 'phuong_phap', 'nguyen_nhan', 'ket_qua', 'gamma_a', 'gamma_b', 'chenh_lech', 'p', 'q_bh', 'co_y_nghia']]"),
+    md(r"""
+## (C7b) Ma trận ưu tiên (precedence) theo chế độ, $X$ và $Z$ (Markov-switching)
+
+$P_{ij}$ = tỷ lệ mẫu con mà $i$ đứng trước $j$ trong thứ tự EASE. Hiệu căng thẳng trừ bình ổn, hàng trên $X$, hàng """
+r"""dưới $Z$.
+"""),
+    code(r'''
+fig, axes = create_subplots(1, 2, figsize=(11, 4.8))
+for ax, s in zip(axes, ("X", "Z"), strict=True):
+    c = cmp[s]["markov"]
+    pa, pb = (c.precedence[r].to_numpy() for r in c.regimes)
+    names = list(c.precedence[c.regimes[0]].index)
+    make_heatmap(ax, pb - pa, names, vmin=-1, vmax=1, cbar_label=r"$\Delta P_{ij}$", tick_fontsize=8)
+    ax.set(title=rf"${s}$: $P^{{CT}}-P^{{BO}}$", xlabel="Mã j", ylabel="Mã i")
+writer.save_figure(fig, "C7e_precedence", "Thay đổi ma trận ưu tiên giữa hai chế độ trên $X$ và $Z$ (Markov-switching)")
+show("C7e_precedence", 1100)
+'''),
+    md(r"""
+## (C7c) Lực phát hiện (mô phỏng P2): $X$ và $Z$ oracle
+
+Kịch bản `null_sigma` (cấu trúc cố định, chỉ $\sigma_t$ đổi): với $Z$ oracle kỳ vọng tỷ lệ $pprox 0{,}05$; với $X$ """
+r"""có thể
+vượt xa, đó là hiệu ứng $\sigma$ (báo động giả về cấu trúc), không phải lỗi hiệu chuẩn. `flip_edge`, `reorder` đo """
+r"""lực phát hiện.
+$Z$ ở đây là $X/\sigma_t$ với $\sigma_t$ **thật** (cận trên của điều bộ lọc làm được), không phải $Z$ của bộ lọc """
+r"""ước lượng.
+Preset `quick` (2 lần lặp) chỉ kiểm tra chạy được; đặt `POWER_PRESET = "full"` (và `N_JOBS = -1`) cho kết quả đọc được.
+"""),
+    code(r'''
+POWER_PRESET = "quick"
+power = stepE7_power(writer, preset=POWER_PRESET, n_jobs=N_JOBS)
+power["summary"]
+'''),
+    code('show("E7g_power_tau", 1250)\nshow("E7h_power_delta", 1250)'),
+    md(r"""
+## Cảnh báo
+
+1. **Lực thấp.** $n\approx 250$–$500$ mỗi chế độ cho $k$ cỡ 10–13; "không khác biệt" trên $Z$ có thể chỉ là thiếu lực.
+   So bảng power ($X$ và $Z$ oracle) trước khi diễn giải Q3.
+2. **Bộ lọc cố định toàn mẫu.** Nếu cấu trúc động lực của $\sigma_t$ khác theo chế độ, $Z$ có thể còn dư biến động; """
+r"""bootstrap
+   ở đây không ước lượng lại bộ lọc nên bất định thực sự lớn hơn.
+3. **Chọn mẫu và nhiều so sánh.** Nhãn Markov dùng xác suất làm trơn; 132 cạnh hiệu chỉnh BH; cạnh chọn sau khi xem """
+r"""kết quả
+   chỉ đọc mô tả.
+"""),
+]
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     books = {"01_loc_censored_garch.ipynb": NB01, "02_gamma_ease_tren_Z.ipynb": NB02,
              "03_beta_Z_ols_ridge_lasso.ipynb": NB03, "04_khoi_phuc_X.ipynb": NB04,
-             "05_baselines_montecarlo.ipynb": NB05, "06_cang_thang.ipynb": NB06}
+             "05_baselines_montecarlo.ipynb": NB05, "06_cang_thang.ipynb": NB06,
+             "07_che_do_thi_truong_Z.ipynb": NB07}
     READS = {"01_loc_censored_garch.ipynb": READ_NB01, "02_gamma_ease_tren_Z.ipynb": READ_NB02,
              "03_beta_Z_ols_ridge_lasso.ipynb": READ_NB03, "04_khoi_phuc_X.ipynb": READ_NB04,
              "05_baselines_montecarlo.ipynb": READ_NB05}

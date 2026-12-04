@@ -14,6 +14,7 @@ notebook 04 so sánh với các bộ lọc; notebook 05 dành riêng cho biên �
 | `03_kiem_dinh_gia_dinh` | (E4) chẩn đoán $\to$ (E4b) nhiễu $\varepsilon$ độc lập + cùng biến thiên chính quy, mật độ + điều kiện von Mises $\to$ (E5) Monte Carlo $\to$ (E6) tổng hợp | `E4*`, `E5_*`, `E6_*`, `EASE_report.pdf` |
 | `04_ease_bo_loc` | (F) AR/ARMA/GARCH (chỉ mã có cụm biến động), GARCH-$t$ kiểm duyệt cho biên độ, PCA/FA/LOO + nhân tố như một nút; chẩn đoán đầy đủ cho từng bộ lọc | `F1*`–`F5*` |
 | `05_bien_do_7pct` | (L) biên độ $\pm 7\%$: chạm sàn và tập cực trị, giả định bị phá, ước lượng $\hat\Gamma^L$ khi có hoà/kiểm duyệt (+ mô phỏng), kết quả dưới các cách xử lý | `L1*`–`L4*` |
+| `06_che_do_thi_truong` | (E7) chế độ thị trường: nhãn Markov-switching/sự kiện/$RV_{21}$ trên VNINDEX, so sánh hai chế độ ($	au$, $\Delta\Gamma^L$ + BH, precedence), đồng thuận giữa các cách, mô phỏng lực phát hiện (preset quick; `NB_QUICK=1` để chạy nhẹ) | `E7*` |
 
 Đầu ra: hình PNG `report/figure/ease/`, PDF `report/pdf/ease/`, bảng CSV + LaTeX `report/table/ease/`.
 Notebook được sinh bởi `scripts/build_ease_notebooks.py` (sửa nội dung ở đó rồi chạy lại).

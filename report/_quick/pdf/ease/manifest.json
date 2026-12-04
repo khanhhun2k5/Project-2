@@ -328,5 +328,60 @@
   "name": "E6_assumption_synthesis",
   "kind": "table",
   "caption": "Tổng hợp: giả định, chẩn đoán (kích thước/độ mạnh từ mô phỏng) và kết quả trên dữ liệu thật"
+ },
+ {
+  "name": "E7a_che_do",
+  "kind": "table",
+  "caption": "Số phiên và số đoạn liên tục theo chế độ và phương pháp gán nhãn"
+ },
+ {
+  "name": "E7b_che_do_vnindex",
+  "kind": "figure",
+  "caption": "Nhãn chế độ thị trường trên VNINDEX"
+ },
+ {
+  "name": "E7c_tau",
+  "kind": "table",
+  "caption": "Kendall $\\tau$ giữa thứ tự EASE của hai chế độ (cùng $n$, cùng $k$) và giá trị p hoán vị theo khối"
+ },
+ {
+  "name": "E7d_delta_gamma",
+  "kind": "table",
+  "caption": "$\\Delta\\Gamma^L$ theo cạnh (căng thẳng trừ bình ổn), khoảng bootstrap và BH"
+ },
+ {
+  "name": "E7e_heatmap_delta_gamma",
+  "kind": "figure",
+  "caption": "$\\Delta\\Gamma^L$ giữa hai chế độ theo phương pháp gán nhãn"
+ },
+ {
+  "name": "E7f_power",
+  "kind": "table",
+  "caption": "Tỷ lệ bác bỏ theo kịch bản, tỷ số $\\sigma$, $n$ và chuỗi ($X$ hoặc $Z$ oracle)"
+ },
+ {
+  "name": "E7g_power_tau",
+  "kind": "figure",
+  "caption": "Lực phát hiện của kiểm định thứ tự"
+ },
+ {
+  "name": "E7h_power_delta",
+  "kind": "figure",
+  "caption": "Lực phát hiện của kiểm định $\\Delta\\Gamma^L$ theo cạnh (BH)"
+ },
+ {
+  "name": "E7i_tom_tat_delta",
+  "kind": "table",
+  "caption": "Tóm tắt $\\Delta\\Gamma^L$ theo phương pháp: số cạnh có $p<0{,}05$ và số cạnh sống sót sau BH"
+ },
+ {
+  "name": "E7j_precedence",
+  "kind": "figure",
+  "caption": "Ma trận ưu tiên theo chế độ (Markov-switching)"
+ },
+ {
+  "name": "E7k_dong_thuan",
+  "kind": "table",
+  "caption": "Đồng thuận giữa các cách định nghĩa chế độ: nhãn và $\\Delta\\Gamma^L$"
  }
 ]

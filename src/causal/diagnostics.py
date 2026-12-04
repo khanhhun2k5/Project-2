@@ -21,9 +21,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from scipy import stats
+from statsmodels.regression.linear_model import OLS
 from statsmodels.stats.diagnostic import acorr_ljungbox, linear_reset
 from statsmodels.stats.multitest import multipletests
-from statsmodels.regression.linear_model import OLS
 from statsmodels.tools import add_constant
 
 from ..core.parallel import pmap
@@ -50,6 +50,17 @@ def stationary_bootstrap_indices(n: int, mean_block: float, rng: np.random.Gener
     new_block[0] = True
     first = np.maximum.accumulate(np.where(new_block, t, 0))      # vị trí bắt đầu khối chứa t
     return (starts[first] + t - first) % n
+
+
+def moving_block_indices(n: int, block_size: int, rng: np.random.Generator) -> np.ndarray:
+    """Chỉ số hàng cho bootstrap khối liên tiếp: khối lấy có hoàn lại, KHÔNG quấn qua ranh giới (khác bootstrap dừng).
+
+    Chuyển nguyên thân từ ``cgease.steps_stress`` (thuật toán, thứ tự gọi RNG giữ nguyên).
+    Cần ``1 <= block_size <= n``."""
+    if not 1 <= block_size <= n:
+        raise ValueError("block_size phải thuộc [1, n]")
+    starts = rng.integers(0, n - block_size + 1, size=(n + block_size - 1) // block_size)
+    return (starts[:, None] + np.arange(block_size)).ravel()[:n]
 
 
 def default_block_length(n: int) -> float:
