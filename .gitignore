@@ -1,11 +1,20 @@
-# Python environments and local configuration
-.venv/
-.env
-.env.*
-!.env.example
-
-# Python, pytest, and Jupyter caches
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+.venv/
+.env
+build/
+*.log
+*.synctex.gz
+.agents/
+.claude/
+.codex/
+.playwright-mcp/
+reference/
+graphify-out/*
+!graphify-out/graph.html
+!graphify-out/graph.json
+!graphify-out/GRAPH_REPORT.md
+/Báo cáo/Template/main.pdf
+/Báo cáo/Template/bia-dong-quyen.pdf

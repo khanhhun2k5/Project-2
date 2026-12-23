@@ -1,0 +1,51 @@
+% !TeX root = ../main.tex
+% Bìa (có khung, không chữ ký) và bìa lót (không khung, có chữ ký GVHD); nội dung hai trang như nhau.
+% #1: ô chữ ký ở dòng GVHD; #2: dòng chú thích dưới ô chữ ký (để trống ở bìa ngoài)
+\newcommand{\noidungbia}[2]{%
+  \begin{center}
+  \setstretch{1}
+  {\fontsize{14bp}{20bp}\selectfont\bfseries
+   \MakeUppercase{\TenTruong}\\ KHOA \MakeUppercase{\TenKhoa}\par}
+  \nointerlineskip\vspace{5pt}\rule{4.5cm}{0.6pt}\par
+  \vspace{1.4cm}\includegraphics[height=4cm]{logo-hust}\par
+  \vspace{1.4cm}
+  {\fontsize{24bp}{30bp}\selectfont\bfseries\MakeUppercase{\LoaiDoAn}\par}
+  \vspace{0.6cm}
+  {\fontsize{24bp}{30bp}\selectfont\bfseries\TenDeTai\par}
+  \vspace{1.4cm}
+  {\fontsize{14bp}{20bp}\selectfont\textbf{\MakeUppercase{\TenSV}}\\ \EmailSV\par}
+  \vspace{0.3cm}
+  {\fontsize{14bp}{20bp}\selectfont\bfseries Ngành: \TenNganh\par}
+  \vspace{1.4cm}
+  {\fontsize{14bp}{18bp}\selectfont\renewcommand{\arraystretch}{1.4}%
+  \begin{tabular}{@{}l@{\hspace{0.8em}}l@{}c@{}}
+    \textbf{Giảng viên hướng dẫn:} & \HocViGVHD~\TenGVHD & #1 \\
+    #2
+    \textbf{Mã số sinh viên:} & \MSSV & \\
+    \textbf{Lớp:} & \TenLop & \\
+  \end{tabular}\par}
+  \vspace{\stretch{1.4}}
+  {\fontsize{14bp}{18bp}\selectfont\bfseries HÀ NỘI, \ThangNam\par}
+  \end{center}}
+
+\hypersetup{pageanchor=false}
+\pagenumbering{Alph}   % bìa không tính vào số trang, để trang nhận xét là trang 1
+
+% ---------- Bìa ----------
+% Khung 180 x 277 mm: cách mép gáy (trái) 20 mm để đóng quyển, cách ba mép còn lại 10 mm.
+% Lề chữ 30/20 mm để nội dung nằm chính giữa khung.
+\newgeometry{top=2.8cm,bottom=2.8cm,left=3cm,right=2cm}
+\thispagestyle{empty}
+\AddToHookNext{shipout/background}{%
+  \put(20mm,-287mm){\includegraphics[width=180mm,height=277mm]{khung-bia}}}
+\noidungbia{}{}
+\clearpage
+
+% ---------- Bìa lót (lề trái 3,5 cm chừa phần dán gáy) ----------
+\newgeometry{top=2.8cm,bottom=2.8cm,left=3.5cm,right=2cm}
+\thispagestyle{empty}
+\noidungbia{\hspace{1cm}\rule{3.6cm}{0.4pt}}{& & \hspace{1cm}Chữ ký GVHD \\}
+\clearpage
+\restoregeometry
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}

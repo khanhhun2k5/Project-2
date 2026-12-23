@@ -1,0 +1,77 @@
+% !TeX TXS-program:compile = latexmk -xelatex vi-du.tex
+% !TeX TXS-program:bibliography = latexmk -xelatex vi-du.tex
+% Tệp tra cứu cách gõ, KHÔNG thuộc đồ án. Biên dịch riêng: latexmk -xelatex vi-du.tex (chạy trong thư mục vi-du)
+\RequirePackage{fix-cm}
+\documentclass[a4paper,oneside]{report}
+\makeatletter\def\input@path{{../dinh-dang/}}\makeatother
+\usepackage{doan2}
+\newcommand{\TenDeTai}{Ví dụ cách trình bày}
+\newcommand{\TenSV}{}
+\newcommand{\LoaiDoAn}{Đồ án II}
+\addbibresource{../phan-cuoi/tham-khao.bib}
+\begin{document}
+\chapter{Ví dụ cách trình bày}
+
+\section{Ký hiệu in đậm}
+Vectơ \mx, \my, \muu, \mpp; ma trận \mX, \mA, \mW; chữ Hy Lạp \malpha, \mbeta, \mmu, \mvarepsilon, \mSigma, \mOmega;
+vectơ hằng \mzero, \mone. Chữ thường không đậm: $x, \alpha, \mu, \Sigma$; dấu $\mp$ giữ nguyên.
+
+Tất cả chữ thường: \ma\mb\mc\md\me\mf\mg\mh\mi\mj\mk\ml\mm\mn\mo\mpp\mq\mr\ms\mt\muu\mv\mw\mx\my\mz.
+
+Tất cả chữ hoa: \mA\mB\mC\mD\mE\mF\mG\mH\mI\mJ\mK\mL\mM\mN\mO\mP\mQ\mR\mS\mT\mU\mV\mW\mX\mY\mZ.
+
+Chữ Hy Lạp thường: \malpha\mbeta\mgamma\mdelta\mepsilon\mvarepsilon\mzeta\meta\mtheta\mvartheta\miota\mkappa, \mlambda\mmu\mnu\mxi\mpi\mvarpi\mrho\mvarrho\msigma\mvarsigma\mtau\mupsilon\mphi\mvarphi\mchi\mpsi\momega.
+
+Chữ Hy Lạp hoa: \mGamma\mDelta\mTheta\mLambda\mXi\mPi\mSigma\mUpsilon\mPhi\mPsi\mOmega.
+
+\section{Công thức, định nghĩa, định lý}
+Công thức cần trích dẫn dùng \texttt{equation}:
+\begin{equation}\label{eq:vi-du}
+  \hat{\mbeta} = \argmin_{\mbeta \in \R^p} \lVert \my - \mX\mbeta \rVert_2^2
+  = (\mX\T\mX)^{-1}\mX\T\my .
+\end{equation}
+Theo~\eqref{eq:vi-du}, \dots{} Ký hiệu khác: $X \indep Y \mid Z$, $X \nindep Y$, $\Prob(Y \mid \Do(X = x))$,
+$\E[Y]$, $\Var(Y)$, $\Pa(X)$, chỉ số trên $x^\mx$, $x_\malpha$.
+
+\begin{dinhnghia}[Tên khái niệm]\label{def:vi-du} Nội dung định nghĩa. \end{dinhnghia}
+\begin{dinhly}\label{thm:vi-du} Nội dung định lý. \end{dinhly}
+\begin{proof} Nội dung chứng minh. \end{proof}
+\begin{dinhnghia} Mỗi loại đánh số riêng, liên tục trong chương. \end{dinhnghia}
+
+\section{Hình, bảng, thuật toán}
+Tên bảng ở trên, tên hình ở dưới; lời văn phải nêu số hiệu: Bảng~\ref{tab:vi-du}, Hình~\ref{fig:vi-du}, Thuật toán~\ref{alg:vi-du}.
+\begin{table}[htbp]
+  \centering
+  \caption{Tên bảng}\label{tab:vi-du}
+  \begin{tabular}{lrr}
+    \toprule
+    Phương pháp & Độ đo 1 & Độ đo 2 \\ \midrule
+    {[Tên]} & -- & -- \\ \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=2.5cm]{logo-hust}
+  \caption{Tên hình}\label{fig:vi-du}
+\end{figure}
+\begin{algorithm}[htbp]
+  \caption{Tên thuật toán}\label{alg:vi-du}
+  \KwIn{Đầu vào}
+  \KwOut{Đầu ra}
+  \While{chưa hội tụ}{Bước lặp\;}
+\end{algorithm}
+\begin{sidewaystable}
+  \centering
+  \caption{Bảng ngang khổ giấy: đầu bảng nằm ở lề trái}\label{tab:ngang}
+  \begin{tabular}{lrr} \toprule Cột 1 & Cột 2 & Cột 3 \\ \midrule -- & -- & -- \\ \bottomrule \end{tabular}
+\end{sidewaystable}
+
+\section{Trích dẫn}
+Một tài liệu \cite{mau-sach}; kèm số trang \cite[tr.~314--315]{mau-bai-bao}; nhiều tài liệu \cite{mau-bai-bao,mau-sach}.
+
+\tailieuthamkhao
+
+\appendix
+\chapter{Phụ lục mẫu}
+\begin{equation} a = b \end{equation}
+\end{document}

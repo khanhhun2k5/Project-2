@@ -1,0 +1,32 @@
+% !TeX TXS-program:compile = latexmk -xelatex bia-dong-quyen.tex
+% !TeX TXS-program:bibliography = latexmk -xelatex bia-dong-quyen.tex
+% Bìa liền khổ để đưa tiệm in: bìa sau + gáy + bìa trước trên một tờ (khổ A3 cộng bề dày gáy).
+% Biên dịch main.tex trước, vì bìa trước lấy từ trang 1 của main.pdf:
+%     latexmk -xelatex main.tex
+%     latexmk -xelatex bia-dong-quyen.tex
+\documentclass{article}
+\usepackage{fontspec,graphicx}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\newcommand{\thangnamhientai}{}
+\input{thong-tin}
+\newlength{\gay}\setlength{\gay}{\DoDayGay}
+\usepackage[paperwidth=\dimexpr 420mm+\gay\relax,paperheight=297mm,margin=0mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\topskip}{0pt}
+\IfFileExists{main.pdf}{}{\errmessage{Chua co main.pdf: hay bien dich main.tex truoc}}
+\newsavebox{\chugay}
+% Chữ gáy đọc từ trên xuống. Gáy dưới 5 mm thì bỏ chữ, theo quy cách đóng quyển.
+\sbox{\chugay}{\fontsize{12bp}{12bp}\selectfont\bfseries
+  \MakeUppercase{\KyHoc{} - \TenNganh{} - \TenSV{} - \MSSV}}
+\makeatletter
+\begin{document}
+\setlength{\unitlength}{1mm}%
+\begin{picture}(0,0)
+  \ifdim\gay<5mm\else
+    \put(\strip@pt\dimexpr 0.351459804\dimexpr 210mm+0.5\gay\relax\relax,-148.5){%
+      \makebox(0,0){\rotatebox[origin=c]{-90}{\usebox{\chugay}}}}
+  \fi
+  \put(\strip@pt\dimexpr 0.351459804\dimexpr 210mm+\gay\relax\relax,-297){%
+    \includegraphics[page=1,width=210mm,height=297mm]{main.pdf}}
+\end{picture}
+\end{document}
