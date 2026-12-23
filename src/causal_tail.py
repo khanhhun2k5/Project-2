@@ -39,6 +39,19 @@ def _tie_bounds(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return lowest, highest
 
 
+def rank_codes(x: np.ndarray) -> np.ndarray:
+    """Thay mỗi giá trị của mảng ``(n, p)`` bằng thứ hạng nguyên của nó; giữ nguyên thứ tự và giá trị trùng.
+
+    Ψ̂ chỉ phụ thuộc hạng nên không đổi. Dùng trước khi bootstrap: numpy sắp xếp số nguyên 16 bit
+    bằng thuật toán cơ số.
+    """
+    if len(x) > np.iinfo(np.uint16).max:
+        raise ValueError("Quá nhiều hàng cho mã 16 bit")
+    if np.isnan(x).any():
+        raise ValueError("Dữ liệu chứa NaN")
+    return np.column_stack([np.unique(column, return_inverse=True)[1] for column in x.T]).astype(np.uint16)
+
+
 def tail_coefficients(
     x: np.ndarray, k: int, *, both_tails: bool = True, ties: Ties = "literal",
     rng: np.random.Generator | None = None,
@@ -54,7 +67,9 @@ def tail_coefficients(
 
     Bốn cách cho cùng kết quả (sai khác O(1/n)) khi dữ liệu không có giá trị trùng.
     """
-    x = np.asarray(x, dtype=float)
+    x = np.asarray(x)
+    if x.dtype != np.uint16:  # mã hạng nguyên (``rank_codes``) cho cùng kết quả nhưng sắp xếp nhanh hơn nhiều
+        x = x.astype(float)
     n = x.shape[-2]
     per_tail = k // 2 if both_tails else k
     if not 1 <= per_tail < n / (2 if both_tails else 1):

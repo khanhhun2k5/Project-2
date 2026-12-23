@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from scipy import special
+from scipy import optimize, special
 
 
 @dataclass(frozen=True)
@@ -38,6 +38,14 @@ class HeavyTailedSCM:
         result = 0.5 + 0.5 * shared / mass.sum(axis=1, keepdims=True)
         np.fill_diagonal(result, np.nan)
         return result
+
+    def shared_shock_matrix(self) -> np.ndarray:
+        """ω[j, k] = Σ_{h ∈ An(j)∩An(k)} |H_jh σ_h|^α / Σ_{h ∈ An(j)} |H_jh σ_h|^α, một hàm của các β."""
+        return 2 * self.tail_matrix() - 1
+
+    def exceedance_limit(self, level: float = 0.5) -> np.ndarray:
+        """Giới hạn của Θ khi ngưỡng cú sốc tăng (Hệ quả 9); trùng Ψ tổng thể khi ``level`` = 0,5."""
+        return 1 - level * (1 - self.shared_shock_matrix())
 
 
 def pair_scm(beta: float, sigma: float, alpha: float = 3.0, scale: float = 1.0) -> HeavyTailedSCM:
@@ -145,3 +153,51 @@ def carry_reversal_sigma(beta: np.ndarray, alpha: float) -> np.ndarray:
     """Ngưỡng σ*(β): σ < σ* thì EASE hội tụ về thứ tự ngược dưới cơ chế dồn cú sốc."""
     lost = np.array([2 * (1 - carry_limit_coefficients(b, 1.0, alpha)[0]) for b in np.atleast_1d(beta)])
     return np.atleast_1d(beta) * (lost / (1 - lost)) ** (1 / alpha)
+
+
+def limited_market(
+    noise: np.ndarray, path_matrix: np.ndarray, limit: float | np.ndarray, *, carry: bool = True, momentum: float = 0.0,
+) -> np.ndarray:
+    """Giá quan sát khi lợi suất tiềm ẩn là Z_t = momentum·Y_{t−1} + H ε_t và có biên độ.
+
+    ``noise`` dạng ``(..., n, p)`` đã nhân độ biến động. Trung bình có điều kiện phụ thuộc lợi suất
+    *quan sát được* nên luôn bị chặn bởi ``momentum · limit``, đúng giả thiết (G2) của notebook 06.
+    """
+    shock = noise @ path_matrix.T
+    observed = np.empty_like(shock)
+    pending = previous = np.zeros((*shock.shape[:-2], shock.shape[-1]))
+    for t in range(shock.shape[-2]):
+        wanted = shock[..., t, :] + momentum * previous + pending
+        previous = np.clip(wanted, -limit, limit)
+        observed[..., t, :] = previous
+        if carry:
+            pending = wanted - previous
+    return observed
+
+
+def exceedance_pair_coefficients(
+    beta: float, sigma: float, tail: float, level: float = 0.5, alpha: float = 3.0, *, nodes: int = 2000,
+) -> tuple[float, float]:
+    """(Θ xuôi, Θ ngược) tổng thể của X₂ = βX₁ + σε₂ ở ngưỡng hữu hạn, tính bằng cầu phương số.
+
+    Không có tham số biên độ: giá trị như nhau với mọi biên độ không thấp hơn ngưỡng cú sốc.
+    """
+    def survival2(x):  # P(|X₂| > x) khi biết từng giá trị X₁
+        return special.stdtr(alpha, (beta * x1 - x) / sigma) + special.stdtr(alpha, (-x - beta * x1) / sigma)
+
+    def quantile2(probability):
+        return optimize.brentq(lambda x: weight @ survival2(x) - probability, 0, 1e9, xtol=1e-12)
+
+    u, weight = _uniform_nodes(nodes)
+    x1 = special.stdtrit(alpha, u)
+    shock2, moderate2 = quantile2(tail), quantile2(1 - level)
+    moderate1 = special.stdtrit(alpha, (1 + level) / 2)
+
+    # Ngược: tích phân trên {|X₁| > m₁}, tham số hóa bằng phân vị ở mỗi phía (đối xứng nên chỉ cần một phía).
+    x1 = special.stdtrit(alpha, (1 + level) / 2 + (1 - level) / 2 * u)
+    x1 = np.maximum(x1, moderate1)
+    backward = (1 - level) * (weight @ survival2(shock2)) / tail
+    # Xuôi: X₁ lấy trong đuôi |X₁| ≥ s₁.
+    x1 = -special.stdtrit(alpha, tail / 2 * u)
+    forward = weight @ survival2(moderate2)
+    return float(forward), float(backward)

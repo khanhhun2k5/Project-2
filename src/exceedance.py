@@ -35,14 +35,14 @@ def fresh_days(hits: np.ndarray) -> np.ndarray:
     return fresh
 
 
-def _upper_quantile(size: np.ndarray, fresh: np.ndarray, tail: float) -> np.ndarray:
-    """Giá trị lớn thứ ⌈tail·N⌉ trong N phiên được giữ của mỗi biến."""
-    ordered = np.sort(np.where(fresh, size, -np.inf), axis=-2)
+def _upper_quantiles(size: np.ndarray, fresh: np.ndarray, tails: tuple[float, ...]) -> list[np.ndarray]:
+    """Với mỗi ``tail``: giá trị lớn thứ ⌈tail·N⌉ trong N phiên được giữ của từng biến."""
+    ordered = np.sort(np.swapaxes(np.where(fresh, size, -np.inf), -1, -2), axis=-1)  # trục liền kề: nhanh hơn
     count = fresh.sum(axis=-2)
     if (count == 0).any():
         raise ValueError("Có biến không còn phiên nào sau khi lọc")
-    rank = np.maximum(np.ceil(tail * count - 1e-9).astype(int), 1)
-    return np.take_along_axis(ordered, (size.shape[-2] - rank)[..., None, :], axis=-2)[..., 0, :]
+    ranks = (np.maximum(np.ceil(tail * count - 1e-9).astype(int), 1) for tail in tails)
+    return [np.take_along_axis(ordered, (size.shape[-2] - r)[..., None], axis=-1)[..., 0] for r in ranks]
 
 
 def exceedance_coefficients(
@@ -65,8 +65,7 @@ def exceedance_coefficients(
     if fresh is None:
         fresh = fresh_days(size >= bound)
 
-    high = _upper_quantile(size, fresh, tail)
-    moderate = _upper_quantile(size, fresh, 1 - level)
+    high, moderate = _upper_quantiles(size, fresh, (tail, 1 - level))
     if (moderate >= bound).any():
         raise ValueError("Ngưỡng phản ứng chạm biên: cần giảm level")
 
@@ -75,7 +74,7 @@ def exceedance_coefficients(
     shocks = shock @ fresh.astype(np.float32)
     together = shock @ (fresh & (size > moderate[..., None, :])).astype(np.float32)
     with np.errstate(invalid="ignore", divide="ignore"):
-        theta = (together / shocks).astype(float)
+        theta = together.astype(float) / shocks
     diagonal = np.arange(size.shape[-1])
     theta[..., diagonal, diagonal] = np.nan
     return ExceedanceEstimate(theta, shocks, high, moderate)
