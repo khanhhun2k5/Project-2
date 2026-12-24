@@ -1,0 +1,318 @@
+% !TeX root = ../main.tex
+\chapter{Thực nghiệm và kết quả}
+\label{chap:thuc-nghiem}
+Chương này áp dụng phương pháp cho dữ liệu HOSE. Vì không biết đáp án trên dữ liệu thật, các phương pháp còn được so sánh trên dữ liệu mô phỏng có tham số lấy từ HOSE.
+
+\section{Dữ liệu}
+\label{sec:du-lieu}
+
+\subsection{Nguồn và tiền xử lý}
+Dữ liệu là giá đóng cửa, cao nhất và thấp nhất theo ngày, đã điều chỉnh, của 30 cổ phiếu và VN-Index, lấy từ API biểu đồ công khai của công ty chứng khoán DNSE. Giai đoạn từ 15/01/2013, ngày biên độ $\pm7\%$ có hiệu lực \cite{vneconomy2013}, đến 22/12/2026, gồm 3.474 phiên. Các mã được chọn đều niêm yết liên tục trên HOSE trong cả giai đoạn, nên mẫu có thiên lệch sống sót.
+
+Lợi suất được tính theo công thức $r_t=P_t/P_{t-1}-1$, vì biên độ được quy định trên đại lượng này. Do giá trần được làm tròn theo bước giá, lợi suất của phiên trần thường nằm hơi dưới $7\%$. Một phiên được coi là trần nếu giá đóng cửa bằng giá cao nhất ngày và lợi suất không thấp hơn $7\%$ quá $0{,}5$ điểm phần trăm (1 điểm phần trăm trước ngày 12/09/2016, khi bước giá còn lớn). Phiên sàn được xác định đối xứng. Lợi suất của các phiên này được đưa về đúng $\pm7\%$.
+
+VN-Index thiếu dữ liệu ở 33 phiên. Các lợi suất liên quan bị loại, không nội suy, còn lại 3.425 phiên chung cho năm chuỗi.
+
+\subsection{Dấu vết của biên độ}
+Trên 30 mã, $3{,}2\%$ số quan sát chạm biên ($1{,}7\%$ trần và $1{,}4\%$ sàn). Tỷ lệ này rất khác nhau giữa các mã, từ $0{,}5\%$ ở VNM đến $6{,}9\%$ ở DIG (Bảng~\ref{tab:ba-muoi-ma}, Phụ lục~\ref{app:so-lieu}). Với cỡ mẫu này, quy tắc $k=\lfloor n^{0{,}4}\rfloor$ của EASE chọn 26 quan sát, tức 13 ở mỗi đuôi. Ở 29 trong 30 mã, số phiên trần lớn hơn 13. Nếu dùng nguyên văn công thức gốc trên lợi suất đã đưa về $\pm7\%$, $90\%$ số hệ số bằng đúng $0$, và thứ tự tìm được thay đổi khi chỉ đảo thứ tự cột. Đây là hiện tượng nêu trong Mệnh đề~\ref{prop:sup-do}.
+
+Các phiên chạm biên cũng có quán tính. Sau một phiên trần, xác suất phiên kế tiếp lại trần là $12{,}8\%$, so với mức chung $1{,}7\%$. Với phiên sàn, hai con số là $17{,}4\%$ và $1{,}4\%$. Điều này phù hợp với giả thiết cú sốc bị dồn, dù biến động co cụm cũng góp phần tạo ra nó.
+
+\subsection{Chọn năm chuỗi phân tích}
+Bốn cổ phiếu được chọn theo quy tắc sau:
+\begin{enumerate}
+  \item khoảng tin cậy $95\%$ của hiệu giữa độ nhạy với VN-Index trong ngày sốc và ngày thường chứa $0$, tức dữ liệu không bác bỏ quan hệ tuyến tính;
+  \item chạm biên ít nhất $2\%$ số phiên, để cơ chế biên độ thể hiện rõ;
+  \item mỗi ngành một mã, ưu tiên độ lệch tương đối giữa hai độ nhạy nhỏ nhất.
+\end{enumerate}
+Kết quả là BVH (bảo hiểm), PVD (dầu khí), GMD (cảng biển) và KBC (bất động sản). Không tiêu chí nào dùng đến chiều nhân quả. Tuy vậy, quy tắc này được chốt \emph{sau khi} đã khảo sát 30 mã, nên các kết quả ở Mục~\ref{sec:ket-qua} không phải là một phép kiểm định độc lập.
+
+VN-Index là chuỗi thứ năm, được đưa vào như một biến bình thường. Các thuật toán không được báo đâu là chỉ số. Cột của nó đặt cuối cùng nên không thể đứng đầu nhờ quy tắc phá hòa.
+
+Hình~\ref{fig:phan-phoi} cho phân phối lợi suất. Ở cả bốn mã, hai đuôi bị cắt và dồn thành hai cột cao ở $\pm7\%$. VN-Index không có hiện tượng này.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{phan_phoi_loi_suat}
+  \caption{Phân phối lợi suất ngày của năm chuỗi; cột đỏ là các phiên chạm biên}\label{fig:phan-phoi}
+\end{figure}
+
+\section{Thiết lập thực nghiệm}
+\label{sec:thiet-lap}
+
+\subsection{Các phương pháp so sánh}
+Năm phương pháp được chạy trên cùng dữ liệu:
+\begin{itemize}
+  \item \textbf{$\Lambda$}: hệ số đề xuất với Thuật toán~\ref{alg:doi-chung};
+  \item \textbf{$\Theta$}: hệ số vượt ngưỡng \eqref{eq:theta} với cùng bước đối chứng;
+  \item \textbf{EASE} \cite{gnecco2021}: hệ số $\Psi$ với $k=\lfloor n^{0{,}4}\rfloor$ và cách phá hòa theo thứ tự xuất hiện như gói R của tác giả;
+  \item \textbf{DirectLiNGAM} \cite{shimizu2011}: độ phụ thuộc được đo bằng tỷ số hợp lý của Hyvärinen và Smith \cite{hyvarinen2013};
+  \item \textbf{VAR-LiNGAM} \cite{hyvarinen2010}: áp dụng DirectLiNGAM cho phần dư của mô hình VAR(1).
+\end{itemize}
+Hai phương pháp LiNGAM được chọn vì chúng là chuẩn so sánh tự nhiên cho SCM tuyến tính, và vì chúng tìm gốc trước tiên, đúng với câu hỏi về VN-Index. Phương pháp của Pasche và cộng sự \cite{pasche2023} không được dùng vì cần biến chung nằm ngoài đồ thị. Phương pháp của Routh \cite{routh2026} cần nhiễu không âm và hệ số dương, điều mà lợi suất không thỏa.
+
+\subsection{Chọn tham số và đo độ bất định}
+Các tham số $\ell=250$, $\tau=5\%$, $\bar q=0{,}8$ được chọn chỉ dựa trên mô phỏng, với các hạt giống ngẫu nhiên không dùng lại ở nơi khác, và được chốt trước khi tính kết quả trên HOSE. Trong lần quét này, $\bar q$ từ $0{,}65$ đến $0{,}8$ cho tỷ lệ lỗi gần như nhau, còn $\bar q=0{,}9$ kém hơn vì ngưỡng phản ứng thường chạm biên. Độ dài cửa sổ ít ảnh hưởng.
+
+Độ bất định trên dữ liệu thật được đo bằng bootstrap theo khối \cite{kunsch1989} với 1.000 mẫu, mỗi khối 20 phiên để giữ sự phụ thuộc theo thời gian. Mọi phương pháp dùng chung các mẫu này.
+
+\subsection{Thiết kế mô phỏng}
+Mỗi thị trường mô phỏng có năm biến: một nhân tố $M$ là gốc thật và bốn mã chịu tác động của $M$. Giữa các mã có thêm cạnh ngẫu nhiên. Độ nhạy, thang nhiễu và biên độ lấy từ bốn mã thật. Nhiễu có phân phối Student-$t$, và phần vượt biên được dồn sang phiên sau. Chín kịch bản lần lượt làm đúng hoặc vi phạm giả thiết của các phương pháp; mô tả chi tiết ở Mục~\ref{app:kich-ban}. Mỗi kịch bản có 100 thị trường, mỗi thị trường 3.425 phiên.
+
+Hai độ đo được dùng: \emph{tỷ lệ đúng gốc}, tức tỷ lệ thị trường mà $M$ được xếp đầu, và \emph{tỷ lệ cặp xếp ngược}, tức tỷ lệ cặp tổ tiên -- hậu duệ bị đặt sai thứ tự. Đoán ngẫu nhiên cho tỷ lệ cặp xếp ngược bằng $50\%$.
+
+Chương trình được viết bằng Python 3.13 với NumPy, pandas và SciPy.
+
+\section{Kiểm tra giả thiết trên dữ liệu HOSE}
+\label{sec:kiem-tra}
+
+\subsection{Tuyến tính theo từng chiều}
+Hình~\ref{fig:do-nhay} cho độ nhạy của bốn mã với VN-Index, ước lượng riêng trên ngày thường, ngày chỉ số tăng mạnh và ngày chỉ số giảm mạnh. Khoảng tin cậy của hiệu ``ngày sốc trừ ngày thường'' chứa $0$ ở cả bốn mã, đúng như tiêu chí chọn. Tuy nhiên cả bốn ước lượng đều dương, lớn nhất ở KBC ($0{,}43$). Dữ liệu không bác bỏ tuyến tính, nhưng cũng không chứng minh tuyến tính.
+
+Tính đối xứng thì bị bác bỏ ở GMD: độ nhạy khi chỉ số giảm cao hơn khi tăng $0{,}49$, khoảng tin cậy $95\%$ là $[0{,}27;\,0{,}64]$. Đây là lý do mô hình \eqref{eq:mo-hinh} dùng hai hệ số $b^+$ và $b^-$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{do_nhay}
+  \caption{Độ nhạy của các mã với VN-Index theo nhóm phiên}\label{fig:do-nhay}
+\end{figure}
+
+\subsection{Dồn cú sốc}
+Giả thiết (N5) nói rằng phần dồn chỉ xuất hiện sau phiên chạm biên. Hình~\ref{fig:phien-ke-tiep} so sánh lợi suất của phiên kế tiếp, tính theo chiều của phiên trước. Sau phiên chạm biên, giá đi tiếp cùng chiều trung bình từ $0{,}6\%$ đến $1{,}4\%$, và $11$--$20\%$ số phiên lại kịch biên cùng chiều. Với GMD, khoảng tin cậy của mức trung bình còn chứa $0$. Sau cú sốc lớn nhưng chưa chạm biên, không mã nào có hiện tượng đi tiếp rõ rệt.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{phien_ke_tiep}
+  \caption{Phân phối lợi suất của phiên kế tiếp theo trạng thái chạm biên}\label{fig:phien-ke-tiep}
+\end{figure}
+
+\subsection{Tổng hợp}
+Bảng~\ref{tab:kiem-tra} tóm tắt kết quả kiểm tra. Hai giả thiết của EASE là cú sốc độc lập và cùng chỉ số đuôi bị bác bỏ, còn các phiên bản nới lỏng (N2) và (N3) phù hợp hơn với dữ liệu. Tính không có chu trình và không có biến ẩn không kiểm tra được, nên kết luận phải được phát biểu có điều kiện.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả kiểm tra giả thiết trên năm chuỗi}\label{tab:kiem-tra}
+  \small\setstretch{1.1}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.8cm}@{}}
+    \toprule
+    Giả thiết & Bằng chứng & Đánh giá \\ \midrule
+    (N1) & Hiệu độ nhạy không khác $0$ có ý nghĩa; GMD phản ứng lệch giữa hai chiều & Không bị bác bỏ khi tách $b^+$, $b^-$ \\ \addlinespace
+    (N2) & Tương quan giữa các phần dư không quá $0{,}055$; tương quan giữa độ lớn của chúng từ $0{,}09$ đến $0{,}19$, giảm còn dưới $0{,}1$ sau khi chia cho biến động chung & Gần đạt khi biết biến động cùng phiên \\ \addlinespace
+    (N3) & Giả thuyết mọi chuỗi cùng tham số đuôi bị bác bỏ ($p=0{,}0003$); đuôi của bốn mã đều nặng hơn VN-Index theo ước lượng điểm & Đạt trong vùng quan sát được \\ \addlinespace
+    (N4) & Ngưỡng phản ứng nằm trong biên độ ở $100\%$ số phiên; ngưỡng cú sốc chạm biên ở $41\%$ số phiên của PVD và $28\%$ của KBC & Phần đo được thì đạt \\ \addlinespace
+    (N5) & Hình~\ref{fig:phien-ke-tiep} & Phù hợp \\ \addlinespace
+    Không chu trình, không biến ẩn & -- & Không kiểm tra được \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Kết quả trên dữ liệu HOSE}
+\label{sec:ket-qua}
+
+\subsection{Thứ tự nhân quả}
+Bảng~\ref{tab:thu-tu} cho thứ tự tìm được. Bốn trong năm phương pháp đặt VN-Index ở gốc; EASE đặt KBC. Với $\Lambda$, VN-Index là gốc trong $60\%$ số mẫu bootstrap. Phần còn lại chủ yếu thuộc về GMD ($29\%$). Hai phương pháp LiNGAM cho $100\%$, vì chúng dùng toàn bộ 3.425 phiên thay vì khoảng 170 cú sốc của mỗi biến. Mục~\ref{sec:mo-phong} cho thấy sự chắc chắn này không phải lúc nào cũng đáng tin.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thứ tự nhân quả trên HOSE và tỷ lệ mẫu bootstrap có VN-Index là gốc}\label{tab:thu-tu}
+  \small
+  \begin{tabular}{@{}llc@{}}
+    \toprule
+    Phương pháp & Thứ tự tìm được & VN-Index là gốc \\ \midrule
+    $\Lambda$ (đề xuất) & VN-Index, GMD, KBC, PVD, BVH & 60\% \\
+    $\Theta$ & VN-Index, PVD, GMD, KBC, BVH & 52\% \\
+    EASE & KBC, VN-Index, GMD, BVH, PVD & 36\% \\
+    DirectLiNGAM & VN-Index, PVD, GMD, KBC, BVH & 100\% \\
+    VAR-LiNGAM & VN-Index, PVD, GMD, KBC, BVH & 100\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Thứ tự \emph{giữa bốn mã} thì không đáng tin. Với $\Lambda$, dải bootstrap $90\%$ của vị trí mỗi biến rộng trung bình 3 bậc trên thang 5 vị trí.
+
+Bảng~\ref{tab:lambda} và Hình~\ref{fig:lambda} cho hệ số $\Lambda$ theo hai chiều. Chiều VN-Index $\to$ mã lớn hơn ở cả bốn mã, rõ nhất ở BVH và yếu nhất ở GMD. Mọi hệ số đều cao hơn hẳn mốc không liên quan $0{,}6$ nhưng không hệ số nào gần $1$. Khi chỉ xét các cú sốc hiếm hơn ($\tau=2\%$), giá trị trung bình của chiều xuôi tăng từ $0{,}85$ lên $0{,}92$, đúng hướng của Định lý~\ref{thm:nhan-dien}, nhưng chiều ngược cũng tăng từ $0{,}81$ lên $0{,}85$. Vì vậy kết luận dựa trên so sánh hai chiều, không dựa trên việc hệ số có đạt $1$ hay không.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hệ số $\Lambda$ hai chiều giữa VN-Index và các mã}\label{tab:lambda}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Mã & VN-Index $\to$ mã & Mã $\to$ VN-Index & Hiệu & Tỷ lệ mẫu có hiệu dương \\ \midrule
+    BVH & 0,903 & 0,829 & 0,074 & 99,6\% \\
+    PVD & 0,852 & 0,809 & 0,042 & 90,6\% \\
+    GMD & 0,799 & 0,782 & 0,017 & 69,8\% \\
+    KBC & 0,844 & 0,800 & 0,044 & 92,6\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{lambda_hai_chieu}
+  \caption{Hệ số $\Lambda$ hai chiều giữa VN-Index và các mã với khoảng bootstrap $90\%$}\label{fig:lambda}
+\end{figure}
+
+\textbf{Độ nhạy với tham số.} Đổi $\ell$ thành 125 hoặc 500, $\tau$ thành $2\%$, $\bar q$ thành $0{,}5$ hoặc $0{,}65$, hay đồng thời $\tau=10\%$ và $\bar q=0{,}65$, VN-Index vẫn là gốc. Tuy nhiên tỷ lệ bootstrap dao động từ $42\%$ ($\bar q=0{,}5$) đến $63\%$.
+
+\textbf{Độ nhạy với bộ mã.} Với hệ số $\Theta$, trong toàn bộ 27.405 cách chọn 4 mã từ 30 mã, VN-Index là gốc ở $55\%$ số bộ. Kết quả ``VN-Index là gốc'' vì vậy không đúng với mọi bộ cổ phiếu.
+
+\subsection{Tác động của biên độ lên hệ số}
+Để kiểm chứng Mệnh đề~\ref{prop:bat-bien} trên dữ liệu thật, ta đặt thêm một biên độ hẹp hơn $7\%$ lên chính dữ liệu này rồi so sánh hệ số trước và sau, trên cùng các sự kiện. Hình~\ref{fig:bo-hep} cho thấy $\Lambda$ lệch đúng $0$ ở mọi mức, còn $\Psi$ lệch tới $0{,}26$. So với chênh lệch giữa hai chiều ở Bảng~\ref{tab:lambda}, chỉ từ $0{,}02$ đến $0{,}07$, độ lệch của $\Psi$ đủ để đảo ngược kết luận.
+
+Cái giá phải trả là số phiên dùng được. Khi biên độ hẹp còn $2{,}5\%$, $\Lambda$ chỉ dùng được $60\%$ số phiên.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{bo_hep_bien_do}
+  \caption{Ảnh hưởng của biên độ hẹp dần lên hai hệ số và lên số phiên dùng được}\label{fig:bo-hep}
+\end{figure}
+
+\subsection{Sức kéo của từng mã lên chỉ số}
+Mệnh đề~\ref{prop:chi-so} dự đoán rằng chỉ những mã kéo chỉ số đủ mạnh mới có thể đứng trước nó. Hình~\ref{fig:suc-keo} kiểm tra điều này trên cả 30 mã. Sức kéo của một mã được đo bằng hệ số hồi quy của VN-Index theo lợi suất mã đó khi giữ cố định trung bình các mã khác.
+
+Chỉ có hai mã mà chiều mã $\to$ VN-Index mạnh hơn, là VCB và VIC. Đó cũng là hai mã có sức kéo lớn nhất: khi kịch biên, mỗi mã đẩy chỉ số khoảng $1{,}0$ điểm phần trăm, gần ngưỡng phản ứng $1{,}2\%$. Mọi mã khác đều dưới $0{,}8$ điểm phần trăm. Như vậy một phần lý do VN-Index đứng ở gốc mang tính cơ học: cú sốc riêng của một mã nhỏ không đủ sức làm chỉ số phản ứng. Nhận xét này phù hợp với lý thuyết nhưng chỉ dựa trên hai điểm ngoại lệ.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{suc_keo_chi_so}
+  \caption{Sức kéo lên VN-Index và chênh lệch hai chiều của $\Lambda$ ở 30 mã}\label{fig:suc-keo}
+\end{figure}
+
+\section{Kết quả trên dữ liệu mô phỏng}
+\label{sec:mo-phong}
+
+\subsection{So sánh theo kịch bản}
+Bảng~\ref{tab:mo-phong} cho kết quả của chín kịch bản, và Bảng~\ref{tab:mo-phong-tb} tổng hợp.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tỷ lệ đúng gốc / tỷ lệ cặp xếp ngược trên dữ liệu mô phỏng (\%)}\label{tab:mo-phong}
+  \small\setstretch{1.1}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Kịch bản & $\Lambda$ & $\Theta$ & EASE & DirectLiNGAM & VAR-LiNGAM \\ \midrule
+    Đúng mô hình, không biên độ & 100 / 2 & 100 / 1 & 100 / 1 & 100 / 0 & 100 / 0 \\
+    Biên độ, dồn cú sốc & 100 / 2 & 100 / 1 & 100 / 4 & 92 / 4 & 91 / 5 \\
+    Sát HOSE & 100 / 3 & 100 / 4 & 97 / 8 & 96 / 2 & 96 / 2 \\
+    Biến động đổi chế độ & 100 / 3 & 100 / 6 & 99 / 6 & 84 / 9 & 86 / 9 \\
+    Độ nhạy đổi theo thời gian & 99 / 4 & 99 / 5 & 98 / 6 & 91 / 5 & 91 / 5 \\
+    Phản ứng mạnh hơn khi giảm & 100 / 4 & 100 / 4 & 100 / 6 & 68 / 17 & 65 / 19 \\
+    Cổ phiếu có đuôi nặng hơn & 100 / 1 & 100 / 1 & 97 / 7 & 97 / 1 & 97 / 1 \\
+    Thị trường có đuôi nặng hơn & 100 / 7 & 100 / 6 & 100 / 7 & 77 / 15 & 77 / 15 \\
+    Chạm biên thường xuyên & 100 / 2 & 100 / 2 & 100 / 7 & 24 / 45 & 45 / 34 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả trung bình và xấu nhất trên chín kịch bản (\%)}\label{tab:mo-phong-tb}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Đúng gốc} & \multicolumn{2}{c}{Cặp xếp ngược} \\ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Phương pháp & Trung bình & Xấu nhất & Trung bình & Xấu nhất \\ \midrule
+    $\Lambda$ (đề xuất) & 99,9 & 99 & 3,0 & 6,6 \\
+    $\Theta$ & 99,9 & 99 & 3,5 & 6,3 \\
+    EASE & 99,0 & 97 & 5,9 & 8,4 \\
+    DirectLiNGAM & 81,0 & 24 & 11,1 & 45,3 \\
+    VAR-LiNGAM & 83,1 & 45 & 9,9 & 34,4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Có bốn điểm đáng chú ý.
+\begin{itemize}
+  \item \textbf{$\Lambda$ ổn định nhất.} Nó đúng gốc ít nhất $99\%$ ở mọi kịch bản và có tỷ lệ cặp xếp ngược trung bình thấp nhất.
+  \item \textbf{LiNGAM tốt nhất khi mô hình đúng.} Nó không mắc lỗi khi không có biên độ, và chỉ sai $2\%$ số cặp ở kịch bản sát HOSE. Khi chạm biên thường xuyên hoặc phản ứng lệch hai chiều, nó sai nhiều.
+  \item \textbf{$\Lambda$ chỉ hơn $\Theta$ một chút.} Trên cùng các thị trường, tỷ lệ cặp xếp ngược thấp hơn $0{,}4$ điểm phần trăm, sai số chuẩn $0{,}2$. Lợi ích rõ nhất ở kịch bản biến động đổi chế độ ($3\%$ so với $6\%$), đúng nơi ngưỡng cục bộ được thiết kế để xử lý.
+  \item \textbf{Kịch bản khó nhất của $\Lambda$} là khi thị trường có đuôi nặng hơn cổ phiếu. Kịch bản này vi phạm giả thiết (N3), phù hợp với cảnh báo của lý thuyết.
+\end{itemize}
+
+EASE ở đây không bị đảo chiều như trong Hình~\ref{fig:phan-vi-du}. Điều này không mâu thuẫn: Định lý~\ref{thm:dao-chieu} yêu cầu nguyên nhân bị chặn và kết quả có ít nhiễu riêng, trong khi ở các thị trường này gốc $M$ không có biên độ.
+
+\subsection{Tần suất chạm biên và cỡ mẫu}
+Hình~\ref{fig:cham-bien} cho tỷ lệ lỗi khi biên độ hẹp dần. Lỗi của hai phương pháp LiNGAM tăng nhanh, từ $2$--$3\%$ khi các mã chạm biên $3\%$ số phiên lên $25$--$30\%$ khi chạm biên $10\%$ số phiên. Bốn mã thật chạm biên từ $2\%$ đến $5\%$, ngay dưới vùng hai nhóm phương pháp đổi vị trí.
+
+$\Lambda$ cũng có giới hạn. Khi các mã chạm biên $27\%$ số phiên, lỗi của nó là $15\%$, cao hơn $\Theta$ ($2\%$) và EASE ($9\%$). Lý do là ngưỡng phản ứng ở phân vị $80\%$ thường chạm biên, và ở $24\%$ số thị trường $\Lambda$ không còn cú sốc nào để tính. Các trường hợp này được tính là sai gốc và có $50\%$ cặp xếp ngược.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{loi_theo_cham_bien}
+  \caption{Tỷ lệ cặp xếp ngược theo tần suất chạm biên}\label{fig:cham-bien}
+\end{figure}
+
+Hình~\ref{fig:co-mau} cho ảnh hưởng của cỡ mẫu, lấy trung bình trên chín kịch bản. Với 1.000 phiên, $\Lambda$ không hơn $\Theta$ ($9{,}0\%$ so với $8{,}5\%$), vì cửa sổ đầu tiên đã dùng mất 250 phiên. Lỗi của LiNGAM hầu như không giảm khi có thêm dữ liệu. Đây là sai số do mô hình, không phải do thiếu mẫu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{loi_theo_co_mau}
+  \caption{Tỷ lệ cặp xếp ngược theo cỡ mẫu}\label{fig:co-mau}
+\end{figure}
+
+\subsection{Đóng góp của hệ số và của thuật toán}
+Bảng~\ref{tab:tach} tách riêng hai thay đổi so với EASE. Chỉ đổi thuật toán hoặc chỉ đổi hệ số đều giảm lỗi rất ít; phải đổi cả hai mới có cải thiện rõ. Dùng $\Lambda$ với EASE còn làm giảm tỷ lệ đúng gốc, vì EASE dựa vào việc hệ số gần $1$, điều mà ngưỡng cục bộ ở mức $5\%$ không đạt tới.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đóng góp của hệ số và của thuật toán, trung bình trên chín kịch bản}\label{tab:tach}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Hệ số và thuật toán & Đúng gốc & Cặp xếp ngược \\ \midrule
+    $\Psi$ và EASE & 99,0\% & 5,9\% \\
+    $\Lambda$ và EASE & 88,9\% & 5,2\% \\
+    $\Psi$ và đối chứng & 99,9\% & 5,3\% \\
+    $\Lambda$ và đối chứng (đề xuất) & 99,9\% & 3,0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Độ tin cậy của tỷ lệ bootstrap}
+Trên dữ liệu thật, LiNGAM cho VN-Index là gốc ở $100\%$ số mẫu bootstrap. Để biết con số này đáng tin đến đâu, ta lặp lại phép bootstrap trên 108 thị trường mô phỏng thuộc ba kịch bản: sát HOSE, chạm biên thường xuyên và phản ứng mạnh hơn khi giảm. Một phương pháp được coi là \emph{tự tin} nếu tỷ lệ bootstrap của $M$ ít nhất $90\%$ hoặc nhiều nhất $10\%$.
+
+Khi tự tin, DirectLiNGAM sai gốc ở $37\%$ số lần và VAR-LiNGAM ở $25\%$. Ba phương pháp dùng đuôi không sai lần nào. Bootstrap chỉ đo sai số ngẫu nhiên, không đo sai số do giả thiết sai. Vì vậy con số $100\%$ của LiNGAM trên HOSE ủng hộ kết luận nhưng không nên được đọc như xác suất đúng.
+
+\subsection{Khi chỉ số không phải nguyên nhân}
+\label{sec:khong-nguyen-nhan}
+Phép thử cuối xét các thị trường mà $M$ \emph{không} gây ra biến động của các mã. Kết quả ở Bảng~\ref{tab:doi-chung} cho thấy mọi phương pháp vẫn gọi $M$ là gốc ở ít nhất $93\%$ số lần, kể cả khi $M$ được tính từ các mã và thật ra nằm ở cuối thứ tự nhân quả.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tỷ lệ gọi $M$ là gốc khi $M$ không phải nguyên nhân (\%)}\label{tab:doi-chung}
+  \small\setstretch{1.1}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5cm}ccccc@{}}
+    \toprule
+    Vai trò thật của $M$ & $\Lambda$ & $\Theta$ & EASE & DirectLiNGAM & VAR-LiNGAM \\ \midrule
+    Đo một nhân tố ẩn chung & 100 & 100 & 100 & 100 & 100 \\
+    Trung bình của 30 mã & 100 & 99 & 100 & 100 & 100 \\
+    Trung bình của 30 mã, không có biên độ & 100 & 100 & 93 & 100 & 100 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Dòng cuối của bảng cho thấy biên độ không phải nguyên nhân duy nhất. Với 30 mã có tỷ trọng bằng nhau, một mã phải biến động khoảng $36\%$ trong một phiên mới tự đẩy được chỉ số qua ngưỡng $1{,}2\%$. Nguyên nhân trước hết là tỷ trọng nhỏ của từng mã. Biên độ $7\%$ làm cho điều đó thành tuyệt đối, vì nó loại bỏ mọi cú sốc đủ lớn để lộ chiều thật.
+
+\section{Thảo luận}
+\label{sec:thao-luan}
+
+\subsection{Cách hiểu kết quả ``VN-Index là gốc''}
+Bốn trong năm phương pháp đặt VN-Index ở gốc, và với $\Lambda$ kết quả này không đổi khi đổi tham số. Nhưng Bảng~\ref{tab:doi-chung} cho thấy kết quả đó cũng xuất hiện khi chỉ số chỉ đại diện cho một nhân tố ẩn, hoặc chỉ là trung bình của các mã. Do vậy phát biểu phù hợp là: \emph{trong năm chuỗi này, VN-Index là đại diện tốt nhất cho nguồn sốc chung}. Dữ liệu không cho phép kết luận VN-Index \emph{gây ra} biến động của các cổ phiếu.
+
+\subsection{Lựa chọn phương pháp}
+Kết quả mô phỏng gợi ý cách chọn sau:
+\begin{itemize}
+  \item dùng LiNGAM khi quan hệ tuyến tính, đối xứng và các mã hiếm khi chạm biên;
+  \item dùng $\Lambda$ hoặc $\Theta$ khi không chắc các điều kiện trên, đặc biệt khi biến động thay đổi theo giai đoạn;
+  \item dùng $\Theta$ khi mẫu ngắn, hoặc khi các mã chạm biên trên khoảng $20\%$ số phiên.
+\end{itemize}
+
+\subsection{Hạn chế}
+\begin{itemize}
+  \item Bộ bốn mã được chốt sau khi đã khảo sát dữ liệu, và mẫu 30 mã có thiên lệch sống sót.
+  \item Định lý~\ref{thm:nhan-dien} nói về cú sốc đủ lớn. Trong biên độ $7\%$, điều này không được bảo đảm; trên HOSE $\Lambda$ chiều xuôi chỉ đạt từ $0{,}80$ đến $0{,}90$.
+  \item Mô phỏng dễ hơn dữ liệu thật. Trong ba kịch bản dùng để kiểm tra bootstrap, $\Lambda$ gọi đúng gốc trung bình ở $98\%$ số mẫu, còn trên HOSE là $60\%$. Độ chính xác trên mô phỏng vì vậy không nên được chuyển nguyên sang dữ liệu thật.
+  \item Cơ chế dồn cú sốc \eqref{eq:carry} là mô hình đơn giản hóa, mới được dữ liệu ủng hộ một cách gián tiếp.
+  \item Dữ liệu ngày gộp mọi phản hồi trong phiên, nên không phân biệt được tác động một chiều với phản hồi qua lại nhanh.
+\end{itemize}

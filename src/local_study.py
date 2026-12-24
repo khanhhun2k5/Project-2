@@ -16,7 +16,7 @@ from .diagnostics import block_bootstrap
 from .exceedance import contrast_order
 from .five_dim import REALISTIC, Calibration, FiveSeries, World, _run_parallel, psi_draws, simulate_five, theta_draws
 from .lingam import direct_lingam_order, var_lingam_order
-from .local_tail import LocalScores, local_coefficients, local_scores
+from .local_tail import LocalScores, local_coefficients, local_scores, shock_counts
 
 LOCAL, EXCEED, EASE, DIRECT, VAR = "Λ (đề xuất)", "Θ (notebook 06)", "EASE", "DirectLiNGAM", "VAR-LiNGAM"
 METHODS = (LOCAL, EXCEED, EASE, DIRECT, VAR)
@@ -57,17 +57,30 @@ def scores_of(data: FiveSeries, **options) -> LocalScores:
     return local_scores(data.y, data.limits, fresh=data.fresh, **options)
 
 
-def orders(data: FiveSeries, rows: np.ndarray, scores: LocalScores | None = None) -> dict[str, np.ndarray]:
+def _lagged_rows(data: FiveSeries, rows: np.ndarray) -> np.ndarray:
+    """Các hàng có phiên liền trước cho VAR. Mẫu gốc: bỏ hàng không có. Mẫu bootstrap: thay bằng hàng hợp lệ kế tiếp để giữ cỡ mẫu."""
+    valid = np.ones(len(data.y), bool) if data.follows is None else data.follows.copy()
+    valid[0] = False
+    if rows.ndim == 1:
+        return rows[valid[rows]]
+    usable = np.flatnonzero(valid)
+    following = usable[np.searchsorted(usable, np.arange(len(valid))).clip(max=len(usable) - 1)]
+    return following[rows]
+
+
+def orders(data: FiveSeries, rows: np.ndarray, scores: LocalScores | None = None, methods=METHODS) -> dict[str, np.ndarray]:
     """Thứ tự nhân quả theo từng phương pháp trên các hàng ``rows`` dạng ``(..., n)``."""
     scores = scores_of(data) if scores is None else scores
-    pairs = np.maximum(rows, 1)  # VAR cần phiên liền trước
-    return {
-        LOCAL: contrast_order(local_coefficients(scores, rows)),
-        EXCEED: contrast_order(theta_draws(data, rows)),
-        EASE: ease_order(psi_draws(data, rows)),
-        DIRECT: direct_lingam_order(data.y[rows]),
-        VAR: var_lingam_order(data.y, pairs),
+    run = {
+        LOCAL: lambda: contrast_order(local_coefficients(scores, rows)),
+        LOCAL_EASE: lambda: ease_order(local_coefficients(scores, rows)),
+        EXCEED: lambda: contrast_order(theta_draws(data, rows)),
+        PSI_CONTRAST: lambda: contrast_order(psi_draws(data, rows)),
+        EASE: lambda: ease_order(psi_draws(data, rows)),
+        DIRECT: lambda: direct_lingam_order(data.y[rows]),
+        VAR: lambda: var_lingam_order(data.y, _lagged_rows(data, rows)),
     }
+    return {name: run[name]() for name in methods}
 
 
 def bootstrap_orders(data: FiveSeries, indices: np.ndarray, scores: LocalScores | None = None, batch: int = 25, workers: int = 4) -> dict[str, np.ndarray]:
@@ -79,18 +92,28 @@ def bootstrap_orders(data: FiveSeries, indices: np.ndarray, scores: LocalScores 
     return {name: np.concatenate([r[name] for r in results]) for name in METHODS}
 
 
+def _has_shocks(scores: LocalScores) -> bool:
+    return bool((shock_counts(scores) > 0).all())
+
+
+def _outcome(order: np.ndarray | None, ancestors: np.ndarray, market: int) -> dict:
+    """``None``: phương pháp không trả lời được; tính là sai gốc và đoán mò (nửa số cặp ngược)."""
+    if order is None:
+        return {"gốc": False, "lỗi": 0.5 if ancestors.any() else np.nan, "không trả lời": True}
+    return {"gốc": bool(order[0] == market), "lỗi": float(ancestral_errors(order, ancestors)) if ancestors.any() else np.nan, "không trả lời": False}
+
+
 def _one_market(task: tuple) -> list[dict]:
     name, world, setting, n, repeat, draws, seed = task
     rng = np.random.default_rng([*seed, repeat, n])
     data, ancestors = simulate_five(rng, world, setting, n)
     scores, everything = scores_of(data), np.arange(n)
-    found = orders(data, everything, scores)
-    extra = {PSI_CONTRAST: contrast_order(psi_draws(data, everything)), LOCAL_EASE: ease_order(local_coefficients(scores))}
+    silent = () if _has_shocks(scores) else (LOCAL, LOCAL_EASE)
+    found = orders(data, everything, scores, [name_ for name_ in (*METHODS, PSI_CONTRAST, LOCAL_EASE) if name_ not in silent])
     boot = bootstrap_orders(data, block_bootstrap(n, draws, 20, rng), scores, workers=1) if draws else None
     rows = []
-    for method, order in (found | extra).items():
-        row = {"kịch bản": name, "n": n, "lần": repeat, "phương pháp": method, "gốc": order[0] == data.market,
-               "lỗi": float(ancestral_errors(order, ancestors)) if ancestors.any() else np.nan}
+    for method, order in (found | dict.fromkeys(silent)).items():
+        row = {"kịch bản": name, "n": n, "lần": repeat, "phương pháp": method} | _outcome(order, ancestors, data.market)
         if boot is not None and method in boot:
             place = order_positions(boot[method])
             low, high = np.quantile(place, [0.05, 0.95], axis=0)
@@ -111,9 +134,9 @@ def _tune_one(task: tuple) -> list[dict]:
     data, ancestors = simulate_five(np.random.default_rng([seed, i, repeat]), world, setting, n)
     rows = []
     for window, tail, cap in grid:
-        order = contrast_order(local_coefficients(scores_of(data, window=window, tail=tail, cap=cap)))
-        rows.append({"kịch bản": name, "W": window, "τ": tail, "q̄": cap, "gốc": order[0] == data.market,
-                     "lỗi": float(ancestral_errors(order, ancestors)) if ancestors.any() else np.nan})
+        scores = scores_of(data, window=window, tail=tail, cap=cap)
+        order = contrast_order(local_coefficients(scores)) if _has_shocks(scores) else None
+        rows.append({"kịch bản": name, "W": window, "τ": tail, "q̄": cap} | _outcome(order, ancestors, data.market))
     return rows
 
 

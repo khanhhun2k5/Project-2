@@ -1,0 +1,39 @@
+% !TeX root = ../main.tex
+\chuongkhongso{Mở đầu}
+
+\section*{Lý do chọn đề tài}
+Khi một cổ phiếu giảm sàn, các cổ phiếu khác thường giảm theo. Biết biến động lan từ đâu sang đâu có ích cho việc quản trị rủi ro và giám sát thị trường. Hệ số tương quan không trả lời được câu hỏi này, vì nó đối xứng: tương quan giữa $X$ và $Y$ bằng tương quan giữa $Y$ và $X$.
+
+Khám phá nhân quả tìm chiều tác động từ dữ liệu quan sát. Với dữ liệu tài chính, một hướng tiếp cận tự nhiên là dựa vào các cú sốc lớn: nếu $X$ tác động lên $Y$ thì cú sốc rất lớn ở $X$ phải kéo theo $Y$, còn cú sốc riêng của $Y$ không kéo theo $X$. Gnecco và cộng sự \cite{gnecco2021} phát triển ý tưởng này thành hệ số đuôi nhân quả và thuật toán EASE.
+
+Trên Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh (HOSE), giá cổ phiếu mỗi phiên chỉ được thay đổi tối đa $\pm7\%$ so với giá tham chiếu, mức áp dụng từ ngày 15/01/2013 \cite{vneconomy2013}. Quy định này cắt đúng phần đuôi mà EASE cần: mọi cú sốc lớn hơn $7\%$ đều được ghi thành cùng một con số, phần còn lại có thể dồn sang phiên sau. Đồ án xuất phát từ câu hỏi liệu phương pháp trên có còn đúng trong điều kiện đó không, và nếu không thì sửa thế nào.
+
+\section*{Mục tiêu nghiên cứu}
+Đồ án trả lời ba câu hỏi:
+\begin{enumerate}
+  \item Biên độ giá ảnh hưởng thế nào đến hệ số đuôi nhân quả và thuật toán EASE?
+  \item Có thể xây dựng một hệ số không bị biên độ làm sai lệch, vẫn cho biết thứ tự nhân quả, với giả thiết phù hợp hơn với dữ liệu HOSE không?
+  \item Áp dụng cho bốn cổ phiếu và chỉ số VN-Index, các phương pháp có đặt VN-Index ở gốc của thứ tự nhân quả không, và kết quả đó được phép hiểu như thế nào?
+\end{enumerate}
+
+\section*{Đối tượng và phạm vi nghiên cứu}
+Đối tượng nghiên cứu là các phương pháp tìm thứ tự nhân quả từ dữ liệu đuôi nặng bị chặn bởi biên độ giá.
+
+Dữ liệu gồm giá ngày của 30 cổ phiếu HOSE và VN-Index từ 15/01/2013 đến 22/12/2026. Phân tích chính giới hạn ở năm chuỗi: BVH, PVD, GMD, KBC và VN-Index. Đồ án chỉ xét quan hệ tuyến tính (có thể khác nhau giữa chiều tăng và chiều giảm), không có chu trình, trong cùng một phiên giao dịch. Dữ liệu trong ngày và quan hệ phản hồi hai chiều nằm ngoài phạm vi.
+
+\section*{Ý nghĩa khoa học và thực tiễn}
+Về phương pháp, đồ án chỉ ra bằng chứng minh và mô phỏng rằng biên độ giá có thể khiến EASE hội tụ về thứ tự \emph{ngược}, rồi đề xuất hệ số đuôi cục bộ $\Lambda$ không thay đổi khi dữ liệu bị chặn và không cần giả thiết chuỗi dừng.
+
+Về thực tiễn, đồ án cho biết khi nào nên dùng phương pháp dựa vào đuôi và khi nào nên dùng phương pháp dựa vào toàn bộ phân phối. Đồ án cũng chỉ ra một cách hiểu sai cần tránh: chỉ số thị trường đứng đầu thứ tự nhân quả không có nghĩa là chỉ số gây ra biến động của cổ phiếu.
+
+\section*{Cấu trúc của đồ án}
+Ngoài phần mở đầu và kết luận, đồ án gồm ba chương.
+\begin{itemize}
+  \item Chương~\ref{chap:ly-thuyet} trình bày mô hình nhân quả cấu trúc, hệ số đuôi nhân quả, thuật toán EASE và các nghiên cứu liên quan.
+  \item Chương~\ref{chap:phuong-phap} mô hình hóa biên độ giá, phân tích ảnh hưởng của nó lên EASE, sau đó xây dựng hệ số $\Lambda$ và thuật toán đối chứng hai chiều.
+  \item Chương~\ref{chap:thuc-nghiem} kiểm tra giả thiết, áp dụng cho dữ liệu HOSE và so sánh các phương pháp trên dữ liệu mô phỏng.
+\end{itemize}
+Các chứng minh dài và số liệu bổ sung nằm trong phần phụ lục.
+
+\section*{Lời cảm ơn}
+Em xin chân thành cảm ơn \HocViGVHD~\TenGVHD{} đã hướng dẫn em trong quá trình thực hiện đồ án, và cảm ơn các thầy cô Khoa \TenKhoa, \TenTruong{} đã trang bị cho em những kiến thức nền tảng. Đồ án khó tránh khỏi thiếu sót, em mong nhận được góp ý của thầy cô để hoàn thiện hơn.

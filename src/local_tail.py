@@ -75,9 +75,11 @@ def _pair_sums(scores: LocalScores, rows: np.ndarray | slice) -> tuple[np.ndarra
 def local_coefficients(scores: LocalScores, rows: np.ndarray | None = None) -> np.ndarray:
     """Λ̂ dạng ``(..., p, p)``; ``rows`` dạng ``(..., n)`` chọn hoặc lấy mẫu lại các phiên."""
     total, count = _pair_sums(scores, slice(None) if rows is None else rows)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        result = total / count
-    diagonal = np.arange(result.shape[-1])
+    diagonal = np.arange(count.shape[-1])
+    count[..., diagonal, diagonal] = 1
+    if (count == 0).any():  # NaN sẽ bị thuật toán hiểu nhầm thành "không có bằng chứng"
+        raise ValueError("Có cặp không còn cú sốc nào: biên độ quá hẹp hoặc mẫu quá ngắn")
+    result = total / count
     result[..., diagonal, diagonal] = np.nan
     return result
 

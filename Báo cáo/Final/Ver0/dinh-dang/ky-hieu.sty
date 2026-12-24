@@ -1,0 +1,46 @@
+% Lệnh gõ tắt ký hiệu toán. Dùng được cả ngoài $...$, trừ các toán tử (\Var, \argmin, \Do...)
+\ProvidesPackage{ky-hieu}[2026/12/22 Go tat ky hieu toan]
+\RequirePackage{amsmath,amssymb,bm}
+
+% ---------- Ký hiệu in đậm: \m + tên ký hiệu ----------
+% \mx -> x đậm, \mX -> X đậm, \malpha -> alpha đậm, \mSigma -> Sigma đậm.
+% NGOẠI LỆ: \mu (chữ Hy Lạp mu) và \mp (dấu trừ-cộng) là lệnh gốc của LaTeX, giữ nguyên.
+%           u đậm gõ \muu, p đậm gõ \mpp, chữ mu đậm gõ \mmu.
+% \newcommand báo lỗi nếu trùng lệnh có sẵn, nên không lệnh nào bị ghi đè âm thầm.
+\newcommand{\kh@dam}[2]{\expandafter\newcommand\csname m#1\endcsname{\ensuremath{{\bm{#2}}}}}
+\@for\kh@i:=a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,q,r,s,t,v,w,x,y,z,%
+  A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z\do{%
+  \expandafter\kh@dam\expandafter{\kh@i}{}%
+  \expandafter\edef\csname m\kh@i\endcsname{\noexpand\ensuremath{{\noexpand\bm{\kh@i}}}}}
+\kh@dam{uu}{u}
+\kh@dam{pp}{p}
+\@for\kh@i:=alpha,beta,gamma,delta,epsilon,varepsilon,zeta,eta,theta,vartheta,iota,kappa,%
+  lambda,mu,nu,xi,pi,varpi,rho,varrho,sigma,varsigma,tau,upsilon,phi,varphi,chi,psi,omega,%
+  Gamma,Delta,Theta,Lambda,Xi,Pi,Sigma,Upsilon,Phi,Psi,Omega\do{%
+  \expandafter\kh@dam\expandafter{\kh@i}{}%
+  \expandafter\edef\csname m\kh@i\endcsname{%
+    \noexpand\ensuremath{{\noexpand\bm{\expandafter\noexpand\csname\kh@i\endcsname}}}}}
+\kh@dam{zero}{0}                                % vectơ không
+\kh@dam{one}{1}                                 % vectơ toàn số 1
+
+% ---------- Tập số, xác suất, tối ưu ----------
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+\newcommand{\Prob}{\ensuremath{\mathbb{P}}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\T}{\ensuremath{^{\top}}}                     % chuyển vị: \mX\T
+
+% ---------- Nhân quả ----------
+\newcommand{\kh@indep}{\mathrel{\perp\mspace{-10mu}\perp}}
+\newcommand{\indep}{\ensuremath{\kh@indep}}             % độc lập
+\newcommand{\nindep}{\ensuremath{\mathrel{\not\kh@indep}}} % không độc lập
+\DeclareMathOperator{\Do}{do}                             % toán tử can thiệp: P(Y | \Do(X=x))
+\DeclareMathOperator{\Pa}{Pa}                             % tập đỉnh cha
+\DeclareMathOperator{\Ch}{Ch}                             % tập đỉnh con
+\endinput

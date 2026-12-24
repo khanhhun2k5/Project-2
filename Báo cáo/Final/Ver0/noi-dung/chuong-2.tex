@@ -1,0 +1,342 @@
+% !TeX root = ../main.tex
+\chapter{Phương pháp nghiên cứu}
+\label{chap:phuong-phap}
+Chương này gồm ba phần. Mục~\ref{sec:bai-toan} mô hình hóa biên độ giá. Mục~\ref{sec:anh-huong} phân tích điều gì xảy ra với EASE khi dữ liệu bị chặn. Mục~\ref{sec:de-xuat} và~\ref{sec:thuat-toan} xây dựng hệ số và thuật toán thay thế. Trừ những chỗ có trích dẫn, các mệnh đề và định lý trong chương là kết quả của đồ án; chứng minh dài được đặt ở Phụ lục~\ref{app:chung-minh}.
+
+\section{Phát biểu bài toán}
+\label{sec:bai-toan}
+
+\subsection{Mô hình biên độ giá và dồn cú sốc}
+Gọi $Z_{j,t}$ là lợi suất \emph{tiềm ẩn} của biến $j$ ở phiên $t$, tức lợi suất nếu không có biên độ. Giá chỉ được thay đổi tối đa $c_j$ mỗi phiên. Phần vượt không mất đi mà được cộng vào phiên sau:
+\begin{equation}\label{eq:carry}
+  W_{j,t}=Z_{j,t}+V_{j,t-1},\qquad Y_{j,t}=\clip(W_{j,t},-c_j,c_j),\qquad V_{j,t}=W_{j,t}-Y_{j,t},
+\end{equation}
+với $\clip(x,-c,c)=\max(-c,\min(x,c))$. Ta chỉ quan sát được $Y_{j,t}$. Biến không có biên độ, như VN-Index, có $c_j=\infty$. Trường hợp phần vượt mất hẳn ($V\equiv0$) gọi là \emph{chặn tĩnh}. Phiên có $|Y_{j,t}|=c_j$ gọi là phiên \emph{chạm biên}.
+
+Hình~\ref{fig:mot-cu-soc} minh họa cơ chế này với một cú sốc ở nguyên nhân $X_1$ và kết quả $X_2$ có độ nhạy $0{,}4$. Nguyên nhân kịch trần ba phiên liên tiếp, trong khi kết quả gần như phản ánh xong từ phiên đầu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{mot_cu_soc}
+  \caption{Quá trình dồn một cú sốc qua nhiều phiên trên dữ liệu mô phỏng}\label{fig:mot-cu-soc}
+\end{figure}
+
+\subsection{Đầu vào và đầu ra}
+\textbf{Đầu vào:} ma trận lợi suất quan sát $(Y_{j,t})$ với $p$ biến và $n$ phiên, cùng biên độ $c_1,\dots,c_p$. \textbf{Đầu ra:} một thứ tự nhân quả của $p$ biến theo Định nghĩa~\ref{def:order}, ứng với SCM của lợi suất tiềm ẩn $Z$.
+
+Yêu cầu đặt ra là phương pháp phải tìm đúng thứ tự khi $n$ lớn trong lúc biên độ \emph{giữ nguyên}, vì biên độ do quy định của sàn quyết định và không thay đổi theo cỡ mẫu.
+
+\section{Ảnh hưởng của biên độ lên EASE}
+\label{sec:anh-huong}
+
+\subsection{Trường hợp chặn tĩnh}
+Trước hết xét $Y_j=\clip(X_j,-c,c)$ và hệ số một phía $\Gamma$.
+
+\begin{menhde}\label{prop:nho-hon-1}
+Giả sử $\mX=\mH\mvarepsilon$ với $\mH$ khả nghịch và $\mvarepsilon$ có mật độ dương trên $\R^p$. Khi đó hệ số đuôi của dữ liệu bị chặn thỏa, với mọi $j\ne k$,
+\[
+  \Gamma^{Y}_{jk}=\E\big[F_{Y_k}(Y_k)\mid X_j\ge c\big]<1 .
+\]
+\end{menhde}
+\begin{proof}
+Đặt $p_j=\Prob(X_j\ge c)>0$. Với $-c\le y<c$ ta có $F_{Y_j}(y)=F_{X_j}(y)<1-p_j$, còn $F_{Y_j}(c)=1$. Vậy với mọi $u\in[1-p_j,1)$,
+\[
+  \{F_{Y_j}(Y_j)>u\}=\{Y_j=c\}=\{X_j\ge c\}.
+\]
+Kỳ vọng có điều kiện không đổi theo $u$ trên đoạn này, nên giới hạn tồn tại và bằng biểu thức đã nêu. Mặt khác $F_{Y_k}(Y_k)=1$ khi và chỉ khi $X_k\ge c$. Vì $\mX$ có mật độ dương trên $\R^p$, $\Prob(X_j\ge c,\,X_k<c)>0$. Do đó kỳ vọng nhỏ hơn $1$.
+\end{proof}
+
+Như vậy dấu hiệu ``hệ số bằng $1$'' của Định lý~\ref{thm:gnecco} biến mất, kể cả khi $X_j$ thật sự là nguyên nhân của $X_k$. Ước lượng còn chịu ảnh hưởng nặng hơn.
+
+\begin{menhde}\label{prop:sup-do}
+Giả sử các quan sát độc lập, cùng phân phối. Nếu $p_j>0$ và $k_n/n\to0$ thì với xác suất $1$, ước lượng \eqref{eq:gamma-hat} tính từ $Y$ bằng $0$ với mọi $n$ đủ lớn. Nếu điều này đúng với mọi biến, EASE trả về thứ tự chỉ phụ thuộc quy tắc phá hòa, bất kể đồ thị nhân quả.
+\end{menhde}
+\begin{proof}
+Gọi $N_j$ là số quan sát có $Y_{ij}=c$. Theo luật số lớn, $N_j/n\to p_j>0$ hầu chắc chắn, trong khi $k_n/n\to0$. Với $n$ đủ lớn, $N_j>k_n$ nên ngưỡng $Y_{(n-k_n),j}=c$. Không quan sát nào lớn hơn hẳn $c$, nên tổng trong \eqref{eq:gamma-hat} rỗng. Khi mọi hệ số bằng $0$, mọi điểm $M_i$ trong Thuật toán~\ref{alg:ease} bằng nhau.
+\end{proof}
+
+Có thể tránh sự sụp đổ này bằng cách \emph{gộp nhóm hòa}: lấy mọi quan sát có $Y_{ij}$ không nhỏ hơn ngưỡng, chia cho số quan sát thực lấy, và dùng hạng trung bình cho các giá trị bằng nhau. Ước lượng khi đó hội tụ, nhưng về giá trị nhỏ hơn $1$. Định lý sau cho biết không thể khôi phục giá trị thật nếu không có thêm giả thiết.
+
+\begin{dinhly}[Không định danh được]\label{thm:khong-dinh-danh}
+Cho $(X_1,X_2)$ có mật độ dương trên $\R^2$. Tồn tại hai phân phối tiềm ẩn $P_A$, $P_B$ có cùng phân phối quan sát $Y=\clip(X,-c,c)$ nhưng $\Gamma_{12}(P_A)<1=\Gamma_{12}(P_B)$. Do đó trên lớp mọi phân phối tiềm ẩn, không có ước lượng nào tính từ dữ liệu bị chặn hội tụ theo xác suất về $\Gamma_{12}$.
+\end{dinhly}
+\begin{proof}
+Giữ nguyên $X_2$ và chỉ thay $X_1$ trên biến cố $A=\{X_1\ge c\}$. Gọi $\xi$ là biến Pareto trên $[1,\infty)$ và $Q$ là hàm phân vị của nó.
+\begin{itemize}
+  \item Dưới $P_A$: $X_1'=c\,\xi$ với $\xi$ độc lập với mọi biến khác.
+  \item Dưới $P_B$: $X_1''=c\,Q(U)$ với $U=F_{X_2\mid A}(X_2)$, có phân phối đều trên $[0,1]$ khi biết $A$.
+\end{itemize}
+Cả hai đều không nhỏ hơn $c$ trên $A$, nên giá trị sau khi chặn không đổi và phân phối quan sát trùng nhau. Dưới $P_A$, với $v>c$, $\E[F_2(X_2)\mid X_1'>v]=\E[F_2(X_2)\mid A]$ là hằng số nhỏ hơn $1$. Dưới $P_B$, $\{X_1''>v\}=\{U>u_v\}$ với $u_v\to1$ khi $v\to\infty$; vì $X_2$ khi biết $A$ không bị chặn trên, $F_2(X_2)\to1$ và $\Gamma_{12}(P_B)=1$. Một ước lượng có cùng phân phối dưới $P_A$ và $P_B$ nên không thể hội tụ về hai giới hạn khác nhau.
+\end{proof}
+
+Định lý~\ref{thm:khong-dinh-danh} áp dụng cho lớp phân phối tổng quát. Nếu tin rằng phần đuôi bị che cũng tuân theo đúng một SCM tuyến tính với nhiễu Pareto thì vẫn có thể ngoại suy, nhưng kết luận khi đó dựa vào phần dữ liệu chưa từng quan sát được.
+
+\subsection{Trường hợp dồn cú sốc}
+Trong trường hợp chặn tĩnh, hệ số xuôi giảm nhưng thường vẫn lớn hơn hệ số ngược, nên thứ tự có thể vẫn đúng. Khi cú sốc bị dồn, điều này không còn được bảo đảm.
+
+\begin{dinhly}[Đảo chiều]\label{thm:dao-chieu}
+Cho $Z_1=\varepsilon_1$, $Z_2=\beta Z_1+\sigma\varepsilon_2$ với $0<\beta\le1$, $\sigma>0$; $\varepsilon_1,\varepsilon_2$ độc lập, cùng phân phối đối xứng, có mật độ dương và đuôi biến thiên đều chỉ số $-\alpha$, $\alpha>1$; các phiên độc lập. Dữ liệu quan sát theo \eqref{eq:carry} với $c_1=c_2=c$. Gọi $\Gamma^{(c)}_{jk}$ là giới hạn theo xác suất của ước lượng gộp nhóm hòa khi $n\to\infty$, $k_n\to\infty$, $k_n/n\to0$. Khi $c\to\infty$,
+\begin{gather*}
+  \Gamma^{(c)}_{12}\to1-\tfrac12\Delta(\alpha,\beta),\qquad
+  \Gamma^{(c)}_{21}\to1-\frac12\cdot\frac{\sigma^\alpha}{\beta^\alpha+\sigma^\alpha},\\
+  \Delta(\alpha,\beta)=\frac1{\zeta(\alpha)}\sum_{m=1}^\infty\Big[(m+1)^{-\alpha}-\beta^\alpha m^{-\alpha}\Big]^+,
+\end{gather*}
+với $\zeta$ là hàm zeta Riemann và $[x]^+=\max(x,0)$. Vì vậy với $c$ đủ lớn, EASE hội tụ về thứ tự \emph{ngược} nếu
+\begin{equation}\label{eq:sigma-sao}
+  \sigma<\sigma^*(\beta)=\beta\Big(\frac{\Delta}{1-\Delta}\Big)^{1/\alpha},
+\end{equation}
+và $\sigma^*(\beta)>0$ với mọi $\beta<1$.
+\end{dinhly}
+Chứng minh nằm ở Mục~\ref{app:dao-chieu}. Ý chính là đếm số phiên trần. Một cú sốc cỡ $cx$ ở nguyên nhân tạo ra khoảng $x$ phiên trần liên tiếp. Trong những phiên cuối của chuỗi đó, kết quả đã trở lại bình thường, vì nó chỉ nhận $\beta cx$ và phản ánh xong sớm hơn. Khi lấy trung bình theo các phiên nguyên nhân kịch trần, ta gặp nhiều phiên kết quả không có gì đặc biệt, nên hệ số xuôi giảm. Hệ số ngược không chịu ảnh hưởng này: khi $c\to\infty$ nó tiến về đúng giá trị của trường hợp không có biên độ.
+
+\textbf{Phản ví dụ.} Lấy $\beta=0{,}4$, $\sigma=0{,}15$, nhiễu Student-$t$ với $\alpha=2{,}5$ và $c=4$. Khi đó $X_1$ chạm biên khoảng $5{,}4\%$ số phiên, tương đương các mã biến động mạnh trên HOSE. Mô hình tiềm ẩn thỏa mọi giả thiết của EASE. Bảng~\ref{tab:kiem-dinh-ly} cho thấy hệ số xuôi thấp hơn hệ số ngược ở mọi mức $c$, và mô phỏng tiến về giá trị của Định lý~\ref{thm:dao-chieu}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hệ số $\Psi$ hai chiều khi có dồn cú sốc}\label{tab:kiem-dinh-ly}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Trường hợp & $\Psi$ xuôi & $\Psi$ ngược & $X_1$ chạm biên \\ \midrule
+    Mô phỏng, $c=4$ & 0,871 & 0,933 & 5,4\% \\
+    Mô phỏng, $c=8$ & 0,906 & 0,957 & 1,0\% \\
+    Mô phỏng, $c=16$ & 0,917 & 0,953 & 0,2\% \\
+    Định lý~\ref{thm:dao-chieu}, $c\to\infty$ & 0,923 & 0,960 & -- \\
+    Không có biên độ & 1,000 & 0,960 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Hình~\ref{fig:phan-vi-du} cho hậu quả đối với EASE. Khi không có biên độ, tỷ lệ tìm đúng thứ tự tăng theo cỡ mẫu. Khi có dồn cú sốc, tỷ lệ này \emph{giảm về $0$}. Vấn đề vì vậy không phải thiếu dữ liệu: thêm dữ liệu chỉ làm EASE chắc chắn hơn về một thứ tự sai. Đường ``công thức gốc'' là trường hợp chặn tĩnh với ước lượng \eqref{eq:gamma-hat} nguyên văn. Nó gần $0$ khi $n$ vừa phải và tiến về mức tung đồng xu khi $n$ lớn, đúng như Mệnh đề~\ref{prop:sup-do}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{phan_vi_du}
+  \caption{Tỷ lệ EASE tìm đúng thứ tự của phản ví dụ theo cỡ mẫu}\label{fig:phan-vi-du}
+\end{figure}
+
+\subsection{Lọc phiên sau khi chạm biên}
+Cú sốc chỉ bị dồn sang phiên ngay sau một phiên chạm biên. Điều này gợi ra một cách xử lý đơn giản.
+
+\begin{menhde}\label{prop:loc}
+Giả sử \eqref{eq:carry} và các vectơ $Z_t$ độc lập, cùng phân phối. Đặt $\cK=\{t:|Y_{j,t-1}|<c_j\ \text{với mọi }j\}$. Với $t\in\cK$, $Y_{j,t}=\clip(Z_{j,t},-c_j,c_j)$, và phân phối của $Z_t$ khi biết $t\in\cK$ trùng với phân phối của $Z_t$.
+\end{menhde}
+\begin{proof}
+Nếu $|Y_{j,t-1}|<c_j$ thì phép chặn không tác động ở phiên $t-1$, nên $V_{j,t-1}=0$ và $W_{j,t}=Z_{j,t}$. Biến cố $t\in\cK$ chỉ phụ thuộc các $Z_s$ với $s<t$, nên độc lập với $Z_t$.
+\end{proof}
+Bỏ các phiên ngay sau phiên chạm biên đưa bài toán về trường hợp chặn tĩnh. Đường ``đã lọc'' trong Hình~\ref{fig:phan-vi-du} cho thấy cách này loại bỏ được sự đảo chiều trong phản ví dụ. Tuy nhiên nó không khôi phục được phần đuôi đã mất (Định lý~\ref{thm:khong-dinh-danh}). Cần một hệ số không đòi hỏi phần đuôi đó.
+
+\section{Hệ số đề xuất}
+\label{sec:de-xuat}
+
+\subsection{Ý tưởng và hệ số vượt ngưỡng \texorpdfstring{$\Theta$}{Theta}}
+Biên độ che giấu cú sốc \emph{lớn bao nhiêu}, nhưng không che giấu việc cú sốc \emph{có vượt một ngưỡng trong biên độ hay không}. Do đó, thay vì hỏi ``khi $X_j$ lớn vô cùng thì $X_k$ xếp hạng bao nhiêu'', ta hỏi ``trong các phiên $X_j$ bị sốc, $X_k$ có phản ứng không''.
+
+\begin{dinhnghia}[Hệ số vượt ngưỡng]\label{def:theta}
+Với ngưỡng cú sốc $s_j\le c_j$, ngưỡng phản ứng $m_k<c_k$, và $\cK_{jk}=\{t:|Y_{j,t-1}|<c_j,\ |Y_{k,t-1}|<c_k\}$,
+\begin{equation}\label{eq:theta}
+  \Theta_{jk}=\Prob\big(|Z_{k,t}|>m_k\ \big|\ |Z_{j,t}|\ge s_j,\ t\in\cK_{jk}\big).
+\end{equation}
+\end{dinhnghia}
+Ước lượng $\hat\Theta_{jk}$ là tỷ lệ tương ứng đếm được trên $Y$, với $\hat s_j$ là phân vị $95\%$ của $|Y_j|$ (không vượt quá $c_j$) và $\hat m_k$ là trung vị của $|Y_k|$, tính trên các phiên không nhận phần dồn. Ví dụ $\hat\Theta_{jk}=0{,}9$ nghĩa là trong 10 phiên $j$ bị sốc có 9 phiên $k$ biến động hơn mức thường ngày; nếu hai biến không liên quan, con số này khoảng $0{,}5$.
+
+$\Theta$ còn hai hạn chế. Thứ nhất, nó dùng một ngưỡng chung cho cả giai đoạn, nên cần chuỗi dừng. Khi thị trường chuyển từ yên tĩnh sang biến động, hầu hết ``cú sốc'' sẽ rơi vào giai đoạn biến động. Thứ hai, nó phụ thuộc vào một mức phản ứng duy nhất. Hệ số $\Lambda$ khắc phục cả hai điểm.
+
+\subsection{Hệ số đuôi cục bộ \texorpdfstring{$\Lambda$}{Lambda}}
+Gọi $\cF_{t-1}$ là thông tin có trước phiên $t$. Với mỗi biến, lấy \emph{cửa sổ} gồm $\ell$ phiên gần nhất trước $t$ mà biến đó không nhận phần dồn. Từ cửa sổ này tính:
+\begin{itemize}
+  \item $U_{k,t}$: tỷ lệ phiên trong cửa sổ có $|Y_k|$ nhỏ hơn $|Y_{k,t}|$, gọi là \emph{hạng cục bộ};
+  \item $m_{k,t}$: phân vị $\bar q$ của $|Y_k|$, gọi là \emph{ngưỡng phản ứng};
+  \item $s_{j,t}$: phân vị $1-\tau$ của $|Y_j|$, gọi là \emph{ngưỡng cú sốc}; tự động $s_{j,t}\le c_j$.
+\end{itemize}
+Gọi $\cK_{jk}$ là tập các phiên $t$ mà cả $j$ và $k$ không nhận phần dồn, đủ cửa sổ, và $m_{j,t}<c_j$, $m_{k,t}<c_k$. Việc $t$ có thuộc $\cK_{jk}$ hay không được biết trước phiên $t$.
+
+\begin{dinhnghia}[Hệ số đuôi cục bộ]\label{def:lambda}
+Với $t\in\cK_{jk}$ và $g(u)=\min(u,\bar q)/\bar q$,
+\begin{equation}\label{eq:lambda}
+  \Lambda_{jk,t}=\E\big[g(U_{k,t})\ \big|\ \cF_{t-1},\,|Y_{j,t}|\ge s_{j,t}\big],
+\end{equation}
+và ước lượng của nó trên toàn mẫu là
+\begin{equation}\label{eq:lambda-hat}
+  \hat\Lambda_{jk}=\frac{\sum_{t\in\cK_{jk}}\ind\{|Y_{j,t}|\ge s_{j,t}\}\,g(U_{k,t})}{\sum_{t\in\cK_{jk}}\ind\{|Y_{j,t}|\ge s_{j,t}\}} .
+\end{equation}
+\end{dinhnghia}
+
+$\Lambda_{jk}$ trả lời câu hỏi: trong các phiên $j$ bị sốc, $k$ phản ứng mạnh đến đâu \emph{so với chính nó trong thời gian gần đây}? Giá trị $1$ nghĩa là $k$ luôn phản ứng trọn vẹn. Nếu $k$ không liên quan đến $j$, $U_{k,t}$ gần phân phối đều và hệ số xấp xỉ $1-\bar q/2$. Đồ án dùng $\ell=250$ phiên (khoảng một năm giao dịch), $\tau=5\%$ và $\bar q=0{,}8$, nên mốc ``không liên quan'' là $0{,}6$. Cách chọn các giá trị này được trình bày ở Mục~\ref{sec:thiet-lap}.
+
+Vì $g(u)=\frac1{\bar q}\int_0^{\bar q}\ind\{u>q\}\,dq$, $\Lambda$ là trung bình của các hệ số kiểu vượt ngưỡng trên mọi mức phản ứng từ $0$ đến $\bar q$.
+
+\subsection{Tính bất biến với biên độ}
+\begin{menhde}\label{prop:bat-bien}
+Dưới mô hình \eqref{eq:carry}, trên mọi quỹ đạo và với mọi $t\in\cK_{jk}$: $\{|Y_{j,t}|\ge s_{j,t}\}=\{|Z_{j,t}|\ge s_{j,t}\}$, và $g(U_{k,t})$ có cùng giá trị khi tính từ $|Y_k|$ hay từ $|Z_k|$ trên cùng các phiên.
+\end{menhde}
+\begin{proof}
+Phiên $t$ và mọi phiên trong cửa sổ đều không nhận phần dồn, nên ở đó $|Y|=\min(|Z|,c)$. Vì $s_{j,t}\le c_j$, $\min(|z|,c_j)\ge s_{j,t}$ khi và chỉ khi $|z|\ge s_{j,t}$. Đây là khẳng định thứ nhất.
+
+Hàm $x\mapsto\min(x,c_k)$ không giảm nên giữ thứ tự, và phân vị $\bar q$ của cửa sổ là $m_{k,t}<c_k$ nên như nhau trên hai bộ dữ liệu. Nếu $|Z_{k,t}|\le m_{k,t}$ thì $|Z_{k,t}|<c_k$; các phiên trong cửa sổ nhỏ hơn nó cũng nằm dưới $c_k$, nên $U_{k,t}$ không đổi. Nếu $|Z_{k,t}|>m_{k,t}$ thì $|Y_{k,t}|>m_{k,t}$; trên cả hai bộ dữ liệu có ít nhất $\bar q\ell$ phiên trong cửa sổ không vượt $m_{k,t}$, nên $U_{k,t}\ge\bar q$ và $g(U_{k,t})=1$.
+\end{proof}
+
+Mệnh đề~\ref{prop:bat-bien} không cần giả thiết xác suất nào. Nó cũng giải thích vì sao phải cắt hạng tại $\bar q<1$: mọi phiên chạm biên đều có $g=1$, nên việc không phân biệt được các cú sốc lớn hơn $c_k$ không ảnh hưởng đến kết quả. Lập luận tương tự áp dụng cho $\hat\Theta$. Kết quả này không mâu thuẫn với Định lý~\ref{thm:khong-dinh-danh}: $\Lambda$ là một đại lượng khác với $\Gamma$, đặt ở ngưỡng hữu hạn nên quan sát được.
+
+\subsection{Mô hình và giả thiết}
+\label{sec:gia-thiet}
+Mô hình cho lợi suất tiềm ẩn mở rộng \eqref{eq:scm} theo hai hướng: tham số thay đổi theo phiên, và phản ứng khi tăng có thể khác khi giảm. Với $\varphi_{ij,t}(x)=b^+_{ij,t}x$ khi $x\ge0$ và $b^-_{ij,t}x$ khi $x<0$,
+\begin{equation}\label{eq:mo-hinh}
+  \bar X_{j,t}=\sum_{i\in\Pa(j)}\varphi_{ij,t}(\bar X_{i,t})+\varepsilon_{j,t},\qquad
+  Z_{j,t}=\bar X_{j,t}+\mu_{j,t},\qquad \varepsilon_{j,t}=\sigma_{j,t}\,\xi_{j,t}.
+\end{equation}
+
+Ký hiệu $H^{\pm}_{kh,t}$ là giá trị của $\bar X_{k,t}$ khi chỉ có một cú sốc $\varepsilon_{h,t}=\pm1$ và mọi nhiễu khác bằng $0$; $\bar F_h(x)=\Prob(|\xi_h|\ge x)$; $\cG_t\supset\cF_{t-1}$ là thông tin gồm quá khứ và các tham số $(b^\pm_t,\sigma_t,\mu_t)$ của chính phiên $t$; $d_t>0$ là một thang đo biết trước phiên $t$. Các số $K,C_0\ge1$ và $\eta_0,\kappa>0$ là hằng số không phụ thuộc $t$.
+
+\begin{giathiet}\label{gt:chung}
+\begin{enumerate}[label=(N\arabic*),leftmargin=*,labelindent=0pt]
+  \item \emph{Cấu trúc.} Đồ thị cố định, không có chu trình; $|b^\pm_{ij,t}|\le K$ và $|H^\pm_{kh,t}|\ge\eta_0$ với mọi $h\in\An(k)$.
+  \item \emph{Cú sốc.} Khi biết $\cG_t$, các $\xi_{h,t}$ độc lập với nhau, có phân phối cố định và liên tục; $\sigma_{h,t}/d_t\in[1/K,K]$ và $|\mu_{h,t}|\le Kd_t$. Quan hệ giữa các $\sigma_{h,t}$ là tùy ý.
+  \item \emph{Đuôi.} Với $x$ đủ lớn: nếu $j$ có tổ tiên thì $\bar F_j(x/2)\le C_0\bar F_j(x)$ và $\bar F_h(x)\le C_0\bar F_j(x)$ với mọi $h\in\An(j)$; nếu $j$ là gốc thì chỉ cần $\bar F_j(x-1)\le C_0\bar F_j(x)$.
+  \item \emph{Ngưỡng.} Trên $\cK_{jk}$: $m_{k,t}\le Kd_t$, $m_{k,t}<c_k$, $s_{j,t}\ge S\,d_t$ với $S$ lớn, và $\Prob(g(U_{k,t})\le1-\kappa\mid\cG_t)\ge2\kappa$.
+  \item \emph{Dồn cú sốc.} Dữ liệu quan sát tuân theo \eqref{eq:carry}; đặc biệt, $V_{j,t-1}=0$ khi phiên $t-1$ của $j$ không chạm biên.
+\end{enumerate}
+\end{giathiet}
+
+Bảng~\ref{tab:noi-long} so sánh với giả thiết của EASE. Giả thiết (N3) nói rằng đuôi của một biến phải nặng ít nhất bằng đuôi của các tổ tiên; nếu không, hầu hết cú sốc của biến đó đến từ tổ tiên và hai chiều trở nên khó phân biệt. Riêng biến gốc được phép có đuôi mũ. Điều kiện cuối của (N4) nói rằng không có phiên nào mà $k$ chắc chắn biến động mạnh.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các giả thiết được nới lỏng so với EASE}\label{tab:noi-long}
+  \small\setstretch{1.1}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Giả thiết của EASE & Thay bằng & Vì sao chứng minh vẫn đúng \\ \midrule
+    Các phiên độc lập, cùng phân phối & Tham số đổi theo từng phiên & Ngưỡng chỉ dùng quá khứ, nên sai số là tổng của hiệu martingale \\ \addlinespace
+    Nhiễu độc lập, thang không đổi & Biến động phụ thuộc tùy ý giữa các biến & Mọi xác suất được tính có điều kiện theo biến động \\ \addlinespace
+    Các đuôi cùng chỉ số & Đuôi của biến nặng ít nhất bằng đuôi các tổ tiên & Chỉ cần cú sốc riêng đủ thường xuyên \\ \addlinespace
+    Hệ số không đổi theo dấu & $b^+$ và $b^-$ có thể khác nhau & Hàm vẫn thuần nhất dương và Lipschitz \\ \addlinespace
+    Quan sát được toàn bộ đuôi & Biên độ và dồn cú sốc & Mệnh đề~\ref{prop:bat-bien} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Hai giả thiết không nới được là đồ thị không có chu trình và không có biến ẩn cùng tác động lên nhiều biến. Vai trò của giả thiết thứ hai được kiểm tra ở Mục~\ref{sec:khong-nguyen-nhan}.
+
+\subsection{Tính chất nhận diện nhân quả}
+\begin{dinhly}[Hệ số cho biết quan hệ tổ tiên]\label{thm:nhan-dien}
+Dưới Giả thiết~\ref{gt:chung}, tồn tại $\gamma>0$ và hàm $\delta(S)\to0$ khi $S\to\infty$, chỉ phụ thuộc các hằng số và các $\bar F_h$, sao cho với mọi $S$ đủ lớn, $t\in\cK_{jk}$, $j\neq k$:
+\begin{enumerate}
+  \item nếu $j\in\An(k)$ thì $\Lambda_{jk,t}\ge1-\delta(S)$;
+  \item nếu $j\notin\An(k)$ thì $\Lambda_{jk,t}\le1-\gamma$.
+\end{enumerate}
+\end{dinhly}
+\begin{proof}
+Theo Mệnh đề~\ref{prop:bat-bien}, có thể thay $Y$ bằng $Z$. Chia mọi đại lượng cho $d_t$ nên coi $d_t=1$, và bỏ chỉ số $t$. Đặt $E=\{|Z_j|\ge s\}$ và viết $\Prob_\cG$ cho xác suất khi biết $\cG_t$. Vì $s$ biết trước phiên $t$, chỉ cần chứng minh các bất đẳng thức theo $\Prob_\cG$ rồi lấy kỳ vọng theo $\cF_{t-1}$.
+
+\emph{Chuẩn bị.} Mỗi $\varphi$ thỏa $\varphi(\lambda x)=\lambda\varphi(x)$ với $\lambda\ge0$ và $|\varphi(x)-\varphi(y)|\le K|x-y|$. Do đó $\bar X_k$ là hàm thuần nhất dương của nhiễu và $L$-Lipschitz theo $\sum_{h\in A_k}|\varepsilon_h|$, với $L\ge1$ chỉ phụ thuộc $K$ và $p$. So sánh với trường hợp chỉ có $\varepsilon_h$ khác $0$, ta được
+\begin{equation}\label{eq:mot-nguon}
+  \bar X_k=|\varepsilon_h|\,H_{kh}^{\sgn\varepsilon_h}+r_{kh},\qquad |r_{kh}|\le L\sum_{g\in A_k\setminus\{h\}}|\varepsilon_g|.
+\end{equation}
+
+\emph{Bước 1: chặn dưới $\Prob_\cG(E)$.} Đặt $R_j=Z_j-\varepsilon_j$. Biến này chỉ phụ thuộc $\cG$ và $\varepsilon_h$, $h\in\An(j)$. Vì $\sigma\le K$ và $|\mu|\le K$, có hằng số $r$ sao cho $\Prob_\cG(|R_j|>r)\le\min(\kappa,\frac12)$. Trên $\{|\varepsilon_j|\ge s+r,\ |R_j|\le r\}$ biến cố $E$ xảy ra, và $\varepsilon_j$ độc lập với $R_j$ khi biết $\cG$, nên
+\begin{equation}\label{eq:mau-so}
+  \Prob_\cG(E)\ge\tfrac12\,\Prob_\cG(|\varepsilon_j|\ge s+r).
+\end{equation}
+
+\emph{Bước 2: nguồn của cú sốc.} Nếu $E$ xảy ra thì $|\bar X_j|\ge s-K$, nên có $h\in A_j$ với $|\varepsilon_h|\ge s_1$, trong đó $s_1=(s-K)/(pL)$, hoặc $s_1=s-K$ nếu $j$ là gốc. Ta chứng minh có hằng số $C_1$ sao cho với $S$ đủ lớn
+\begin{equation}\label{eq:nguon}
+  \sum_{h\in A_j}\Prob_\cG(|\varepsilon_h|\ge s_1)\le C_1\,\Prob_\cG(|\varepsilon_j|\ge s+r).
+\end{equation}
+Nếu $j$ có tổ tiên: vì $\sigma\in[1/K,K]$, vế trái không quá $\sum_{h\in A_j}\bar F_h(s_1/K)\le pC_0\bar F_j(s_1/K)$ theo (N3), còn $\Prob_\cG(|\varepsilon_j|\ge s+r)\ge\bar F_j(K(s+r))$. Tỷ số hai đối số bị chặn khi $s$ lớn, nên áp dụng $\bar F_j(x/2)\le C_0\bar F_j(x)$ một số lần hữu hạn. Nếu $j$ là gốc: hai đối số là $(s-K)/\sigma_j$ và $(s+r)/\sigma_j$, cách nhau không quá $K(K+r)$, nên áp dụng $\bar F_j(x-1)\le C_0\bar F_j(x)$ một số lần hữu hạn.
+
+\emph{Phần 1: $j\in\An(k)$.} Khi đó $A_j\subset\An(k)$. Nếu $g(U_k)<1$ thì $|Z_k|\le m_k\le K$, nên $|\bar X_k|\le2K$. Trên $\{|\varepsilon_h|\ge s_1\}$ với $h\in A_j$, \eqref{eq:mot-nguon} và $|H^\pm_{kh}|\ge\eta_0$ buộc $L\sum_{g\in A_k\setminus\{h\}}|\varepsilon_g|\ge\eta_0s_1-2K$. Vế trái độc lập với $\varepsilon_h$ khi biết $\cG$, nên
+\[
+  \Prob_\cG(E,\,g(U_k)<1)\le\delta_1(S)\sum_{h\in A_j}\Prob_\cG(|\varepsilon_h|\ge s_1),
+\]
+với $\delta_1(S)$ là cận trên của xác suất $\Prob_\cG\big(L\sum_{g\neq h}|\varepsilon_g|\ge\eta_0s_1-2K\big)$. Vì $\sum_g|\varepsilon_g|\le K\sum_g|\xi_g|$ và các $\xi_g$ có phân phối cố định, $\delta_1(S)\to0$. Kết hợp \eqref{eq:nguon} và \eqref{eq:mau-so}, $\Prob_\cG(E,\,g(U_k)<1)\le2C_1\delta_1(S)\,\Prob_\cG(E)$. Vì $0\le g\le1$, ta có $1-\Lambda_{jk}\le\delta(S)$ với $\delta(S)=2C_1\delta_1(S)$.
+
+\emph{Phần 2: $j\notin\An(k)$.} Khi đó $Z_k$ chỉ phụ thuộc $\cG$ và $\varepsilon_h$, $h\in A_k$, mà $j\notin A_k$. Đặt $N=\{g(U_k)\le1-\kappa\}\cap\{|R_j|\le r\}$. Theo (N4), $\Prob_\cG(N)\ge2\kappa-\kappa=\kappa$, và $N$ độc lập với $\varepsilon_j$ khi biết $\cG$. Trên $N\cap\{|\varepsilon_j|\ge s+r\}$ biến cố $E$ xảy ra, nên theo \eqref{eq:nguon}
+\[
+  \E_\cG\big[(1-g(U_k))\ind_E\big]\ge\kappa\cdot\kappa\,\Prob_\cG(|\varepsilon_j|\ge s+r)
+  \ge\frac{\kappa^2}{C_1}\sum_{h\in A_j}\Prob_\cG(|\varepsilon_h|\ge s_1)\ge\frac{\kappa^2}{C_1}\,\Prob_\cG(E).
+\]
+Chọn $\gamma=\kappa^2/C_1$.
+\end{proof}
+
+Khi tham số không đổi và các đuôi biến thiên đều cùng chỉ số, có thể tính được giá trị giới hạn. Mệnh đề~\ref{prop:gioi-han} trong Phụ lục~\ref{app:chung-minh} cho
+\begin{equation}\label{eq:gioi-han}
+  \Lambda_{jk}\to1-\frac{\bar q}2(1-\omega_{jk}),\qquad
+  \omega_{jk}=\frac{\sum_{h\in A_j\cap A_k}a_h|H_{jh}\sigma_h|^\alpha}{\sum_{h\in A_j}a_h|H_{jh}\sigma_h|^\alpha},
+\end{equation}
+trong đó $a_h$ là hằng số tỷ lệ của đuôi nhiễu $\xi_h$. Đại lượng $\omega_{jk}$ là phần cú sốc của $j$ đến từ các nguồn cũng tác động lên $k$. Nó bằng $1$ khi và chỉ khi $j$ là tổ tiên của $k$.
+
+\subsection{Tính vững của ước lượng}
+\begin{dinhly}[Hội tụ không cần chuỗi dừng]\label{thm:hoi-tu}
+Đặt $D_t=\{t\in\cK_{jk},\ |Y_{j,t}|\ge s_{j,t}\}$, $\pi_t=\Prob(D_t\mid\cF_{t-1})$, $\Pi_n=\sum_{t\le n}\pi_t$ và $\bar\Lambda_{jk,n}=\Pi_n^{-1}\sum_{t\le n}\pi_t\Lambda_{jk,t}$. Trên biến cố $\{\Pi_n\to\infty\}$, $\hat\Lambda_{jk}-\bar\Lambda_{jk,n}\to0$ hầu chắc chắn. Nếu có dãy tất định $a(n)\to\infty$ với $\Pi_n\ge a(n)$ và $\E\Pi_n\le C\,a(n)$ thì sai số là $O_P(a(n)^{-1/2})$.
+\end{dinhly}
+\begin{proof}
+Tập $\cK_{jk}$ và mọi ngưỡng tại $t$ đều biết trước phiên $t$, nên $\E[\ind_{D_t}g(U_{k,t})\mid\cF_{t-1}]=\pi_t\Lambda_{jk,t}$. Vậy
+\[
+  M_n=\sum_{t\le n}\big(\ind_{D_t}g(U_{k,t})-\pi_t\Lambda_{jk,t}\big),\qquad M'_n=\sum_{t\le n}(\ind_{D_t}-\pi_t)
+\]
+là các martingale có bước nhảy không quá $1$ và tổng phương sai có điều kiện không quá $\Pi_n$. Luật số lớn cho martingale \cite{hall1980} cho $M_n/\Pi_n\to0$ và $M'_n/\Pi_n\to0$ hầu chắc chắn trên $\{\Pi_n\to\infty\}$. Do đó
+\[
+  \hat\Lambda_{jk}-\bar\Lambda_{jk,n}=\frac{\Pi_n\bar\Lambda_{jk,n}+M_n}{\Pi_n+M'_n}-\bar\Lambda_{jk,n}=\frac{M_n-\bar\Lambda_{jk,n}M'_n}{\Pi_n+M'_n}\to0 .
+\]
+Về tốc độ, $\E M_n^2$ và $\E M_n'^2$ không quá $\E\Pi_n\le C\,a(n)$, nên tử số là $O_P(a(n)^{1/2})$, còn mẫu số ít nhất là $a(n)(1+o_P(1))$.
+\end{proof}
+
+Như vậy $\hat\Lambda_{jk}$ hội tụ về trung bình theo thời gian của các $\Lambda_{jk,t}$. Theo Định lý~\ref{thm:nhan-dien}, trung bình này vẫn không nhỏ hơn $1-\delta(S)$ nếu $j$ là tổ tiên của $k$, và không lớn hơn $1-\gamma$ nếu không phải. Tham số thay đổi theo thời gian vì thế không làm mất dấu hiệu nhân quả.
+
+\section{Thuật toán đối chứng hai chiều}
+\label{sec:thuat-toan}
+
+\subsection{Thuật toán}
+EASE chấm điểm biến $i$ theo hệ số lớn nhất \emph{chỉ vào} $i$. Cách này dễ nhầm khi mẫu hữu hạn. Nếu gốc $i$ có một hậu duệ $j$ chịu ảnh hưởng mạnh thì $\Lambda_{ij}$ gần $1$, nhưng $\Lambda_{ji}$ cũng rất cao, và EASE có thể loại nhầm $i$. Khi nhìn cả hai chiều, ta thấy $\Lambda_{ij}>\Lambda_{ji}$, nên $\Lambda_{ji}$ chỉ là sự dội ngược từ kết quả về nguyên nhân.
+
+Thuật toán~\ref{alg:doi-chung} vì vậy chỉ chấp nhận hệ số $j\to k$ làm bằng chứng khi nó lớn hơn hệ số của chiều ngược lại. Tính ma trận $\hat\mLambda$ từ các điểm $g(U_{k,t})$ tốn $O(np^2)$ phép tính, và bước sắp xếp tốn thêm $O(p^3)$.
+
+\begin{algorithm}[htbp]
+  \caption{Đối chứng hai chiều}\label{alg:doi-chung}
+  \KwIn{Lợi suất $Y$, biên độ $c_1,\dots,c_p$, tham số $\ell,\tau,\bar q$}
+  \KwOut{Thứ tự nhân quả $\pi$}
+  Tính $s_{j,t}$, $m_{k,t}$, $g(U_{k,t})$ trên các phiên không nhận phần dồn\;
+  Tính $\hat\Lambda_{jk}$ theo \eqref{eq:lambda-hat} với mọi $j\ne k$\;
+  $E_{jk}\leftarrow\hat\Lambda_{jk}\,\ind\{\hat\Lambda_{jk}>\hat\Lambda_{kj}\}$ với mọi $j\neq k$\;
+  $R\leftarrow\{1,\dots,p\}$\;
+  \For{$s=1,\dots,p$}{
+    $\pi_s\leftarrow\argmin_{k\in R}\max_{j\in R\setminus\{k\}}E_{jk}$\;
+    $R\leftarrow R\setminus\{\pi_s\}$\;
+  }
+\end{algorithm}
+
+\subsection{Tính đúng đắn}
+\begin{bode}\label{lem:tach}
+Giả sử có $0\le b<a$ sao cho ma trận hệ số thỏa $\Lambda_{jk}\ge a$ khi $j\in\An(k)$ và $0\le\Lambda_{jk}\le b$ khi $j\notin\An(k)$, $j\neq k$. Khi đó cả EASE và Thuật toán~\ref{alg:doi-chung} áp dụng cho ma trận này đều trả về một thứ tự nhân quả.
+\end{bode}
+\begin{proof}
+Xét một bước với tập còn lại $R$. Vì đồ thị không có chu trình, $R$ có ít nhất một biến không có tổ tiên trong $R$. Điểm của biến như vậy không quá $b$ ở cả hai thuật toán, vì $E_{jk}\le\Lambda_{jk}$.
+
+Xét biến $k\in R$ có tổ tiên $j\in R$. Khi đó $k\notin\An(j)$, nên $\Lambda_{jk}\ge a>b\ge\Lambda_{kj}$. Vậy $E_{jk}=\Lambda_{jk}$ và điểm của $k$ ít nhất là $a$ ở cả hai thuật toán. Phép $\argmin$ do đó luôn chọn một biến không có tổ tiên trong $R$. Lặp lại qua $p$ bước, mỗi biến được chọn sau mọi tổ tiên của nó.
+\end{proof}
+
+\begin{dinhly}[Tính vững của thuật toán]\label{thm:thu-tu}
+Dưới Giả thiết~\ref{gt:chung} với $S$ đủ lớn để $\delta(S)<\gamma$, và $\Pi_n\to\infty$ hầu chắc chắn cho mọi cặp, xác suất Thuật toán~\ref{alg:doi-chung} trả về một thứ tự nhân quả tiến về $1$ khi $n\to\infty$, với biên độ giữ cố định.
+\end{dinhly}
+\begin{proof}
+Đặt $e=(\gamma-\delta(S))/3>0$. Theo Định lý~\ref{thm:nhan-dien} và~\ref{thm:hoi-tu}, với xác suất tiến về $1$, đồng thời cho mọi cặp: $\hat\Lambda_{jk}\ge a:=1-\delta(S)-e$ nếu $j\in\An(k)$, và $\hat\Lambda_{jk}\le b:=1-\gamma+e$ nếu $j\notin\An(k)$. Vì $a-b=e>0$, áp dụng Bổ đề~\ref{lem:tach}.
+\end{proof}
+
+Về lý thuyết, cả EASE lẫn đối chứng đều đúng khi các hệ số tách nhau rõ. Khác biệt nằm ở mẫu hữu hạn, được đánh giá bằng mô phỏng ở Mục~\ref{sec:mo-phong}.
+
+Định lý~\ref{thm:thu-tu} có một giới hạn cần nêu rõ. Điều kiện $\delta(S)<\gamma$ đòi cú sốc đủ lớn, trong khi ngưỡng cú sốc không thể vượt biên độ. Nếu biên độ quá hẹp so với biến động thường ngày, điều kiện này có thể không thỏa, và không kiểm tra được trực tiếp từ dữ liệu. Vì vậy Chương~\ref{chap:thuc-nghiem} dùng mô phỏng với tham số lấy từ HOSE để đánh giá phương pháp.
+
+\subsection{Chỉ số thị trường trong thứ tự nhân quả}
+VN-Index được tính từ giá của chính các cổ phiếu. Mệnh đề sau cho biết vì sao chỉ số vẫn có thể đứng đầu thứ tự.
+
+\begin{menhde}\label{prop:chi-so}
+Giả sử chỉ số là $M_t=\sum_iw_iY_{i,t}$ với $w_i\ge0$, và $m_{M,t}$ là ngưỡng phản ứng của nó. Nếu $w_ic_i<m_{M,t}$ thì
+\[
+  \{|M_t|\ge m_{M,t}\}\subset\Big\{\Big|\sum_{g\neq i}w_gY_{g,t}\Big|\ge m_{M,t}-w_ic_i\Big\}.
+\]
+Nói cách khác, cú sốc riêng của mã $i$, dù lớn đến đâu, không tự mình đẩy được chỉ số qua ngưỡng.
+\end{menhde}
+\begin{proof}
+Suy ra từ $|w_iY_{i,t}|\le w_ic_i$ và bất đẳng thức tam giác.
+\end{proof}
+Không có biên độ, một cú sốc đủ lớn của bất kỳ mã nào có $w_i>0$ cũng kéo chỉ số theo, và hệ số $\Lambda$ từ mã đến chỉ số sẽ cao. Có biên độ, chỉ những mã có tỷ trọng lớn mới làm được điều đó. Vì vậy \emph{chỉ số có thể trông như gốc dù nó được tính từ các mã}. Dự đoán này được kiểm tra trên dữ liệu thật ở Mục~\ref{sec:ket-qua}.

@@ -5,6 +5,7 @@ Mỗi hàm nhận mảng ``(n, p)`` hoặc ``FiveSeries`` và trả về số đ
 from __future__ import annotations
 
 import warnings
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 import numpy as np
@@ -15,12 +16,13 @@ from scipy.signal import lfilter
 from .diagnostics import block_bootstrap, ljung_box
 from .exceedance import exceedance_coefficients
 from .five_dim import FiveSeries
-from .market_factor import market_beta
+from .market_factor import beta_within_band, market_beta
 
 
 def interval(statistic: Callable[[np.ndarray], np.ndarray], indices: np.ndarray, level: float = 0.95) -> np.ndarray:
     """Khoảng phân vị bootstrap của ``statistic(hàng)``; trả về mảng ``(2, ...)``."""
-    draws = np.stack([statistic(rows) for rows in indices])
+    with ThreadPoolExecutor(4) as pool:
+        draws = np.stack(list(pool.map(statistic, indices)))
     return np.nanquantile(draws, [(1 - level) / 2, (1 + level) / 2], axis=0)
 
 
@@ -189,19 +191,25 @@ def holm(p: np.ndarray) -> np.ndarray:
 
 # ---------------------------------------------------------------- G1: tuyến tính
 
-def slopes(data: FiveSeries, indices: np.ndarray, tail: float = 0.05) -> pd.DataFrame:
-    """Độ nhạy của từng mã với thị trường, ước lượng riêng trên các nhóm phiên. Nếu quan hệ tuyến tính thì chúng bằng nhau."""
+def slopes(data: FiveSeries, indices: np.ndarray, tail: float = 0.05, *, within_band: bool = False) -> pd.DataFrame:
+    """Độ nhạy của từng mã với thị trường, ước lượng riêng trên các nhóm phiên. Nếu quan hệ tuyến tính thì chúng bằng nhau.
+
+    ``within_band`` bỏ các phiên mà riêng phần thị trường đã đẩy mã tới biên; nếu giữ chúng, biên độ kéo độ nhạy
+    ngày sốc về 0. Notebook 10 dùng mã hiếm khi chạm biên nên để mặc định.
+    """
+    limits = data.limits[:-1]
+    fit = (lambda y, x, use: beta_within_band(y, x, use, limits)) if within_band else market_beta
     stocks, m = data.y[:, :-1], data.y[:, -1]
     usable, size = data.fresh[:, :-1], np.abs(m)
     calm, shock = size <= np.quantile(size, 0.5), size >= np.quantile(size, 1 - tail)
     groups = {"ngày thường": calm, "ngày thị trường sốc": shock, "sốc tăng": shock & (m > 0), "sốc giảm": shock & (m < 0)}
     rows = {}
     for name, days in groups.items():
-        estimate = lambda r, days=days: market_beta(stocks[r], m[r], usable[r] & days[r, None])
+        estimate = lambda r, days=days: fit(stocks[r], m[r], usable[r] & days[r, None])
         value, (low, high) = estimate(np.arange(len(m))), interval(estimate, indices)
         for j, symbol in enumerate(data.names[:-1]):
             rows[symbol, name] = {"b": value[j], "cận dưới": low[j], "cận trên": high[j]}
-    change = lambda r: (market_beta(stocks[r], m[r], usable[r] & shock[r, None]) - market_beta(stocks[r], m[r], usable[r] & calm[r, None]))
+    change = lambda r: (fit(stocks[r], m[r], usable[r] & shock[r, None]) - fit(stocks[r], m[r], usable[r] & calm[r, None]))
     value, (low, high) = change(np.arange(len(m))), interval(change, indices)
     for j, symbol in enumerate(data.names[:-1]):
         rows[symbol, "sốc trừ thường"] = {"b": value[j], "cận dưới": low[j], "cận trên": high[j]}

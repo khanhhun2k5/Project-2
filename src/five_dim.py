@@ -32,6 +32,7 @@ class FiveSeries:
     y: np.ndarray       # như ``raw`` nhưng phiên trần/sàn đưa về đúng biên độ
     limits: np.ndarray  # biên độ từng biến; vô cùng với nhân tố thị trường
     fresh: np.ndarray   # phiên trước của biến đó không chạm biên
+    follows: np.ndarray | None = None  # hàng liền trên là phiên giao dịch liền trước; None = luôn đúng
 
     @property
     def market(self) -> int:
@@ -46,7 +47,8 @@ def five_series(raw: pd.DataFrame, censored: pd.DataFrame, market: pd.Series, st
     y = np.column_stack([censored[stocks].to_numpy(), m.fillna(0.0)])
     fresh = fresh_days(np.abs(y) >= limits * (1 - 1e-9))
     full = np.column_stack([raw[stocks].to_numpy(), m.fillna(0.0)])
-    return FiveSeries((*stocks, name), raw.index[known], full[known], y[known], limits, fresh[known])
+    return FiveSeries((*stocks, name), raw.index[known], full[known], y[known], limits, fresh[known],
+                      np.r_[False, known[:-1]][known])
 
 
 def screen(profile: pd.DataFrame, max_hit: float = 0.02, count: int = 4) -> list[str]:

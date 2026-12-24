@@ -1,0 +1,113 @@
+% !TeX root = ../main.tex
+\chapter{Cơ sở lý thuyết}
+\label{chap:ly-thuyet}
+Chương này trình bày các khái niệm và kết quả đã có làm nền cho đồ án. Mục~\ref{sec:chuan-bi} nêu mô hình nhân quả cấu trúc, đuôi biến thiên đều, hệ số đuôi nhân quả và thuật toán EASE. Mục~\ref{sec:tong-quan} điểm qua các nghiên cứu liên quan và khoảng trống mà đồ án hướng tới.
+
+\section{Kiến thức chuẩn bị}
+\label{sec:chuan-bi}
+
+\subsection{Mô hình nhân quả cấu trúc tuyến tính}
+Xét $p$ biến ngẫu nhiên $X_1,\dots,X_p$ là các đỉnh của một đồ thị có hướng không chu trình (DAG). Cạnh $i\to j$ nghĩa là $X_i$ tác động trực tiếp lên $X_j$; khi đó $i$ là \emph{cha} của $j$.
+
+\begin{dinhnghia}[Mô hình nhân quả cấu trúc tuyến tính]\label{def:scm}
+Mô hình nhân quả cấu trúc (SCM) tuyến tính \cite{pearl2009} là hệ
+\begin{equation}\label{eq:scm}
+  X_j=\sum_{i\in\Pa(j)}b_{ij}X_i+\varepsilon_j,\qquad j=1,\dots,p,
+\end{equation}
+trong đó $\Pa(j)$ là tập cha của $j$, $b_{ij}\neq0$ là hệ số tác động của $X_i$ lên $X_j$, và các nhiễu $\varepsilon_1,\dots,\varepsilon_p$ độc lập với nhau.
+\end{dinhnghia}
+
+Đặt $\mB=(b_{ij})$. Vì đồ thị không có chu trình, $\mI-\mB\T$ khả nghịch và
+\begin{equation}\label{eq:H}
+  \mX=\mH\mvarepsilon,\qquad \mH=(\mI-\mB\T)^{-1}.
+\end{equation}
+Phần tử $H_{jh}$ là tổng trọng số của mọi đường đi từ $h$ đến $j$, với $H_{jj}=1$. Nó cho biết $X_j$ thay đổi bao nhiêu khi nhiễu $\varepsilon_h$ tăng một đơn vị.
+
+Biến $i$ là \emph{tổ tiên} của $j$ nếu có đường đi có hướng từ $i$ đến $j$. Ký hiệu $\An(j)$ là tập tổ tiên của $j$, \emph{không} gồm $j$, và $A_j=\An(j)\cup\{j\}$. Biến không có tổ tiên gọi là \emph{gốc}.
+
+\begin{dinhnghia}[Thứ tự nhân quả]\label{def:order}
+Một hoán vị của các biến là thứ tự nhân quả nếu mỗi biến đứng sau mọi tổ tiên của nó.
+\end{dinhnghia}
+Một đồ thị có thể có nhiều thứ tự nhân quả, và một thứ tự không xác định duy nhất đồ thị. Thứ tự chỉ loại trừ: biến đứng sau không thể là nguyên nhân của biến đứng trước.
+
+\subsection{Đuôi nặng và nguyên lý một cú sốc lớn}
+\begin{dinhnghia}[Đuôi biến thiên đều]\label{def:rv}
+Hàm $\bar G$ biến thiên đều với chỉ số $-\alpha$, $\alpha>0$, nếu $\bar G(tx)/\bar G(x)\to t^{-\alpha}$ khi $x\to\infty$, với mọi $t>0$ \cite{resnick2007}. Biến ngẫu nhiên $\varepsilon$ có đuôi biến thiên đều nếu $\Prob(|\varepsilon|>x)$ là hàm như vậy.
+\end{dinhnghia}
+Chỉ số $\alpha$ càng nhỏ thì đuôi càng nặng. Phân phối Student-$t$ với $\nu$ bậc tự do có $\alpha=\nu$; phân phối chuẩn không thuộc lớp này.
+
+Tính chất quan trọng nhất của đuôi nặng là \emph{nguyên lý một cú sốc lớn}. Nếu $\varepsilon_1,\dots,\varepsilon_p$ độc lập, cùng chỉ số đuôi, thì khi tổng $\sum_hH_{jh}\varepsilon_h$ rất lớn, gần như chắc chắn chỉ có \emph{một} số hạng lớn, các số hạng còn lại ở mức bình thường. Do đó mỗi giá trị cực trị của $X_j$ giống như một thí nghiệm tự nhiên: một nguồn duy nhất bị tác động mạnh, và ta quan sát những biến nào phản ứng.
+
+\subsection{Hệ số đuôi nhân quả}
+Gọi $F_j$ là hàm phân phối của $X_j$.
+
+\begin{dinhnghia}[Hệ số đuôi nhân quả \cite{gnecco2021}]\label{def:ctc}
+Với $j\neq k$ và $\varsigma(x)=|2x-1|$, hệ số một phía và hai phía là
+\begin{align}
+  \Gamma_{jk}&=\lim_{u\to1^-}\E\big[F_k(X_k)\mid F_j(X_j)>u\big],\label{eq:gamma}\\
+  \Psi_{jk}&=\lim_{u\to1^-}\E\big[\varsigma(F_k(X_k))\mid \varsigma(F_j(X_j))>u\big].\label{eq:psi}
+\end{align}
+\end{dinhnghia}
+Hệ số một phía chỉ xét cú sốc tăng; hệ số hai phía xét cả tăng lẫn giảm và cho phép $b_{ij}$ âm. Trong cả hai trường hợp, hệ số bằng $1$ nghĩa là $X_k$ chắc chắn cực trị khi $X_j$ cực trị, còn $\frac12$ là giá trị khi hai biến độc lập.
+
+\begin{dinhly}[Gnecco và cộng sự \cite{gnecco2021}]\label{thm:gnecco}
+Xét SCM tuyến tính có nhiễu độc lập, đuôi biến thiên đều cùng chỉ số, và $H_{kj}\ne0$ khi $j$ là tổ tiên của $k$. Khi đó $\Psi_{jk}=1$ và $\Psi_{kj}<1$ khi và chỉ khi $X_j$ là tổ tiên của $X_k$.
+\end{dinhly}
+
+Trực giác của Định lý~\ref{thm:gnecco} như sau. Nếu $j$ là tổ tiên của $k$, mọi nguồn gây sốc cho $j$ cũng tác động lên $k$, nên $k$ luôn phản ứng. Ngược lại, $k$ có thể bị sốc bởi nhiễu riêng $\varepsilon_k$, và khi đó $j$ không phản ứng. Sự bất đối xứng này cho biết chiều nhân quả.
+
+Với mẫu $n$ quan sát, ước lượng của $\Gamma_{jk}$ dùng $k_n$ quan sát lớn nhất của $X_j$:
+\begin{equation}\label{eq:gamma-hat}
+  \hat\Gamma_{jk}=\frac1{k_n}\sum_{i=1}^n\hat F_k(X_{ik})\,\ind\{X_{ij}>X_{(n-k_n),j}\},
+\end{equation}
+trong đó $\hat F_k$ là hàm phân phối thực nghiệm và $X_{(r),j}$ là giá trị nhỏ thứ $r$ của $X_j$. Ước lượng này vững khi $k_n\to\infty$, $k_n/n\to0$ và các hàm mật độ thỏa điều kiện von Mises \cite{gnecco2021}. Ước lượng $\hat\Psi_{jk}$ áp dụng cách làm tương tự cho hai đuôi.
+
+\subsection{Thuật toán EASE}
+EASE (extremal ancestral search) \cite{gnecco2021} nhận ma trận hệ số và lần lượt chọn ra gốc của tập biến còn lại, như trong Thuật toán~\ref{alg:ease}. Theo Định lý~\ref{thm:gnecco}, một biến có điểm $\max_j\Psi_{ji}<1$ khi và chỉ khi nó không có tổ tiên trong tập đang xét. Vì vậy biến có điểm nhỏ nhất phải là gốc.
+
+\begin{algorithm}[htbp]
+  \caption{EASE \cite{gnecco2021}}\label{alg:ease}
+  \KwIn{Ma trận hệ số $\mPsi\in\R^{p\times p}$}
+  \KwOut{Thứ tự nhân quả $\pi$}
+  $R\leftarrow\{1,\dots,p\}$\;
+  \For{$s=1,\dots,p$}{
+    Tính điểm $M_i=\max_{j\in R\setminus\{i\}}\Psi_{ji}$ với mọi $i\in R$\;
+    $\pi_s\leftarrow\argmin_{i\in R}M_i$\;
+    $R\leftarrow R\setminus\{\pi_s\}$\;
+  }
+\end{algorithm}
+
+Để đúng, EASE cần hai điều: hệ số của cặp tổ tiên -- hậu duệ gần $1$, và ước lượng của nó hội tụ về đúng giá trị. Chương~\ref{chap:phuong-phap} chỉ ra rằng biên độ giá có thể phá vỡ cả hai.
+
+\section{Tổng quan nghiên cứu liên quan}
+\label{sec:tong-quan}
+
+\subsection{Các hướng nghiên cứu}
+\textbf{Nhân quả dựa vào giá trị cực trị.} Sau công trình của Gnecco và cộng sự \cite{gnecco2021}, một số nghiên cứu đã mở rộng hệ số đuôi nhân quả. Pasche và cộng sự \cite{pasche2023} khử ảnh hưởng của một biến gây nhiễu đã biết, với ứng dụng cho lưu lượng sông. Leimenstoll và Schienle \cite{leimenstoll2026} cho phép các biến có chỉ số đuôi khác nhau và xây dựng kiểm định cho chiều nhân quả. Routh \cite{routh2026} đề xuất ước lượng tỷ số cực tiểu cho lớp mô hình thuần nhất, rộng hơn mô hình tuyến tính.
+
+\textbf{Nhân quả dựa vào tính phi chuẩn.} Họ phương pháp LiNGAM khai thác toàn bộ phân phối thay vì chỉ phần đuôi. Nếu nhiễu độc lập và không có phân phối chuẩn, chiều nhân quả của SCM tuyến tính là xác định được: phần dư của hồi quy đúng chiều độc lập với biến giải thích, còn phần dư của hồi quy ngược chiều thì không. DirectLiNGAM \cite{shimizu2011} dùng tính chất này để lần lượt tìm từng gốc. VAR-LiNGAM \cite{hyvarinen2010} kết hợp thêm mô hình tự hồi quy vectơ để loại ảnh hưởng của các phiên trước.
+
+\textbf{Biên độ giá.} Nghiên cứu về cơ chế này chủ yếu xét tác động lên chất lượng thị trường. Với dữ liệu Sở Giao dịch Chứng khoán Tokyo, Kim và Rhee \cite{kim1997} tìm thấy bằng chứng rằng biên độ làm chậm quá trình hình thành giá và lan truyền biến động sang các phiên sau. Kết quả này phù hợp với cách đồ án mô hình hóa phần cú sốc bị dồn ở Mục~\ref{sec:bai-toan}.
+
+\subsection{Khoảng trống nghiên cứu}
+Bảng~\ref{tab:khoang-trong} so sánh giả thiết của các phương pháp. Đồ án tập trung vào ba điểm ở các dòng cuối: biên độ, tham số đổi theo thời gian, và cú sốc có biến động phụ thuộc nhau.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Giả thiết của các phương pháp tìm thứ tự nhân quả}\label{tab:khoang-trong}
+  \small\setstretch{1.1}
+  \begin{tabularx}{\textwidth}{@{}Xccc@{}}
+    \toprule
+    & EASE \cite{gnecco2021} & LiNGAM \cite{shimizu2011} & Đồ án ($\Lambda$) \\ \midrule
+    Thông tin sử dụng & đuôi & toàn phân phối & đuôi, trong biên độ \\
+    Quan hệ tuyến tính & có & có & theo từng chiều \\
+    Các biến cùng chỉ số đuôi & có & không cần & chỉ cần một phía \\
+    Tính đến biên độ giá & không & không & có \\
+    Tham số đổi theo thời gian & không & không & có \\
+    Biến động phụ thuộc giữa các biến & không & không & có \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Các phương pháp dựa vào đuôi nêu trên đều giả thiết quan sát được giá trị cực trị thật. Trong các tài liệu đã khảo sát, chưa có công trình nào xét trường hợp dữ liệu bị chặn bởi biên độ và phần vượt được dồn sang quan sát kế tiếp. Các phương pháp LiNGAM không dựa riêng vào đuôi, nhưng phép chặn làm quan hệ giữa các biến không còn tuyến tính, nên giả thiết của chúng cũng bị vi phạm.
+

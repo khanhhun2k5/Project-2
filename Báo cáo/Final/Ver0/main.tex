@@ -1,0 +1,47 @@
+% !TeX TXS-program:compile = latexmk -xelatex main.tex
+% !TeX TXS-program:bibliography = latexmk -xelatex main.tex
+% Hai dòng trên để TeXstudio biên dịch bằng latexmk, tệp phụ gom vào build/. Đừng thêm dòng "!TeX program".
+% Biên dịch: latexmk -xelatex main.tex   (hướng dẫn: README.md)
+\RequirePackage{fix-cm}
+\documentclass[a4paper,oneside]{report}
+\makeatletter\def\input@path{{dinh-dang/}}\makeatother
+\usepackage{doan2}
+
+\input{thong-tin}       % tên đề tài, lớp, tháng nộp... sửa trong thong-tin.tex
+
+% ==================== TÙY CHỌN ====================
+\hienhuongdanfalse     % \hienhuongdantrue: hiện mọi đoạn hướng dẫn in nghiêng
+
+% Toán tử riêng của đồ án
+\DeclareMathOperator{\An}{An}        % tập tổ tiên, không gồm chính nó
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\allowdisplaybreaks
+
+\addbibresource{phan-cuoi/tham-khao.bib}
+
+\begin{document}
+
+\input{phan-dau/bia}         % bìa (có khung) và bìa lót (có chữ ký)
+\input{phan-dau/nhan-xet}    % trang 1: nhận xét của giảng viên hướng dẫn
+%\input{phan-dau/tom-tat}    % không bắt buộc theo quy định của Khoa; bỏ dấu % để dùng
+
+\mucluc
+\input{phan-dau/danh-muc}    % ký hiệu, chữ viết tắt, bảng, hình vẽ
+
+\input{noi-dung/mo-dau}
+\input{noi-dung/chuong-1}
+\input{noi-dung/chuong-2}
+\input{noi-dung/chuong-3}
+\input{noi-dung/ket-luan}
+
+\tailieuthamkhao
+
+\appendix
+\input{phan-cuoi/phu-luc}
+
+\end{document}

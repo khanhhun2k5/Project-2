@@ -1,0 +1,27 @@
+% !TeX root = ../main.tex
+\chuongkhongso{Kết luận}
+Đồ án nghiên cứu việc tìm thứ tự nhân quả giữa các chuỗi lợi suất khi giá bị giới hạn bởi biên độ. Ba câu hỏi đặt ra ở phần Mở đầu được trả lời như sau.
+
+\textbf{Biên độ ảnh hưởng thế nào đến EASE?} Dấu hiệu nhân quả ``hệ số bằng $1$'' biến mất, và ước lượng gốc sụp đổ về $0$. Khi phần cú sốc vượt biên bị dồn sang phiên sau, EASE có thể hội tụ về thứ tự ngược. Không ước lượng nào khôi phục được hệ số gốc nếu không có thêm giả thiết về phần đuôi bị che.
+
+\textbf{Có thể xây dựng hệ số thay thế không?} Có. Trên các phiên không nhận phần dồn, hệ số đuôi cục bộ $\Lambda$ không thay đổi khi dữ liệu bị chặn, chừng nào ngưỡng phản ứng còn nằm trong biên độ. Dưới Giả thiết~\ref{gt:chung} và khi cú sốc đủ lớn so với biến động thường ngày, thuật toán đối chứng hai chiều dùng $\Lambda$ cho thứ tự đúng khi mẫu lớn. Kết quả này không cần chuỗi dừng, không cần các biến có cùng chỉ số đuôi, và cho phép biến động phụ thuộc nhau. Trên mô phỏng, nó tìm đúng gốc ít nhất $99\%$ số lần ở cả chín kịch bản.
+
+\textbf{VN-Index có phải là gốc không?} Bốn trong năm phương pháp đặt VN-Index ở gốc của BVH, PVD, GMD và KBC; với $\Lambda$, kết quả lặp lại ở $60\%$ số mẫu bootstrap. Tuy nhiên mô phỏng đối chứng cho thấy một chỉ số được tính từ các cổ phiếu cũng được gọi là gốc. Kết quả này vì vậy chỉ nói rằng VN-Index đại diện cho nguồn sốc chung, không chứng minh nó gây ra biến động của cổ phiếu.
+
+\section*{Kết quả của đồ án}
+Các kết quả sau là của đồ án:
+\begin{itemize}
+  \item phân tích EASE dưới biên độ giá, gồm Mệnh đề~\ref{prop:nho-hon-1}, Mệnh đề~\ref{prop:sup-do}, Định lý~\ref{thm:khong-dinh-danh}, Định lý~\ref{thm:dao-chieu} và phản ví dụ đi kèm;
+  \item hệ số $\Theta$ và $\Lambda$ cùng các tính chất bất biến, nhận diện và hội tụ (Mệnh đề~\ref{prop:bat-bien}, Định lý~\ref{thm:nhan-dien} và~\ref{thm:hoi-tu});
+  \item thuật toán đối chứng hai chiều và tính vững của nó (Định lý~\ref{thm:thu-tu});
+  \item thực nghiệm trên HOSE và mô phỏng, gồm phép thử với chỉ số không phải nguyên nhân.
+\end{itemize}
+Mô hình nhân quả cấu trúc, hệ số $\Gamma$, $\Psi$, thuật toán EASE và các phương pháp LiNGAM là kết quả của các tác giả đã trích dẫn.
+
+\section*{Hướng nghiên cứu tiếp theo}
+\begin{itemize}
+  \item Dùng dữ liệu trong ngày để xác định biến nào phản ứng trước, từ đó tách tác động một chiều khỏi phản hồi qua lại.
+  \item Thay VN-Index bằng chỉ số không chứa mã đang xét, để loại phần liên hệ cơ học giữa chỉ số và cổ phiếu.
+  \item Tìm cách phát hiện biến ẩn trong điều kiện có biên độ, vì đây là giả thiết quan trọng nhất chưa nới được.
+  \item Kiểm định lại kết quả trên bộ cổ phiếu và giai đoạn chọn trước khi xem dữ liệu.
+\end{itemize}

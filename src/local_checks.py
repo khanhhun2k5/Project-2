@@ -12,16 +12,16 @@ from .assumptions import interval
 from .five_dim import FiveSeries, psi_draws
 from .local_study import scores_of, tighter_band
 from .local_tail import LocalScores, local_coefficients, local_scores
-from .market_factor import market_beta
+from .market_factor import beta_within_band
 
 
 # ---------------------------------------------------------------- N1: tuyến tính theo từng chiều
 
 def sign_gap(data: FiveSeries, indices: np.ndarray, tail: float = 0.05) -> pd.DataFrame:
-    """Độ nhạy khi thị trường sốc giảm trừ độ nhạy khi sốc tăng, kèm khoảng bootstrap 95%."""
+    """Độ nhạy khi thị trường sốc giảm trừ độ nhạy khi sốc tăng, kèm khoảng bootstrap 95%; bỏ phiên có |bM| vượt biên."""
     stocks, m = data.y[:, :-1], data.y[:, -1]
     shock = np.abs(m) >= np.quantile(np.abs(m), 1 - tail)
-    side = lambda r, days: market_beta(stocks[r], m[r], data.fresh[r][:, :-1] & days[r, None])
+    side = lambda r, days: beta_within_band(stocks[r], m[r], data.fresh[r][:, :-1] & days[r, None], data.limits[:-1])
     gap = lambda r: side(r, shock & (m < 0)) - side(r, shock & (m > 0))
     low, high = interval(gap, indices)
     return pd.DataFrame({"giảm trừ tăng": gap(np.arange(len(m))), "cận dưới": low, "cận trên": high}, index=data.names[:-1])
@@ -100,10 +100,10 @@ def band_experiment(data: FiveSeries, limits: np.ndarray) -> pd.DataFrame:
     """Chặn dữ liệu thật ở biên hẹp dần. Hai cách đo độ lệch, lấy lớn nhất trên các cặp:
 
     * ``lệch Λ``: so với Λ tính trên dữ liệu *không bị chặn thêm*, cùng ngưỡng cú sốc và cùng các phiên;
-    * ``lệch Ψ``: so với Ψ trên dữ liệu không bị chặn thêm.
+    * ``lệch Ψ``: so với Ψ ở đúng biên độ thật.
     """
     full, everything = scores_of(data), np.arange(len(data.y))
-    psi = psi_draws(data, everything)
+    psi = psi_draws(tighter_band(data, np.inf), everything)  # chặn đúng ở biên độ thật, để mốc và các mức hẹp xử lý như nhau
     rows = {}
     for limit in limits:
         narrow = tighter_band(data, limit)

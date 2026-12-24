@@ -41,6 +41,18 @@ def market_beta(y: np.ndarray, market: np.ndarray, usable: np.ndarray) -> np.nda
     return np.take_along_axis(ratio, np.take_along_axis(order, middle[None], axis=0), axis=0)[0]
 
 
+def beta_within_band(y: np.ndarray, market: np.ndarray, usable: np.ndarray, limits: np.ndarray, room: float = 0.95, steps: int = 4) -> np.ndarray:
+    """b̂ chỉ từ các phiên có |bM| ≤ room·c.
+
+    Khi |bM| < c, phép chặn không làm Y đổi phía so với bM, nên trung vị có trọng số không bị kéo về 0. Phiên
+    được chọn theo M, không theo phần riêng của mã. b chưa biết nên lặp: b̂ ban đầu bị kéo về 0 giữ quá nhiều phiên.
+    """
+    beta = market_beta(y, market, usable)
+    for _ in range(steps):
+        beta = market_beta(y, market, usable & (np.abs(market[:, None] * beta) <= room * limits))
+    return beta
+
+
 def remove_market(
     y: np.ndarray, market: np.ndarray, limit: float | np.ndarray, *,
     fresh: np.ndarray | None = None, room: float = ROOM,

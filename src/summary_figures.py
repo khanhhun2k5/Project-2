@@ -134,7 +134,8 @@ def slopes_by_group(table: pd.DataFrame, title: str) -> plt.Figure:
         ax.scatter(x, part["b"], color=color, s=80, edgecolors="white", zorder=3, label=group)
     ax.set_xticks(range(len(names)), names)
     ax.tick_params(axis="x", length=0)
-    ax.set_ylim(0, 1.05 * table["cận trên"].max())
+    ax.set_ylim(min(0, 1.05 * table["cận dưới"].min()), 1.05 * table["cận trên"].max())
+    ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.yaxis.set_major_formatter(_decimal(1))
     ax.set_ylabel("Độ nhạy với VN-Index (vạch: KTC 95%)")
     ax.legend(loc="lower left", ncols=3)
@@ -223,6 +224,8 @@ def two_way(table: pd.DataFrame, floor: float, title: str) -> plt.Figure:
 
 def method_curves(table: pd.DataFrame, xlabel: str, ylabel: str, title: str, *, sizes: bool = False) -> plt.Figure:
     """Mỗi cột một phương pháp, chỉ mục là trục ngang."""
+    if table.shape[1] > len(METHOD_COLORS):
+        raise ValueError(f"Chỉ vẽ được tối đa {len(METHOD_COLORS)} phương pháp")
     fig, ax = plt.subplots(figsize=(11, 5.4), layout="constrained")
     ends = {}
     for (method, line), color, marker in zip(table.items(), METHOD_COLORS, METHOD_MARKERS):

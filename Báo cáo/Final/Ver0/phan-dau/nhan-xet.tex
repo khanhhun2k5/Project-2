@@ -1,0 +1,24 @@
+% !TeX root = ../main.tex
+% Trang 1 (mục 2.2 và PL3 của quy định). Giảng viên điền; sinh viên không tự viết.
+% \dongke{n}: n dòng chấm để giảng viên ghi. Tổng số dòng phải vừa một trang.
+\newcommand{\dongke}[1]{{\count255=#1\relax
+  \loop\ifnum\count255>0 \noindent\null\dotfill\null\par\advance\count255 by -1 \repeat}}
+\clearpage
+\pdfbookmark[0]{Nhận xét của giảng viên hướng dẫn}{nhanxet}
+\begin{center}
+  \fontsize{14bp}{20bp}\selectfont\bfseries NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN
+\end{center}
+\noindent\textbf{1. Mục đích và nội dung của đồ án:}\par
+\dongke{6}
+\noindent\textbf{2. Kết quả đạt được:}\par
+\dongke{6}
+\noindent\textbf{3. Ý thức làm việc của sinh viên:}\par
+\dongke{4}
+\vfill
+\hfill\begin{minipage}{8.5cm}\centering
+  Hà Nội, ngày \makebox[1cm]{\dotfill} tháng \makebox[1cm]{\dotfill} năm \makebox[1.4cm]{\dotfill}\par
+  \textbf{Giảng viên hướng dẫn}\par
+  \textit{(Ký và ghi rõ họ tên)}\par
+  \vspace{2.3cm}
+\end{minipage}
+\clearpage

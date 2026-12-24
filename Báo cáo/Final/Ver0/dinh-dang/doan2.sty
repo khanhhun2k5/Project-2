@@ -1,0 +1,211 @@
+% Định dạng Đồ án II - Khoa Toán - Tin, Đại học Bách khoa Hà Nội.
+% Căn cứ: MI.QĐ10.2 (viết tắt QĐ bên dưới). Chỉ sửa tệp này khi cần đổi định dạng.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{doan2}[2026/12/22 Dinh dang Do an II]
+
+\RequirePackage{iftex}
+\RequireXeTeX
+
+% ---------- Trang và phông chữ (QĐ 2.1) ----------
+\RequirePackage[a4paper,top=3.5cm,bottom=3cm,left=3.5cm,right=2cm,footskip=1.25cm]{geometry}
+\RequirePackage[fontsize=13bp]{fontsize}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[no-math]{fontspec}              % no-math: công thức giữ phông mặc định
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\PackageWarningNoLine{doan2}{Khong tim thay Times New Roman, tam dung TeX Gyre Termes.
+     Can cai Times New Roman truoc khi nop}%
+   \setmainfont{TeX Gyre Termes}}
+\RequirePackage[vietnamese]{babel}
+\RequirePackage{setspace}
+% "1,5 lines" của Word = 1,5 x chiều cao dòng Times New Roman (1,149 x cỡ chữ),
+% còn LaTeX lấy 1,2 x cỡ chữ làm gốc: 1,5 x 1,149 / 1,2 = 1,436
+\setstretch{1.436}
+\RequirePackage{indentfirst}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\hyphenpenalty=10000                            % tiếng Việt không ngắt từ bằng dấu nối
+\pagestyle{plain}                               % số trang ở giữa, cuối trang
+
+% ---------- Hình, bảng, thuật toán (QĐ PL4, mục 4) ----------
+\RequirePackage{graphicx}
+\graphicspath{{hinh/}{../hinh/}}
+\RequirePackage{array,booktabs,longtable,tabularx,multirow}
+\RequirePackage{rotating}                       % sidewaystable: đầu bảng ở lề trái
+\RequirePackage[font={stretch=1.1},labelfont=bf,labelsep=period]{caption}
+\captionsetup[table]{position=top,skip=6pt}     % tên bảng ở trên
+\captionsetup[figure]{position=bottom,skip=8pt} % tên hình ở dưới
+\RequirePackage{subcaption}
+\RequirePackage[ruled,vlined,linesnumbered,algochapter]{algorithm2e}
+\SetAlgorithmName{Thuật toán}{Thuật toán}{Danh mục thuật toán}
+\SetAlCapFnt{\strut}                            % tên thuật toán không dính đường kẻ
+\SetKwInput{KwIn}{Đầu vào}
+\SetKwInput{KwOut}{Đầu ra}
+\RequirePackage{enumitem}
+\setlist{nosep,leftmargin=*,labelindent=\parindent}
+\numberwithin{equation}{chapter}
+
+% ---------- Chương, mục (QĐ PL4, mục 3: số hiệu tối đa 3 chữ số) ----------
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\RequirePackage{titlesec,titletoc}
+\titleformat{\chapter}[block]{\normalfont\fontsize{16bp}{22bp}\selectfont\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}~\thechapter.}{0.4em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-22pt}{18pt}
+\titleformat{\section}{\normalfont\fontsize{14bp}{20bp}\selectfont\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+
+\titlecontents{chapter}[0pt]{\addvspace{4pt}\bfseries}
+  {\MakeUppercase{\dn@tenchuong}~\thecontentslabel.\hspace{0.4em}}{}
+  {\normalfont\titlerule*[0.6pc]{.}\bfseries\contentspage}
+\titlecontents{section}[2.6em]{}{\contentslabel[\thecontentslabel.]{2.1em}}{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[5.6em]{}{\contentslabel[\thecontentslabel.]{3em}}{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{figure}[0pt]{}{Hình~\thecontentslabel.\hspace{0.4em}}{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{table}[0pt]{}{Bảng~\thecontentslabel.\hspace{0.4em}}{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+% Nhãn trong mục lục đổi từ "Chương" sang "Phụ lục" sau \appendix
+\newcommand{\dn@tenchuong}{Chương}
+\AddToHook{cmd/appendix/after}{%
+  \addtocontents{toc}{\protect\renewcommand{\string\dn@tenchuong}{Phụ lục}}}
+\AddToHook{begindocument/before}{\addtocontents{toc}{\protect\makeatletter}}
+
+\addto\captionsvietnamese{%
+  \renewcommand{\chaptername}{Chương}%
+  \renewcommand{\appendixname}{Phụ lục}%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh mục hình vẽ}%
+  \renewcommand{\listtablename}{Danh mục bảng}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\proofname}{Chứng minh}}
+
+% Chương không đánh số nhưng có trong mục lục
+\newcommand{\chuongkhongso}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{\texorpdfstring{\MakeUppercase{#1}}{#1}}%
+  \chapter*{#1}}
+\newcommand{\mucluc}{\clearpage\pdfbookmark[0]{\contentsname}{mucluc}\tableofcontents}
+\newcommand{\danhmucbang}{\chuongkhongso{\listtablename}\@starttoc{lot}}
+\newcommand{\danhmuchinh}{\chuongkhongso{\listfigurename}\@starttoc{lof}}
+
+% ---------- Định nghĩa, định lý (QĐ PL4: mỗi loại đánh số liên tục trong chương) ----------
+\newtheorem{dinhly}{Định lý}[chapter]
+\newtheorem{bode}{Bổ đề}[chapter]
+\newtheorem{menhde}{Mệnh đề}[chapter]
+\newtheorem{hequa}{Hệ quả}[chapter]
+\newtheorem{tinhchat}{Tính chất}[chapter]
+\theoremstyle{definition}
+\newtheorem{dinhnghia}{Định nghĩa}[chapter]
+\newtheorem{giathiet}{Giả thiết}[chapter]
+\newtheorem{vidu}{Ví dụ}[chapter]
+\newtheorem{chuy}{Chú ý}[chapter]
+
+% ---------- Tài liệu tham khảo (QĐ PL1; trích dẫn: PL4, mục 6) ----------
+\RequirePackage{csquotes}
+\RequirePackage[backend=biber,style=numeric,sorting=nty,sortcites=true,sortlocale=vi,
+  autolang=none,maxbibnames=99,giveninits=false,date=year]{biblatex}
+% Xếp theo ngôn ngữ: Việt, Anh, còn lại. Thiếu langid thì coi là tiếng Anh.
+\DeclareSourcemap{\maps[datatype=bibtex]{
+  \map{\step[fieldset=langid,fieldvalue=english]}
+  \map{\step[fieldsource=langid,match=\regexp{\Avi\Z},replace=vietnamese]}
+  \map[overwrite]{\step[fieldsource=langid,match=\regexp{\Avietnamese\Z},final]
+       \step[fieldset=presort,fieldvalue=a]
+       \step[fieldset=keywords,fieldvalue={nn-viet}]}
+  \map[overwrite]{\step[fieldsource=langid,match=\regexp{\A(en|english|american|british|USenglish|UKenglish)\Z},final]
+       \step[fieldset=presort,fieldvalue=b]
+       \step[fieldset=keywords,fieldvalue={nn-anh}]}
+  \map[overwrite]{\step[fieldsource=langid,notmatch=\regexp{\A(vietnamese|en|english|american|british|USenglish|UKenglish)\Z},final]
+       \step[fieldset=presort,fieldvalue=c]
+       \step[fieldset=keywords,fieldvalue={nn-khac}]}}}
+% biblatex chưa có tiếng Việt: mượn tệp english.lbx rồi thay chuỗi bên dưới
+\DeclareLanguageMapping{vietnamese}{english}
+\DefineBibliographyExtras{vietnamese}{\stdpunctuation}
+% Chữ phụ trong mỗi mục theo ngôn ngữ của tài liệu: #1 cho tiếng Việt, #2 cho tiếng khác
+\newcommand{\dn@theongu}[2]{\iffieldequalstr{langid}{vietnamese}{#1}{#2}}
+\DefineBibliographyStrings{vietnamese}{
+  andothers={\dn@theongu{và cộng sự}{et al\adddot}},
+  phdthesis={\dn@theongu{Luận án tiến sĩ}{PhD thesis}},
+  mathesis={\dn@theongu{Luận văn thạc sĩ}{Master's thesis}},
+  techreport={\dn@theongu{Báo cáo kỹ thuật}{Technical report}}}
+\DeclareFieldFormat*{type}{\ifbibstring{#1}{\bibstring{#1}}{#1}}
+% Nhiều tài liệu: mỗi số một ngoặc vuông, tăng dần: [3], [5], [9]
+\renewcommand*{\multicitedelim}{\textnormal{], [}}
+\DeclareFieldFormat{postnote}{#1}
+\DeclareFieldFormat{multipostnote}{#1}
+\DeclareFieldFormat{labelnumberwidth}{#1.}
+\DeclareNameAlias{default}{given-family}
+\DeclareDelimFormat{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat{finalnamedelim}{\addcomma\space}
+\DeclareFieldFormat*{title}{\mkbibemph{#1}}
+\DeclareFieldFormat[article,inproceedings,incollection,inbook]{title}{“#1”}
+\DeclareFieldFormat*{journaltitle}{\mkbibemph{#1}}
+\DeclareFieldFormat*{booktitle}{\mkbibemph{#1}}
+\DeclareFieldFormat*{pages}{#1}
+\DeclareFieldFormat*{number}{\mkbibparens{#1}}
+\DeclareFieldFormat{volume}{\dn@theongu{Tập~#1}{Vol.~#1}}
+\DeclareFieldFormat[article]{volume}{#1}
+\DeclareFieldFormat*{edition}{\ifinteger{#1}{\dn@theongu{tái bản lần #1}{\mkbibordedition{#1}~ed\adddot}}{#1}}
+\DeclareFieldFormat{url}{\url{#1}}
+\newcommand{\dn@phay}{\setunit{\addcomma\space}}
+\newbibmacro*{dn:tacgia}{%
+  \ifnameundef{author}{\ifnameundef{editor}{}{\printnames{editor}}}{\printnames{author}}\dn@phay}
+\newbibmacro*{dn:xuatban}{%
+  \printlist{publisher}\dn@phay\printlist{institution}\dn@phay\printlist{organization}\dn@phay
+  \printlist{location}\dn@phay}
+\newbibmacro*{dn:cuoi}{%
+  \printfield{doi}\dn@phay\usebibmacro{eprint}\dn@phay
+  \iffieldundef{doi}{\printfield{url}%
+    \iffieldundef{urlyear}{}{\setunit{\addspace}\printtext[parens]{truy cập
+      \iffieldundef{urlday}{}{\thefield{urlday}/}\iffieldundef{urlmonth}{}{\thefield{urlmonth}/}%
+      \thefield{urlyear}}}}{}%
+  \finentry}
+% Sách, luận án, báo cáo, trang web: Tác giả, Tên, Nhà xuất bản, Nơi, Năm.
+\newcommand{\dn@sach}{\usebibmacro{bibindex}\usebibmacro{begentry}\usebibmacro{dn:tacgia}%
+  \printfield{title}\dn@phay\printfield{series}\dn@phay\printfield{volume}\dn@phay\printfield{edition}\dn@phay\printfield{type}\dn@phay
+  \usebibmacro{dn:xuatban}\printdate\dn@phay\usebibmacro{dn:cuoi}}
+\DeclareBibliographyDriver{book}{\dn@sach}
+\DeclareBibliographyDriver{thesis}{\dn@sach}
+\DeclareBibliographyDriver{report}{\dn@sach}
+\DeclareBibliographyDriver{online}{\dn@sach}
+\DeclareBibliographyDriver{misc}{\dn@sach}
+% Bài báo: Tác giả, "Tên bài", Tạp chí, Tập (Số), Năm, Trang.
+\DeclareBibliographyDriver{article}{\usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{dn:tacgia}\printfield{title}\dn@phay\printfield{journaltitle}\dn@phay
+  \printfield{volume}\setunit{\addspace}\printfield{number}\dn@phay
+  \printdate\dn@phay\printfield{pages}\dn@phay\usebibmacro{dn:cuoi}}
+% Bài trong sách, kỷ yếu
+\DeclareBibliographyDriver{inproceedings}{\usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{dn:tacgia}\printfield{title}\dn@phay\printfield{booktitle}\dn@phay
+  \printfield{series}\dn@phay\printfield{volume}\dn@phay
+  \usebibmacro{dn:xuatban}\printdate\dn@phay\printfield{pages}\dn@phay\usebibmacro{dn:cuoi}}
+\DeclareBibliographyAlias{incollection}{inproceedings}
+\DeclareBibliographyAlias{inbook}{inproceedings}
+\defbibheading{nhomngonngu}[]{\section*{#1}}
+\newcommand{\tailieuthamkhao}{%
+  \chuongkhongso{Tài liệu tham khảo}%
+  \huongdan{Danh sách tự sinh từ \texttt{tham-khao.bib}, chỉ gồm tài liệu được trích dẫn
+    bằng \texttt{\string\cite}, xếp theo ngôn ngữ rồi theo vần ABC.}%
+  \printbibliography[heading=nhomngonngu,title={Tiếng Việt},keyword=nn-viet]%
+  \printbibliography[heading=nhomngonngu,title={Tiếng Anh},keyword=nn-anh]%
+  \printbibliography[heading=nhomngonngu,title={Ngôn ngữ khác},keyword=nn-khac]}
+
+\newcommand{\thangnamhientai}{\two@digits{\month}/\the\year}
+
+% ---------- Đoạn hướng dẫn, ẩn được bằng \hienhuongdanfalse ----------
+\newif\ifhienhuongdan
+\hienhuongdantrue
+\newcommand{\huongdan}[1]{\ifhienhuongdan{\itshape #1\par}\fi}
+
+% ---------- Liên kết và siêu dữ liệu PDF ----------
+\RequirePackage[hidelinks,bookmarksnumbered,unicode,pdflang=vi-VN]{hyperref}
+\pdfstringdefDisableCommands{\def\\{ }\def\bm#1{#1}}
+\AtBeginDocument{\hypersetup{pdftitle={\TenDeTai},pdfauthor={\TenSV},pdfsubject={\LoaiDoAn}}}
+
+\RequirePackage{ky-hieu}
+\endinput

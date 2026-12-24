@@ -8,8 +8,10 @@ import pandas as pd
 import pytest
 
 from src import figures, local_checks
+from src.assumptions import slopes
 from src.five_dim import REALISTIC, Calibration, World, simulate_five
-from src.local_study import LOCAL, METHODS, bootstrap_orders, linear_with_visible_band, orders, scores_of, simulation_study, tighter_band
+from src.local_tail import local_coefficients
+from src.local_study import LOCAL, METHODS, _lagged_rows, bootstrap_orders, linear_with_visible_band, orders, scores_of, simulation_study, tighter_band
 
 SETTING = Calibration(np.array([1.1, 1.3, 1.1, 0.9]), np.full(4, 0.010), 0.006, 0.07)
 
@@ -101,3 +103,40 @@ def test_formats_are_saved_in_separate_folders(tmp_path, monkeypatch):
     monkeypatch.setattr(figures, "OUTPUT_DIRS", {"png": tmp_path / "figures", "pdf": tmp_path / "pdf"})
     figures.save(figures.plt.figure(), "x")
     assert [p.relative_to(tmp_path).as_posix() for p in sorted(tmp_path.rglob("x.*"))] == ["figures/x.png", "pdf/x.pdf"]
+
+
+def test_band_does_not_fake_nonlinearity():
+    """Thị trường tuyến tính chặt, chạm biên nhiều: khoảng 95% phải chứa 0 ở hầu hết các mã."""
+    world, rng = World(volatility=0.4, alpha=(4.0, 4.0), edge_probability=0.0, tightness=0.6), np.random.default_rng(3)
+    kept = []
+    for seed in range(4):
+        table = slopes(sample(world, seed, 3400), rng.integers(0, 3400, (100, 3400)), within_band=True).xs("sốc trừ thường", level=1)
+        kept += ((table["cận dưới"] <= 0) & (table["cận trên"] >= 0)).tolist()
+    assert np.mean(kept) >= 0.8
+
+
+def test_sign_gap_is_not_shrunk_by_the_band():
+    world = replace(REALISTIC, asymmetry=0.8, edge_probability=0.0)
+    gap = local_checks.sign_gap(sample(world, n=20_000), np.arange(20_000)[None])["giảm trừ tăng"]
+    assert np.allclose(gap, 0.8 * SETTING.beta, atol=0.12)
+
+
+def test_missing_shocks_raise_instead_of_ordering():
+    data = sample(replace(REALISTIC, tightness=0.12))
+    with pytest.raises(ValueError):
+        local_coefficients(scores_of(data))
+
+
+def test_a_silent_method_counts_as_wrong():
+    table = simulation_study({"a": replace(REALISTIC, tightness=0.24)}, SETTING, 3000, 2, workers=1).set_index("phương pháp")
+    assert table.loc[LOCAL, "không trả lời"].all() and not table.loc[LOCAL, "gốc"].any() and (table.loc[LOCAL, "lỗi"] == 0.5).all()
+
+
+def test_var_pairs_skip_gaps():
+    data = sample(n=1000)
+    follows = np.ones(1000, bool)
+    follows[[0, 500]] = False
+    gapped = replace(data, follows=follows)
+    assert set(np.arange(1000)) - set(_lagged_rows(gapped, np.arange(1000))) == {0, 500}
+    batch = _lagged_rows(gapped, np.array([[0, 500, 7], [999, 1, 500]]))
+    assert batch.tolist() == [[1, 501, 7], [999, 1, 501]]
